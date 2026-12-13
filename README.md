@@ -94,7 +94,7 @@ copy config.example.json data\config.json
 }
 ```
 
-`type` 可选：`movies`、`tvshows`、`homevideos`、`music`。
+`type` 可选：`movies`、`tvshows`、`homevideos`、`photos`、`music`。
 
 ### 3. 启动
 

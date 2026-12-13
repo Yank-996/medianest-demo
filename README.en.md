@@ -92,7 +92,7 @@ Edit `data/config.json` and replace the library paths with your own folders. A m
 }
 ```
 
-Supported `type` values: `movies`, `tvshows`, `homevideos`, `music`.
+Supported `type` values: `movies`, `tvshows`, `homevideos`, `photos`, `music`.
 
 ### 3. Start
 
