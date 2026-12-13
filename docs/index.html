@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaNest — Self-hosted home media library</title>
+<meta name="description" content="MediaNest is a self-hosted home media library for movies, TV, music, photos, online video and live TV. Project overview, screenshots and a step-by-step guide.">
+<meta name="theme-color" content="#07090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MediaNest — Self-hosted home media library">
+<meta property="og:description" content="Movies, TV, music, photos, online video and live TV in one private web library. Built with Node.js and vanilla JavaScript.">
+<meta property="og:image" content="https://yank8695.github.io/medianest-demo/screenshots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#07090b;
+    --bg-2:#0b1014;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.028);
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.17);
+    --text:#eef4f5;
+    --muted:#9aa9af;
+    --muted-2:#6f7d83;
+    --accent:#2bd6a8;
+    --accent-2:#58c8ff;
+    --warm:#ffd27a;
+    --danger:#ff8c8c;
+    --radius:18px;
+    --radius-sm:12px;
+    --max:1160px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:
+      radial-gradient(820px 520px at 78% -8%,rgba(43,214,168,.13),transparent 65%),
+      radial-gradient(760px 520px at 8% 6%,rgba(88,200,255,.10),transparent 62%),
+      linear-gradient(180deg,#07090b 0%,#080b0e 55%,#07090b 100%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit}
+  .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#04110d;padding:10px 16px;z-index:100}
+  .skip:focus{left:16px;top:16px}
+  .lang-zh{display:none}
+  html[data-lang="zh"] .lang-en{display:none}
+  html[data-lang="zh"] .lang-zh{display:block}
+  html[data-lang="zh"] .lang-zh.inline{display:inline}
+  html[data-lang="zh"] .lang-en.inline{display:none}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(7,9,11,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+  .header-inner{display:flex;align-items:center;gap:26px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  .brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--muted-2);font-weight:600;line-height:1.2}
+  .brand strong{display:block;font-size:17px;line-height:1.25}
+  .nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
+  .nav a{transition:color .18s}
+  .nav a:hover{color:var(--text)}
+  .lang-switch{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.03em}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#04110d}
+  .gh-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border:1px solid var(--line-strong);padding:8px 13px;border-radius:999px;color:var(--text);transition:border-color .18s,background .18s}
+  .gh-link:hover{border-color:rgba(43,214,168,.55);background:rgba(43,214,168,.08)}
+  @media(max-width:900px){.nav{display:none}.header-inner{gap:14px}.gh-link{margin-left:auto}}
+  @media(max-width:560px){.brand small{display:none}.gh-link span{display:none}.wrap{width:calc(100% - 28px)}}
+
+  /* hero */
+  .hero{padding:76px 0 46px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr .92fr;gap:58px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(43,214,168,.28);background:rgba(43,214,168,.07);padding:7px 12px;border-radius:999px}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1{font-size:clamp(38px,5.5vw,68px);line-height:1.02;letter-spacing:-.045em;margin:0 0 24px;font-weight:800}
+  h1 span{background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;line-height:1.75;color:#c2ced2;margin:0 0 28px;max-width:570px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 19px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid transparent;transition:transform .18s,background .18s,border-color .18s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#04110d;box-shadow:0 10px 30px rgba(43,214,168,.18)}
+  .btn-primary:hover{background:#4ae3bb}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+  .hero-note{margin:0;font-size:12.5px;color:var(--muted-2);font-family:var(--mono)}
+  .hero-visual{position:relative}
+  .hero-visual::after{content:"";position:absolute;inset:12% -8% -6% 8%;background:radial-gradient(closest-side,rgba(43,214,168,.24),transparent 72%);filter:blur(24px);z-index:-1}
+  .browser-frame{border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:#0a0f12;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset}
+  .browser-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 12px;background:rgba(255,255,255,.045);border-bottom:1px solid var(--line)}
+  .browser-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
+  .browser-bar i:nth-child(1){background:#ff6b6b}.browser-bar i:nth-child(2){background:#ffd166}.browser-bar i:nth-child(3){background:#2bd6a8}
+  .browser-bar span{margin-left:8px;font-family:var(--mono);font-size:10px;color:var(--muted-2);background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);padding:3px 10px;border-radius:999px;flex:1;text-align:center;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .browser-frame img{width:100%;height:auto;aspect-ratio:967/891;object-fit:cover;object-position:top}
+  @media(max-width:960px){.hero{padding-top:52px}.hero-grid{grid-template-columns:1fr;gap:38px}.hero-visual{max-width:720px}}
+  .notice{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;border:1px solid rgba(255,210,122,.22);background:rgba(255,210,122,.055);border-radius:14px;margin-top:26px;font-size:13.5px;line-height:1.7;color:#d8d2c2}
+  .notice b{color:var(--warm)}
+  .notice-icon{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--warm);border:1px solid rgba(255,210,122,.35);padding:2px 6px;border-radius:6px;margin-top:2px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0 0}
+  .stat{padding:22px 18px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:25px;letter-spacing:-.03em;line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+
+  /* sections */
+  section{padding:78px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.035em;margin:0;font-weight:750}
+  .section-head p{margin:12px 0 0;color:var(--muted);max-width:640px;font-size:15px}
+  .section-head .section-note{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--muted-2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+  @media(max-width:760px){.section-head{display:block}.section-note{display:none}}
+
+  /* feature grid */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .feature{padding:22px 20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));border-radius:var(--radius);transition:border-color .2s,transform .2s}
+  .feature:hover{border-color:rgba(43,214,168,.38);transform:translateY(-2px)}
+  .ficon{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;padding:0 7px;border-radius:7px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--accent);border:1px solid rgba(43,214,168,.28);background:rgba(43,214,168,.07);margin-bottom:15px}
+  .feature h3{margin:0 0 7px;font-size:16px;letter-spacing:-.01em}
+  .feature p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+  @media(max-width:1000px){.features{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.features{grid-template-columns:1fr}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .shot{margin:0;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--radius);overflow:hidden;cursor:zoom-in;transition:border-color .2s,transform .2s}
+  .shot:hover{border-color:rgba(88,200,255,.35);transform:translateY(-2px)}
+  .shot.wide{grid-column:1/-1}
+  .shot img{width:100%;height:auto;aspect-ratio:967/891;object-fit:cover;object-position:top;background:#0b1014}
+  .shot figcaption{display:flex;gap:10px;align-items:baseline;padding:13px 16px 14px;font-size:13.5px;line-height:1.55;color:#c8d3d7;border-top:1px solid rgba(255,255,255,.055)}
+  .shot figcaption b{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--accent);white-space:nowrap}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr}.shot.wide{grid-column:auto}}
+
+  /* steps */
+  .steps{display:grid;gap:14px;counter-reset:step}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:22px 22px 22px 20px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.025)}
+  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(43,214,168,.4);color:var(--accent);font-family:var(--mono);font-size:13px;background:rgba(43,214,168,.06)}
+  .step h3{margin:0 0 6px;font-size:16.5px}
+  .step p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .step p:last-child{margin-bottom:0}
+  .codeblock{position:relative;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#05080a;overflow:hidden}
+  .codeblock pre{margin:0;padding:15px 54px 15px 16px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#cfe6dd}
+  .codeblock .copy{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);font-size:10px;font-family:var(--mono);padding:4px 8px;border-radius:6px;cursor:pointer}
+  .codeblock .copy:hover{color:var(--text);border-color:var(--line-strong)}
+  .codeblock code{font-family:var(--mono)}
+  .inline-code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;color:#d9e6e2}
+
+  /* table */
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);background:rgba(255,255,255,.03)}
+  tr:last-child td{border-bottom:0}
+  td code{font-family:var(--mono);color:var(--accent);font-size:12px}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015))}
+  .panel h3{margin:0 0 12px;font-size:19px;letter-spacing:-.015em}
+  .panel p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .panel p:last-child{margin-bottom:0}
+  .bullets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .bullets li{position:relative;padding-left:22px;color:#c6d1d5;font-size:14px}
+  .bullets li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(43,214,168,.09)}
+  .bullets li b{color:var(--text)}
+  .bullets li span{color:var(--muted)}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+
+  /* hosting cards */
+  .hosting{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .host-card{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.025)}
+  .host-card h3{margin:0 0 5px;font-size:16px}
+  .host-card .tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:3px 7px;border-radius:5px;margin-bottom:13px;border:1px solid rgba(88,200,255,.25);color:var(--accent-2);background:rgba(88,200,255,.06)}
+  .host-card p{margin:0;color:var(--muted);font-size:13.5px}
+  .host-card p+p{margin-top:8px}
+  @media(max-width:900px){.hosting{grid-template-columns:1fr}}
+
+  /* privacy */
+  .privacy-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:0;padding:0;list-style:none}
+  .privacy-list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#bdc9cd;font-size:13.5px}
+  .privacy-list li::before{content:"×";font-family:var(--mono);color:var(--danger);margin-right:9px;font-size:11px}
+  @media(max-width:640px){.privacy-list{grid-template-columns:1fr}}
+
+  /* faq */
+  .faq{display:grid;gap:10px}
+  details{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.022);overflow:hidden}
+  summary{cursor:pointer;list-style:none;padding:16px 18px;font-size:14.5px;font-weight:650;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:16px;flex:0 0 auto}
+  details[open] summary::after{content:"−"}
+  details .answer{padding:0 18px 17px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  details .answer p{margin:0}
+  details .answer code{font-family:var(--mono);color:var(--accent);font-size:12px}
+
+  /* footer */
+  .site-footer{border-top:1px solid var(--line);padding:40px 0 52px;color:var(--muted);font-size:13px}
+  .footer-grid{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
+  .footer-brand{display:flex;gap:12px;align-items:center}
+  .footer-brand img{width:34px;height:34px;border-radius:10px}
+  .footer-brand b{display:block;color:var(--text);font-size:15px}
+  .footer-brand span{font-size:11px;letter-spacing:.18em;color:var(--muted-2);font-family:var(--mono)}
+  .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px}
+  .footer-links a:hover{color:var(--accent)}
+  .ai-note{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--muted-2);line-height:1.7}
+  @media(max-width:700px){.footer-grid{display:block}.footer-links{margin-top:20px}}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(2,4,5,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1400px,96vw);max-height:90vh;width:auto;height:auto;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+  .lightbox .close{position:absolute;top:18px;right:20px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.08);color:var(--text);font-size:20px;cursor:pointer}
+  body.no-scroll{overflow:hidden}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="MediaNest home">
+      <img src="assets/logo.svg" alt="">
+      <span><strong>MediaNest</strong><small>影栖</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#features"><span class="lang-en inline">Features</span><span class="lang-zh inline">功能</span></a>
+      <a href="#screenshots"><span class="lang-en inline">Screenshots</span><span class="lang-zh inline">截图</span></a>
+      <a href="#start"><span class="lang-en inline">Quick start</span><span class="lang-zh inline">快速开始</span></a>
+      <a href="#hosting"><span class="lang-en inline">Hosting</span><span class="lang-zh inline">部署</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <a class="gh-link" href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="lang-en">
+            <p class="eyebrow">Self-hosted · Node.js 22+ · MIT</p>
+            <h1 id="hero-title">Your media.<br><span>Your library.</span><br>Your nest.</h1>
+            <p class="lead">MediaNest turns ordinary folders into a private streaming library for movies, TV, music, photos, online video and live TV — with one small Node.js service and a clean web UI for desktop and mobile.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">View on GitHub</a>
+            </div>
+            <p class="hero-note">No Docker. No npm dependencies. No frontend build step.</p>
+          </div>
+          <div class="lang-zh">
+            <p class="eyebrow">自托管 · Node.js 22+ · MIT</p>
+            <h1 id="hero-title-zh">你的媒体。<br><span>你的媒体库。</span><br>你的影栖。</h1>
+            <p class="lead">影栖 MediaNest 把普通文件夹变成一个私人的流媒体中心：电影、剧集、音乐、照片、在线影视和直播电视，一个轻量 Node.js 服务加一套干净的网页界面，电脑和手机都能用。</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#start">开始使用 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">在 GitHub 查看</a>
+            </div>
+            <p class="hero-note">无需 Docker，无需 npm 依赖，无需前端构建。</p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8099 — MediaNest</span></div>
+            <img src="screenshots/home.png" width="967" height="891" alt="MediaNest home screen with movie, TV and music libraries">
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">NOTE</span>
+        <div class="lang-en"><b>This page is the static project showcase.</b> GitHub Pages can host this guide and the screenshots, but the full MediaNest app needs a Node.js runtime and access to your own media folders. Run it locally, in a Codespace, or on a VPS.</div>
+        <div class="lang-zh"><b>本页是静态项目展示站。</b>GitHub Pages 只能托管这份教程和截图；完整版 MediaNest 需要 Node.js 运行环境和你的媒体目录。请在本地、Codespace 或 VPS 上运行。</div>
+      </div>
+
+      <div class="stats" aria-label="Project facts">
+        <div class="stat"><b>5</b><span class="lang-en inline">library types</span><span class="lang-zh inline">种媒体库类型</span></div>
+        <div class="stat"><b>0</b><span class="lang-en inline">runtime dependencies</span><span class="lang-zh inline">个运行时依赖</span></div>
+        <div class="stat"><b>3</b><span class="lang-en inline">desktop platforms</span><span class="lang-zh inline">个桌面平台</span></div>
+        <div class="stat"><b>1</b><span class="lang-en inline">web UI for all devices</span><span class="lang-zh inline">套全端网页界面</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 / Capabilities</p>
+          <h2 id="features-title"><span class="lang-en inline">Everything in one library</span><span class="lang-zh inline">一个媒体库，装下所有内容</span></h2>
+          <p class="lang-en">Movies, series, music, photos and streams share one index, one player stack and one clean interface.</p>
+          <p class="lang-zh">电影、剧集、音乐、照片和网络流共享同一套索引、播放器和界面。</p>
+        </div>
+        <span class="section-note">NODE / SQLITE / VANILLA JS</span>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <span class="ficon">MOV</span>
+          <h3 class="lang-en">Movies &amp; TV</h3><h3 class="lang-zh">电影与剧集</h3>
+          <p class="lang-en">Seasons, episodes, resume progress, collections, filters and multi-select playback.</p>
+          <p class="lang-zh">季与集、续播进度、合集、筛选和多选连播。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">MUS</span>
+          <h3 class="lang-en">Music &amp; lyrics</h3><h3 class="lang-zh">音乐与歌词</h3>
+          <p class="lang-en">Album and artist grouping, embedded tags, local LRC, online lyrics and bilingual translations.</p>
+          <p class="lang-zh">专辑与歌手分组、内嵌标签、本地 LRC、在线歌词和双语翻译。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">LIVE</span>
+          <h3 class="lang-en">Online video &amp; live TV</h3><h3 class="lang-zh">在线影视与直播</h3>
+          <p class="lang-en">TVBox subscriptions, source speed tests and switching; IPTV m3u, EPG and channel favorites.</p>
+          <p class="lang-zh">TVBox 订阅、源测速与换源；IPTV m3u、EPG 和频道收藏。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">META</span>
+          <h3 class="lang-en">Metadata scraping</h3><h3 class="lang-zh">元数据刮削</h3>
+          <p class="lang-en">Douban, TMDB and more, NFO read/write, posters, cast, ratings and safe fallbacks.</p>
+          <p class="lang-zh">豆瓣、TMDB 等来源，NFO 读写，海报、演员、评分与安全兜底。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">CC</span>
+          <h3 class="lang-en">Subtitles &amp; audio</h3><h3 class="lang-zh">字幕与音轨</h3>
+          <p class="lang-en">External subtitle detection, online Chinese search, local subtitle library, style controls and audio track switching.</p>
+          <p class="lang-zh">外挂字幕识别、在线中文字幕搜索、本地字幕库、样式调节和音轨切换。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">PLAY</span>
+          <h3 class="lang-en">A real web player</h3><h3 class="lang-zh">真正的网页播放器</h3>
+          <p class="lang-en">Direct play first, automatic transcoding, speed control, resume, true fullscreen and touch gestures.</p>
+          <p class="lang-zh">优先直连、自动转码、倍速、续播、真全屏和触屏手势。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">USER</span>
+          <h3 class="lang-en">Multi-user</h3><h3 class="lang-zh">多用户</h3>
+          <p class="lang-en">Login, per-library visibility, separate favorites and independent watch progress.</p>
+          <p class="lang-zh">登录、媒体库可见性、独立收藏和各自的观看进度。</p>
+        </article>
+        <article class="feature">
+          <span class="ficon">SAFE</span>
+          <h3 class="lang-en">Privacy-first</h3><h3 class="lang-zh">隐私优先</h3>
+          <p class="lang-en">Files are never moved or deleted. Index, artwork, lyrics and history stay in local folders.</p>
+          <p class="lang-zh">不改动、不删除原文件。索引、海报、歌词和历史都保存在本地目录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 / Screenshots</p>
+          <h2 id="screenshots-title"><span class="lang-en inline">A tour of the demo library</span><span class="lang-zh inline">演示媒体库一览</span></h2>
+          <p class="lang-en">Every screenshot on this page uses the synthetic demo library — not a personal media collection. Click any image to enlarge it.</p>
+          <p class="lang-zh">本页所有截图都来自合成演示库，不包含任何个人媒体。点击图片可放大查看。</p>
+        </div>
+        <span class="section-note">CLICK TO ZOOM</span>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot wide">
+          <img src="screenshots/home.png" width="967" height="891" loading="lazy" alt="MediaNest home page with three library cards and recently added media">
+          <figcaption><b>01</b><span class="lang-en">Home — libraries, recently added movies, series and music at a glance.</span><span class="lang-zh">首页 — 媒体库、最近添加的电影、剧集和音乐一目了然。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/movies.png" width="967" height="891" loading="lazy" alt="Movie library grid with sorting, filters and pagination">
+          <figcaption><b>02</b><span class="lang-en">Movie library — filters, ascending/descending sort, bulk play and pagination.</span><span class="lang-zh">电影媒体库 — 筛选、正序/倒序、批量播放和分页。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/movie-detail.png" width="967" height="891" loading="lazy" alt="Movie detail page with poster, rating, synopsis and cast">
+          <figcaption><b>03</b><span class="lang-en">Movie detail — poster, rating, synopsis, cast and technical information.</span><span class="lang-zh">电影详情 — 海报、评分、简介、演员和技术信息。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/player.png" width="967" height="891" loading="lazy" alt="Web video player with progress bar, speed, subtitles and fullscreen controls">
+          <figcaption><b>04</b><span class="lang-en">Web player — subtitle and audio tracks, speed, real fullscreen, keyboard and gesture controls.</span><span class="lang-zh">网页播放器 — 字幕与音轨、倍速、真全屏、键盘与手势操作。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/tv.png" width="967" height="891" loading="lazy" alt="TV library with series cards">
+          <figcaption><b>05</b><span class="lang-en">TV library — series cards with season and episode counts.</span><span class="lang-zh">剧集媒体库 — 剧集卡片直接显示季数与集数。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/tv-detail.png" width="967" height="891" loading="lazy" alt="Series detail page with season selector and episode list">
+          <figcaption><b>06</b><span class="lang-en">Series detail — season selector, episode list and resume progress.</span><span class="lang-zh">剧集详情 — 季选择、分集列表和续播进度。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/music.png" width="967" height="891" loading="lazy" alt="Music library with album cards and playback modes">
+          <figcaption><b>07</b><span class="lang-en">Music library — albums, all songs, artists, favorites and sequential/reverse/shuffle play.</span><span class="lang-zh">音乐媒体库 — 专辑、全部歌曲、歌手、收藏，以及顺序/倒序/随机播放。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/album.png" width="967" height="891" loading="lazy" alt="Album detail page with track list and lyrics indicators">
+          <figcaption><b>08</b><span class="lang-en">Album detail — local lyrics first, manual rescrape and play-all modes.</span><span class="lang-zh">专辑详情 — 优先本地歌词、手动刮削和全部播放模式。</span></figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="screenshots/music-player.png" width="967" height="891" loading="lazy" alt="Full-screen music player with vinyl artwork and scrolling lyrics">
+          <figcaption><b>09</b><span class="lang-en">Music player — vinyl artwork, scrolling lyrics, queue and play modes.</span><span class="lang-zh">音乐播放器 — 黑胶封面、滚动歌词、播放队列和播放模式。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK START -->
+  <section id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 / Quick start</p>
+          <h2 id="start-title"><span class="lang-en inline">From clone to first scan</span><span class="lang-zh inline">从克隆到第一次扫描</span></h2>
+          <p class="lang-en">A complete install takes about three minutes. No package manager, database server or build pipeline.</p>
+          <p class="lang-zh">完整安装大约三分钟，不需要包管理器、数据库服务或构建流程。</p>
+        </div>
+        <span class="section-note">WINDOWS / LINUX / MACOS</span>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div>
+            <h3 class="lang-en">Install the runtime</h3><h3 class="lang-zh">安装运行环境</h3>
+            <p class="lang-en">Install <b>Node.js 22.5 or newer</b> — MediaNest uses the built-in <span class="inline-code">node:sqlite</span> module. FFmpeg is optional but recommended for transcoding, probing and thumbnails.</p>
+            <p class="lang-zh">安装 <b>Node.js 22.5 或更新版本</b> —— 项目使用内置的 <span class="inline-code">node:sqlite</span>。FFmpeg 是可选项，但建议安装，用于转码、探测和缩略图。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>node --version
+ffmpeg -version</code></pre></div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">Clone and create your config</h3><h3 class="lang-zh">克隆并创建配置</h3>
+            <p class="lang-en">The repository contains no personal paths. Copy the example config, then point each library at your own folder.</p>
+            <p class="lang-zh">仓库不包含任何个人路径。复制示例配置，再把每个媒体库指向你自己的目录。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/Yank8695/medianest-demo.git
+cd medianest-demo
+mkdir data
+cp config.example.json data/config.json</code></pre></div>
+            <p class="lang-en" style="margin-top:12px">Windows Command Prompt:</p><p class="lang-zh" style="margin-top:12px">Windows 命令提示符：</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>mkdir data
+copy config.example.json data\config.json</code></pre></div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">Add one library</h3><h3 class="lang-zh">添加一个媒体库</h3>
+            <p class="lang-en">Edit the <span class="inline-code">libraries</span> array. Supported types are <span class="inline-code">movies</span>, <span class="inline-code">tvshows</span>, <span class="inline-code">homevideos</span>, <span class="inline-code">photos</span> and <span class="inline-code">music</span>.</p>
+            <p class="lang-zh">编辑 <span class="inline-code">libraries</span> 数组。支持的类型有 <span class="inline-code">movies</span>、<span class="inline-code">tvshows</span>、<span class="inline-code">homevideos</span>、<span class="inline-code">photos</span> 和 <span class="inline-code">music</span>。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>{
+  "id": "movies",
+  "name": "Movies",
+  "type": "movies",
+  "path": "D:/Media/Movies",
+  "paths": ["D:/Media/Movies"],
+  "kind": "local",
+  "enabled": true,
+  "scanOnStart": false
+}</code></pre></div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">Start the server</h3><h3 class="lang-zh">启动服务</h3>
+            <p class="lang-en">Open <span class="inline-code">http://127.0.0.1:8099</span>. For another device on the same network, use your computer's LAN IP and make sure the port is allowed through the firewall.</p>
+            <p class="lang-zh">打开 <span class="inline-code">http://127.0.0.1:8099</span>。局域网其他设备请使用电脑的局域网 IP，并确保防火墙允许该端口。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>npm start
+# or
+node server/src/main.js</code></pre></div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">Scan, scrape and play</h3><h3 class="lang-zh">扫描、刮削并播放</h3>
+            <p class="lang-en">Open <b>Settings → Libraries</b>, confirm the folder, then run a scan. Metadata and artwork are matched afterwards. Music scans read embedded tags first, then try local LRC files and online lyrics.</p>
+            <p class="lang-zh">打开 <b>设置 → 媒体库</b>，确认目录后执行扫描。扫描完成后再匹配元数据和海报。音乐库会先读取内嵌标签，再尝试本地 LRC 和在线歌词。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY TYPES + GESTURES -->
+  <section id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 / Daily use</p>
+          <h2 id="details-title"><span class="lang-en inline">Library types and player gestures</span><span class="lang-zh inline">媒体库类型与播放手势</span></h2>
+          <p class="lang-en">The same rules apply on desktop and mobile web. Keyboard shortcuts and touch gestures are designed to stay out of the way.</p>
+          <p class="lang-zh">电脑网页和移动网页使用同一套规则，键盘快捷键与触屏手势都尽量不打扰观看。</p>
+        </div>
+        <span class="section-note">DESKTOP + MOBILE</span>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px">
+        <table>
+          <thead><tr>
+            <th><span class="lang-en inline">Type</span><span class="lang-zh inline">类型</span></th>
+            <th><span class="lang-en inline">Best for</span><span class="lang-zh inline">适合内容</span></th>
+            <th><span class="lang-en inline">What you get</span><span class="lang-zh inline">主要能力</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><code>movies</code></td><td><span class="lang-en inline">Feature films</span><span class="lang-zh inline">电影长片</span></td><td><span class="lang-en inline">Poster grid, metadata, subtitles, resume, collections.</span><span class="lang-zh inline">海报墙、元数据、字幕、续播、合集。</span></td></tr>
+            <tr><td><code>tvshows</code></td><td><span class="lang-en inline">Series and anime</span><span class="lang-zh inline">剧集与番剧</span></td><td><span class="lang-en inline">Seasons, episodes, next-episode play, progress.</span><span class="lang-zh inline">季与集、下一集播放、观看进度。</span></td></tr>
+            <tr><td><code>homevideos</code></td><td><span class="lang-en inline">Family clips</span><span class="lang-zh inline">家庭录像</span></td><td><span class="lang-en inline">Folder browsing, thumbnails, direct playback.</span><span class="lang-zh inline">文件夹浏览、缩略图、直接播放。</span></td></tr>
+            <tr><td><code>photos</code></td><td><span class="lang-en inline">Photo folders</span><span class="lang-zh inline">照片目录</span></td><td><span class="lang-en inline">Timeline and folder views, full-screen viewer.</span><span class="lang-zh inline">时间线与文件夹视图、全屏查看器。</span></td></tr>
+            <tr><td><code>music</code></td><td><span class="lang-en inline">Albums and tracks</span><span class="lang-zh inline">专辑与歌曲</span></td><td><span class="lang-en inline">Album/artist views, lyrics, queue and play modes.</span><span class="lang-zh inline">专辑/歌手视图、歌词、队列和播放模式。</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <h3 class="lang-en">Desktop web</h3><h3 class="lang-zh">电脑网页版</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">Single click in the center</b><b class="lang-zh inline">单击画面中间</b> <span class="lang-en inline">— play or pause.</span><span class="lang-zh inline">— 播放或暂停。</span></li>
+            <li><b class="lang-en inline">Double click</b><b class="lang-zh inline">双击画面</b> <span class="lang-en inline">— enter or exit real browser fullscreen.</span><span class="lang-zh inline">— 进入或退出浏览器真全屏。</span></li>
+            <li><b class="lang-en inline">Space</b><b class="lang-zh inline">空格键</b> <span class="lang-en inline">— play or pause when the player has focus.</span><span class="lang-zh inline">— 播放器聚焦时播放或暂停。</span></li>
+            <li><b class="lang-en inline">Hover</b><b class="lang-zh inline">鼠标悬停</b> <span class="lang-en inline">— reveal progress, speed, subtitle, audio and fullscreen controls.</span><span class="lang-zh inline">— 显示进度、倍速、字幕、音轨和全屏控制。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Mobile web</h3><h3 class="lang-zh">移动网页版</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">Tap the center</b><b class="lang-zh inline">点按屏幕中间</b> <span class="lang-en inline">— play or pause.</span><span class="lang-zh inline">— 播放或暂停。</span></li>
+            <li><b class="lang-en inline">Double tap</b><b class="lang-zh inline">双击播放器</b> <span class="lang-en inline">— enter or exit fullscreen.</span><span class="lang-zh inline">— 进入或退出全屏。</span></li>
+            <li><b class="lang-en inline">Long press</b><b class="lang-zh inline">长按</b> <span class="lang-en inline">— temporary 1.5× playback. No toast, no interruption.</span><span class="lang-zh inline">— 临时 1.5 倍速播放，不弹提示、不打断观看。</span></li>
+            <li><b class="lang-en inline">Progress bar</b><b class="lang-zh inline">进度条</b> <span class="lang-en inline">— drag to seek; subtitles stay in sync.</span><span class="lang-zh inline">— 拖动跳转，字幕保持同步。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section id="music" aria-labelledby="music-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">05 / Music</p>
+          <h2 id="music-title"><span class="lang-en inline">A music library that respects local files</span><span class="lang-zh inline">尊重本地文件的音乐库</span></h2>
+          <p class="lang-en">Point it at a music folder. MediaNest reads tags and embedded artwork, groups albums and artists, then fills in what is missing.</p>
+          <p class="lang-zh">把它指向音乐文件夹。影栖会读取标签和内嵌封面，按专辑与歌手分组，再补齐缺失信息。</p>
+        </div>
+        <span class="section-note">LOCAL FIRST</span>
+      </div>
+
+      <div class="split" style="margin-bottom:20px">
+        <article class="panel">
+          <h3 class="lang-en">Lyrics pipeline</h3><h3 class="lang-zh">歌词处理顺序</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">1. Embedded lyrics</b><b class="lang-zh inline">1. 内嵌歌词</b> <span class="lang-en inline">inside the audio tag.</span><span class="lang-zh inline">音频标签内自带歌词。</span></li>
+            <li><b class="lang-en inline">2. Local LRC</b><b class="lang-zh inline">2. 本地 LRC</b> <span class="lang-en inline">same-name file next to the track.</span><span class="lang-zh inline">歌曲同目录同名文件。</span></li>
+            <li><b class="lang-en inline">3. Online match</b><b class="lang-zh inline">3. 在线匹配</b> <span class="lang-en inline">NetEase Cloud Music and LRCLIB.</span><span class="lang-zh inline">网易云音乐与 LRCLIB。</span></li>
+            <li><b class="lang-en inline">4. Manual rescrape</b><b class="lang-zh inline">4. 手动刮削</b> <span class="lang-en inline">from the album or track menu.</span><span class="lang-zh inline">在专辑或歌曲菜单中手动触发。</span></li>
+            <li><b class="lang-en inline">Bilingual mode</b><b class="lang-zh inline">双语歌词</b> <span class="lang-en inline">optional Chinese translation under foreign-language lines.</span><span class="lang-zh inline">外文歌曲可显示中文翻译对照。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Playback controls</h3><h3 class="lang-zh">播放控制</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">Sequential / reverse / shuffle</b><b class="lang-zh inline">顺序 / 倒序 / 随机</b> <span class="lang-en inline">for all songs and for a single artist.</span><span class="lang-zh inline">支持全部歌曲，也支持单个歌手的全部歌曲。</span></li>
+            <li><b class="lang-en inline">Album and artist pages</b><b class="lang-zh inline">专辑与歌手页</b> <span class="lang-en inline">play the whole collection in any order.</span><span class="lang-zh inline">可按任意模式播放整个合集。</span></li>
+            <li><b class="lang-en inline">Search by artist</b><b class="lang-zh inline">按歌手搜索</b> <span class="lang-en inline">find every track by that artist.</span><span class="lang-zh inline">找到该歌手的全部歌曲。</span></li>
+            <li><b class="lang-en inline">Queue and mini player</b><b class="lang-zh inline">队列与迷你播放器</b> <span class="lang-en inline">keep listening while browsing.</span><span class="lang-zh inline">浏览媒体库时继续播放。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE / LIVE -->
+  <section id="online" aria-labelledby="online-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">06 / Online &amp; live</p>
+          <h2 id="online-title"><span class="lang-en inline">Beyond your own disk</span><span class="lang-zh inline">不止本地磁盘</span></h2>
+          <p class="lang-en">Online video and live TV are optional modules. They can be disabled entirely if you only want a local library.</p>
+          <p class="lang-zh">在线影视和直播电视是可选模块。如果只需要本地媒体库，可以完全关闭。</p>
+        </div>
+        <span class="section-note">OPTIONAL MODULES</span>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <h3 class="lang-en">Online video</h3><h3 class="lang-zh">在线影视</h3>
+          <ul class="bullets">
+            <li><span class="lang-en inline">Import TVBox / LibreTV-compatible subscriptions.</span><span class="lang-zh inline">导入兼容 TVBox / LibreTV 的订阅。</span></li>
+            <li><span class="lang-en inline">Search across sources, then switch if a line is slow.</span><span class="lang-zh inline">跨源搜索，线路慢时一键换源。</span></li>
+            <li><span class="lang-en inline">Episode selection, playback speed and resume.</span><span class="lang-zh inline">选集、倍速和续播。</span></li>
+            <li><span class="lang-en inline">Sources are third-party; availability changes over time.</span><span class="lang-zh inline">片源来自第三方，可用性会随时间变化。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Live TV</h3><h3 class="lang-zh">直播电视</h3>
+          <ul class="bullets">
+            <li><span class="lang-en inline">Import m3u playlists and organize channels by group.</span><span class="lang-zh inline">导入 m3u 播放列表，按分组整理频道。</span></li>
+            <li><span class="lang-en inline">EPG program guide and channel favorites.</span><span class="lang-zh inline">EPG 节目单和频道收藏。</span></li>
+            <li><span class="lang-en inline">Same-name channels become multiple lines; dead lines can be removed.</span><span class="lang-zh inline">同名频道合并为多线路，可剔除失效线路。</span></li>
+            <li><span class="lang-en inline">HLS and FLV/TS playback through bundled player kernels.</span><span class="lang-zh inline">通过内置播放内核支持 HLS 与 FLV/TS。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSTING -->
+  <section id="hosting" aria-labelledby="hosting-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">07 / Hosting</p>
+          <h2 id="hosting-title"><span class="lang-en inline">Put it online the right way</span><span class="lang-zh inline">用正确的方式放到网上</span></h2>
+          <p class="lang-en">GitHub Pages is perfect for this showcase, but it cannot run a Node.js server or scan a disk. Choose the hosting model that matches what you want to show.</p>
+          <p class="lang-zh">GitHub Pages 很适合做这个展示站，但它不能运行 Node.js 服务，也不能扫描磁盘。请按展示目标选择部署方式。</p>
+        </div>
+        <span class="section-note">STATIC VS FULL APP</span>
+      </div>
+
+      <div class="hosting">
+        <article class="host-card">
+          <span class="tag">STATIC</span>
+          <h3>GitHub Pages</h3>
+          <p class="lang-en">Hosts this HTML guide and the screenshots for free. Best for a project homepage, documentation and a visual tour.</p>
+          <p class="lang-zh">免费托管这份 HTML 教程和截图，适合做项目主页、文档和视觉导览。</p>
+          <p class="lang-en"><b>Cannot</b> run the app, scan media or play local files.</p>
+          <p class="lang-zh"><b>不能</b>运行应用、扫描媒体或播放本地文件。</p>
+        </article>
+        <article class="host-card">
+          <span class="tag">TEMPORARY</span>
+          <h3>GitHub Codespaces</h3>
+          <p class="lang-en">Starts a real Linux dev container, runs <span class="inline-code">npm start</span> and forwards port 8099. Good for a short interactive demo.</p>
+          <p class="lang-zh">启动真实 Linux 开发容器，运行 <span class="inline-code">npm start</span> 并转发 8099 端口，适合短期交互演示。</p>
+          <p class="lang-en">Stops when the Codespace is shut down; not a permanent public service.</p>
+          <p class="lang-zh">关闭 Codespace 后服务停止，不是永久公开服务。</p>
+        </article>
+        <article class="host-card">
+          <span class="tag">FULL APP</span>
+          <h3>VPS / Render / Railway</h3>
+          <p class="lang-en">Runs the complete app with Node 22, FFmpeg and a persistent disk for media, index and cache.</p>
+          <p class="lang-zh">用 Node 22、FFmpeg 和持久磁盘运行完整应用，保存媒体、索引和缓存。</p>
+          <p class="lang-en">Requires a disk plan and careful privacy settings. Never expose a personal library publicly.</p>
+          <p class="lang-zh">需要持久磁盘并仔细设置隐私权限，不要把个人媒体库公开暴露。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:20px">
+        <article class="panel">
+          <h3 class="lang-en">Enable GitHub Pages for this guide</h3><h3 class="lang-zh">为这份教程开启 GitHub Pages</h3>
+          <ol class="bullets" style="list-style:none;counter-reset:pg">
+            <li><span class="lang-en inline">1. Open the repository on GitHub.</span><span class="lang-zh inline">1. 在 GitHub 打开仓库。</span></li>
+            <li><span class="lang-en inline">2. Go to <b>Settings → Pages</b>.</span><span class="lang-zh inline">2. 进入 <b>Settings → Pages</b>。</span></li>
+            <li><span class="lang-en inline">3. Source: <b>Deploy from a branch</b>.</span><span class="lang-zh inline">3. Source 选择 <b>Deploy from a branch</b>。</span></li>
+            <li><span class="lang-en inline">4. Branch <b>main</b>, folder <b>/docs</b>, then Save.</span><span class="lang-zh inline">4. 分支选 <b>main</b>，目录选 <b>/docs</b>，保存。</span></li>
+            <li><span class="lang-en inline">5. Wait 1–2 minutes. The site appears at <span class="inline-code">https://yank8695.github.io/medianest-demo/</span>.</span><span class="lang-zh inline">5. 等待 1–2 分钟，站点地址为 <span class="inline-code">https://yank8695.github.io/medianest-demo/</span>。</span></li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Run a real demo in Codespaces</h3><h3 class="lang-zh">在 Codespaces 运行真实演示</h3>
+          <ol class="bullets" style="list-style:none">
+            <li><span class="lang-en inline">1. Repository → <b>Code → Codespaces → Create</b>.</span><span class="lang-zh inline">1. 仓库页 → <b>Code → Codespaces → Create</b>。</span></li>
+            <li><span class="lang-en inline">2. In the terminal: <span class="inline-code">mkdir -p data && cp config.example.json data/config.json</span>.</span><span class="lang-zh inline">2. 终端执行：<span class="inline-code">mkdir -p data && cp config.example.json data/config.json</span>。</span></li>
+            <li><span class="lang-en inline">3. Start: <span class="inline-code">npm start</span>.</span><span class="lang-zh inline">3. 启动：<span class="inline-code">npm start</span>。</span></li>
+            <li><span class="lang-en inline">4. Open the forwarded port 8099 and share the temporary URL.</span><span class="lang-zh inline">4. 打开转发的 8099 端口，分享临时地址。</span></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">08 / Privacy</p>
+          <h2 id="privacy-title"><span class="lang-en inline">A sanitized public export</span><span class="lang-zh inline">经过净化的公开版本</span></h2>
+          <p class="lang-en">This repository contains source code, example configuration and public player kernels only. Runtime data stays on your machine.</p>
+          <p class="lang-zh">这个仓库只包含源代码、示例配置和公开播放器内核，运行数据始终留在你自己的机器上。</p>
+        </div>
+        <span class="section-note">NO PERSONAL DATA</span>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <h3 class="lang-en">Not included</h3><h3 class="lang-zh">不包含</h3>
+          <ul class="privacy-list">
+            <li><span class="lang-en inline">Personal media, music or images</span><span class="lang-zh inline">个人媒体、音乐或图片</span></li>
+            <li><span class="lang-en inline">Disk paths, LAN IPs, usernames or passwords</span><span class="lang-zh inline">磁盘路径、局域网 IP、用户名或密码</span></li>
+            <li><span class="lang-en inline">Watch history, favorites or playback progress</span><span class="lang-zh inline">观看历史、收藏或播放进度</span></li>
+            <li><span class="lang-en inline">The scan database, artwork or lyric caches</span><span class="lang-zh inline">扫描数据库、海报或歌词缓存</span></li>
+            <li><span class="lang-en inline">Logs or live-source subscriptions</span><span class="lang-zh inline">日志或直播源订阅</span></li>
+            <li><span class="lang-en inline">API keys, cookies, tokens or proxy credentials</span><span class="lang-zh inline">API Key、Cookie、Token 或代理凭据</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">What the screenshots show</h3><h3 class="lang-zh">截图里是什么</h3>
+          <p class="lang-en">Every image uses a synthetic demo library generated for this repository: fictional titles, abstract posters and silent sample clips. No personal collection was opened for these screenshots.</p>
+          <p class="lang-zh">所有图片都来自为这个仓库单独生成的合成演示库：虚构片名、抽象海报和静音示例片段。截图过程没有打开任何个人媒体库。</p>
+          <p class="lang-en">Only index and play media you own or are authorized to access. Third-party metadata, posters, streams and online videos remain the property of their respective owners.</p>
+          <p class="lang-zh">请只索引和播放你拥有或有权访问的媒体。第三方元数据、海报、直播流和在线视频版权归各自所有者。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">09 / FAQ</p>
+          <h2 id="faq-title"><span class="lang-en inline">Common questions</span><span class="lang-zh inline">常见问题</span></h2>
+        </div>
+        <span class="section-note">TROUBLESHOOTING</span>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary><span class="lang-en inline">Startup fails with a node:sqlite error</span><span class="lang-zh inline">启动时报 node:sqlite 错误</span></summary>
+          <div class="answer"><p class="lang-en">Upgrade to Node.js 22.5 or newer. The project uses the built-in SQLite module and does not install a native database driver.</p><p class="lang-zh">升级到 Node.js 22.5 或更新版本。项目使用内置 SQLite 模块，不安装原生数据库驱动。</p></div>
+        </details>
+        <details>
+          <summary><span class="lang-en inline">The page loads but no media appears</span><span class="lang-zh inline">页面能打开，但没有媒体</span></summary>
+          <div class="answer"><p class="lang-en">Confirm the library path exists, the library is enabled, and the file extension is supported. Then run a manual scan from <b>Settings → Libraries</b>. Check the server log if the scan finishes with zero items.</p><p class="lang-zh">确认媒体库路径存在、媒体库已启用、文件扩展名受支持，然后在 <b>设置 → 媒体库</b> 手动扫描。如果扫描结果为 0，请查看服务日志。</p></div>
+        </details>
+        <details>
+          <summary><span class="lang-en inline">Video is black or will not play</span><span class="lang-zh inline">视频黑屏或无法播放</span></summary>
+          <div class="answer"><p class="lang-en">Check browser codec support. HEVC and some container formats need FFmpeg transcoding; verify the <span class="inline-code">ffmpegPath</span> setting and that transcoding is enabled.</p><p class="lang-zh">检查浏览器编解码支持。HEVC 和部分封装格式需要 FFmpeg 转码；确认 <span class="inline-code">ffmpegPath</span> 配置正确且转码已启用。</p></div>
+        </details>
+        <details>
+          <summary><span class="lang-en inline">Music has no lyrics</span><span class="lang-zh inline">音乐没有歌词</span></summary>
+          <div class="answer"><p class="lang-en">MediaNest tries embedded lyrics, then a same-name LRC, then online providers. Some songs have no match or are rate-limited. Use <b>Rescrape lyrics</b> from the album or track menu later.</p><p class="lang-zh">影栖会依次尝试内嵌歌词、同名 LRC、在线歌词。部分歌曲可能没有匹配或被限流，可以稍后在专辑或歌曲菜单点击 <b>重新匹配歌词</b>。</p></div>
+        </details>
+        <details>
+          <summary><span class="lang-en inline">Can GitHub Pages host the full app?</span><span class="lang-zh inline">GitHub Pages 能托管完整应用吗？</span></summary>
+          <div class="answer"><p class="lang-en">No. Pages serves static files only. This guide works there, but the app needs Node.js, FFmpeg and access to media. Use Codespaces for a temporary interactive demo, or a VPS/Render/Railway with a persistent disk for a permanent one.</p><p class="lang-zh">不能。Pages 只提供静态文件。这份教程可以放在 Pages 上，但应用需要 Node.js、FFmpeg 和媒体访问权限。临时交互演示可用 Codespaces；长期演示请用带持久磁盘的 VPS / Render / Railway。</p></div>
+        </details>
+        <details>
+          <summary><span class="lang-en inline">Why does this repository not include demo media?</span><span class="lang-zh inline">为什么仓库里没有演示媒体？</span></summary>
+          <div class="answer"><p class="lang-en">To keep the public repository small and free of anything that could be mistaken for personal media. The screenshots use a separately generated demo library that is not committed.</p><p class="lang-zh">为了让公开仓库保持轻量，并避免任何可能被误认为个人媒体的内容。截图使用单独生成、未提交到仓库的演示库。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits" aria-labelledby="credits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">10 / Credits</p>
+          <h2 id="credits-title"><span class="lang-en inline">Built on the shoulders of open source</span><span class="lang-zh inline">站在开源项目的肩膀上</span></h2>
+          <p class="lang-en">The UI and feature design were informed by these projects. They are not affiliated with or endorsing MediaNest.</p>
+          <p class="lang-zh">界面与功能设计参考了这些项目。它们与影栖没有隶属关系，也不代表为其背书。</p>
+        </div>
+        <span class="section-note">THANK YOU</span>
+      </div>
+      <div class="split">
+        <article class="panel">
+          <h3>Design &amp; media</h3>
+          <ul class="bullets">
+            <li><a href="https://github.com/jellyfin/jellyfin" target="_blank" rel="noreferrer"><b>Jellyfin</b></a> <span class="lang-en inline">— media organization, metadata and permissions.</span><span class="lang-zh inline">— 媒体组织、元数据与权限。</span></li>
+            <li><a href="https://github.com/MediaBrowser/Emby" target="_blank" rel="noreferrer"><b>Emby</b></a> <span class="lang-en inline">— interface structure and player settings.</span><span class="lang-zh inline">— 界面结构与播放器设置。</span></li>
+            <li><a href="https://github.com/sqzw-x/amane" target="_blank" rel="noreferrer"><b>Amane</b></a> <span class="lang-en inline">— multi-source scraping and parsers.</span><span class="lang-zh inline">— 多源刮削与站点解析。</span></li>
+            <li><a href="https://github.com/LibreSpark/LibreTV" target="_blank" rel="noreferrer"><b>LibreTV</b></a> <span class="lang-en inline">— online source aggregation.</span><span class="lang-zh inline">— 在线片源聚合。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Playback &amp; compatibility</h3>
+          <ul class="bullets">
+            <li><a href="https://github.com/o0HalfLife0o/TVBoxOSC" target="_blank" rel="noreferrer"><b>TVBoxOSC</b></a> <span class="lang-en inline">— TVBox subscription compatibility.</span><span class="lang-zh inline">— TVBox 订阅兼容。</span></li>
+            <li><a href="https://github.com/video-dev/hls.js" target="_blank" rel="noreferrer"><b>hls.js</b></a> <span class="lang-en inline">— HLS playback kernel.</span><span class="lang-zh inline">— HLS 播放内核。</span></li>
+            <li><a href="https://github.com/xqq/mpegts.js" target="_blank" rel="noreferrer"><b>mpegts.js</b></a> <span class="lang-en inline">— low-latency FLV/TS playback.</span><span class="lang-zh inline">— 低延迟 FLV/TS 播放。</span></li>
+            <li><a href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer"><b>MediaNest</b></a> <span class="lang-en inline">— MIT licensed, built with Doubao Workbench AI.</span><span class="lang-zh inline">— MIT 许可，由豆包工作台 AI 编程完成。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="">
+        <div><b>MediaNest</b><span>影栖 · MEDIA NEST</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/Yank8695/medianest-demo/issues" target="_blank" rel="noreferrer">Issues</a>
+        <a href="https://github.com/Yank8695/medianest-demo/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+    <p class="ai-note">
+      <span class="lang-en">MediaNest is an independent, self-hosted project. This project was programmed end-to-end with <b>Doubao Workbench (豆包工作台) AI</b>. Screenshots use a synthetic demo library. Third-party names and trademarks belong to their respective owners.</span>
+      <span class="lang-zh">影栖是一个独立的自托管项目。本项目全程由 <b>豆包工作台 AI</b> 编程完成。截图使用合成演示库。第三方名称与商标归各自所有者。</span>
+    </p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    var saved = null;
+    try { saved = localStorage.getItem('medianest-lang'); } catch (e) {}
+    if (saved === 'zh' || saved === 'en') setLang(saved);
+
+    function setLang(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+      try { localStorage.setItem('medianest-lang', lang); } catch (e) {}
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.parentElement.querySelector('code');
+        if (!code) return;
+        var text = code.innerText;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = old; }, 1200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+
+    var box = document.getElementById('lightbox');
+    var boxImg = box.querySelector('img');
+    function openBox(src, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || '';
+      box.classList.add('open');
+      document.body.classList.add('no-scroll');
+      box.querySelector('.close').focus();
+    }
+    function closeBox() {
+      box.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+      boxImg.removeAttribute('src');
+    }
+    document.querySelectorAll('.shot').forEach(function (fig) {
+      fig.addEventListener('click', function () {
+        var img = fig.querySelector('img');
+        if (img) openBox(img.currentSrc || img.src, img.alt);
+      });
+    });
+    box.querySelector('.close').addEventListener('click', closeBox);
+    box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
+    });
+  }());
+</script>
+</body>
+</html>

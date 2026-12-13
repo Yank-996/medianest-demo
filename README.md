@@ -1,90 +1,92 @@
-# 影栖 MediaNest
+# MediaNest
 
-[English](README.en.md) | **简体中文**
+**English** | [简体中文](README.zh-CN.md)
 
-> 自托管的家庭媒体库：本地磁盘、云盘挂载、在线点播、直播电视与音乐库，用一套网页界面统一浏览和播放。
+> A self-hosted home media library for local disks, cloud mounts, online video, live TV and music — all in one web interface.
 
-**本项目全程由豆包工作台 AI 编程完成。** 这是一个可公开演示的净化版本，欢迎使用、测试和反馈问题。
+**This project was entirely programmed with Doubao Workbench (豆包工作台) AI.** This is a sanitized public demo. You are welcome to use it, test it and report issues.
+
+[Project site and screenshot guide](https://yank8695.github.io/medianest-demo/) · [Screenshots](docs/screenshots)
+
+![MediaNest home screen](docs/screenshots/home.png)
 
 ---
 
-## 项目简介
+## Overview
 
-影栖 MediaNest 是一套零第三方运行时依赖的媒体库服务端，使用 Node.js 内置模块与内置 SQLite 构建。它把一个或多个磁盘目录索引成电影、剧集、家庭视频、照片和音乐媒体库，再通过网页在电脑、手机、平板上浏览、刮削和播放。
+MediaNest is a media server built with Node.js built-in modules and embedded SQLite, with no third-party runtime dependencies. It indexes one or more disk folders into movie, TV, home video, photo and music libraries, then lets you browse, scrape and play them from a browser on desktop, phone or tablet.
 
-项目定位是“自用、可控、可直接跑起来”的家庭媒体中心：
+The project is designed to be self-contained and easy to run:
 
-- 不需要 Docker、数据库服务或前端构建工具。
-- 不移动、不删除你的原始媒体文件。
-- 元数据、歌词、封面和播放进度都保存在本地 `data` / `cache` 目录。
-- 支持 Windows、Linux、macOS，以及一个可选的 Android WebView 壳。
+- No Docker, external database or frontend build step required.
+- Your original media files are never moved or deleted.
+- Metadata, lyrics, artwork and playback progress stay in the local `data` / `cache` folders.
+- Runs on Windows, Linux and macOS, with an optional Android WebView shell.
 
-## 主要功能
+## Features
 
-- **多类型媒体库**：电影、剧集、家庭视频、照片、音乐。
-- **本地与云盘**：普通磁盘、CloudDrive2、WebDAV 挂载目录都可以按路径扫描。
-- **影视刮削**：豆瓣、TMDB、javbus、javdb 等多源元数据；支持 NFO 读写、封面、演员和失败回退。
-- **字幕**：外挂字幕识别、在线中文字幕搜索、本地字幕库、字号/颜色/描边/位置调节。
-- **播放器**：直连优先，HEVC 等不能直连时自动转码；多音轨、字幕选择、倍速、断点续播。
-- **网页手势**：单击画面中间播放/暂停，双击进入/退出全屏，移动端同样适用。
-- **直播与在线影视**：IPTV m3u 源、EPG、频道收藏；TVBox 配置兼容导入、点播源测速与换源。
-- **音乐库**：按专辑/歌手聚合，读取音频标签与封面；支持内嵌歌词、本地 LRC、网易云和 LRCLIB 歌词，外文歌词可补中文双语。
-- **音乐播放**：网易云风格界面，黑胶封面、滚动歌词、播放队列、顺序/倒序/随机播放。
-- **多用户**：账号登录、媒体库可见权限、独立收藏与观看进度。
+- **Multiple library types**: movies, TV shows, home videos, photos and music.
+- **Local and cloud storage**: ordinary disks, CloudDrive2 and WebDAV mounts can be scanned by path.
+- **Metadata scraping**: Douban, TMDB, javbus, javdb and more; NFO read/write, posters, actors and safe fallbacks.
+- **Subtitles**: external subtitle detection, online Chinese subtitle search, local subtitle library, adjustable size/color/outline/position.
+- **Player**: direct play first, automatic transcoding for HEVC and other unsupported formats; audio tracks, subtitles, speed control and resume.
+- **Web gestures**: single tap in the center to play/pause, double tap for fullscreen, on desktop and mobile.
+- **Live TV and online video**: IPTV m3u sources, EPG, channel favorites; TVBox config import, source speed testing and switching.
+- **Music library**: album/artist grouping, embedded tags and artwork; embedded lyrics, local LRC, NetEase Cloud Music and LRCLIB lyrics, with optional Chinese translations for foreign songs.
+- **Music player**: NetEase-inspired layout with vinyl artwork, scrolling lyrics, queue, sequential/reverse/shuffle playback.
+- **Multi-user**: login, per-library visibility, separate favorites and watch progress.
 
-## 演示版与隐私说明
+## Demo and Privacy
 
-这个仓库是**净化后的演示版本**，不包含以下内容：
+This repository is a **sanitized demo export**. It does **not** contain:
 
-- 任何个人媒体文件、音乐文件或图片。
-- 个人电脑的磁盘路径、局域网 IP、服务器账号或密码。
-- 观看记录、收藏、播放进度、扫描数据库。
-- 刮削缓存、歌词缓存、封面缓存、日志和直播源订阅数据。
-- 任何 API Key、Cookie、访问令牌或代理凭据。
+- Personal media files, music files or images.
+- Personal disk paths, LAN IP addresses, server usernames or passwords.
+- Watch history, favorites, playback progress or the scan database.
+- Scraped metadata, lyric caches, artwork caches, logs or live-source subscriptions.
+- API keys, cookies, access tokens or proxy credentials.
 
-仓库只保留源码、默认配置示例和第三方播放器内核。首次运行时，请使用你自己的媒体目录，并在本地生成自己的 `data/config.json`。
+Only source code, example configuration and third-party player kernels are included. On first run, create your own `data/config.json` and point it at your own media folders.
 
-> 请只在合法授权的范围内索引和播放媒体内容。刮削简介、海报、评分、直播和点播内容来自第三方站点，版权归原权利人所有。
+> Only index and play media you own or are authorized to access. Scraped descriptions, posters, ratings, live streams and online videos come from third-party sites; copyright belongs to their respective owners.
 
-## 快速开始
+## Quick Start
 
-### 环境要求
+### Requirements
 
-- **Node.js 22.5 或更高版本**（需要内置 `node:sqlite`）。
-- 可选：**FFmpeg / FFprobe**，用于转码、探测媒体信息和提取缩略图。
-- 可选：现代浏览器（Chrome、Edge、Safari、Firefox）。
+- **Node.js 22.5 or newer** (for built-in `node:sqlite`).
+- Optional: **FFmpeg / FFprobe** for transcoding, media probing and thumbnails.
+- Optional: a modern browser (Chrome, Edge, Safari, Firefox).
 
-项目没有 npm 依赖，不需要 `npm install`。
+There are no npm dependencies, so `npm install` is not required.
 
-### 1. 获取代码
+### 1. Clone
 
 ```bash
 git clone https://github.com/Yank8695/medianest-demo.git
 cd medianest-demo
 ```
 
-### 2. 创建本地配置
-
-复制示例配置：
+### 2. Create local configuration
 
 ```bash
 mkdir -p data
 cp config.example.json data/config.json
 ```
 
-Windows 命令提示符：
+Windows Command Prompt:
 
 ```bat
 mkdir data
 copy config.example.json data\config.json
 ```
 
-然后编辑 `data/config.json`，把 `libraries` 里的路径改成你自己的媒体目录。最少可以只保留一个媒体库：
+Edit `data/config.json` and replace the library paths with your own folders. A minimal library entry looks like this:
 
 ```json
 {
   "id": "movies",
-  "name": "电影",
+  "name": "Movies",
   "type": "movies",
   "path": "D:/Media/Movies",
   "paths": ["D:/Media/Movies"],
@@ -94,126 +96,126 @@ copy config.example.json data\config.json
 }
 ```
 
-`type` 可选：`movies`、`tvshows`、`homevideos`、`photos`、`music`。
+Supported `type` values: `movies`, `tvshows`, `homevideos`, `photos`, `music`.
 
-### 3. 启动
+### 3. Start
 
 ```bash
 npm start
 ```
 
-或者：
+Or:
 
 ```bash
 node server/src/main.js
 ```
 
-默认地址：
+Default URL:
 
 ```text
 http://127.0.0.1:8099
 ```
 
-局域网设备访问：
+From another device on the same LAN:
 
 ```text
-http://<这台电脑的局域网IP>:8099
+http://<this-computer-LAN-IP>:8099
 ```
 
-### 4. 添加媒体库
+### 4. Add a library
 
-打开网页后进入 **设置 → 媒体库 → 新建媒体库**，选择目录和类型，保存后执行扫描。也可以在 `data/config.json` 中预先写好媒体库，再启动服务。
+Open **Settings → Libraries → New Library**, choose a folder and type, save, then scan. You can also define libraries in `data/config.json` before starting.
 
-### 5. 开启登录（可选）
+### 5. Enable login (optional)
 
-默认配置不启用账号。若要给局域网多人使用，进入 **设置 → 用户与登录**，创建管理员账号并开启“需要登录”。不要在生产环境使用默认空密码。
+Authentication is disabled in the example config. For shared LAN use, open **Settings → Users & Login**, create an administrator and enable “require login”. Never keep an empty password in production.
 
-## 配置说明
+## Configuration
 
-`data/config.json` 的常用字段：
+Common fields in `data/config.json`:
 
-| 字段 | 说明 |
+| Field | Description |
 | --- | --- |
-| `serverName` | 网页标题和关于页显示的名称 |
-| `port` | 监听端口，默认 `8099` |
-| `bind` | 监听地址；`0.0.0.0` 允许局域网访问，`127.0.0.1` 仅本机 |
-| `dataDir` | 数据库、歌词、字幕、用户等持久数据目录 |
-| `cacheDir` | 图片、缩略图、转码临时文件等缓存目录 |
-| `libraries` | 媒体库数组，每个库有 `id`、`name`、`type`、`path`、`paths` |
-| `ffmpegPath` | `auto` 或 ffmpeg 可执行文件路径 |
-| `auth.usersEnabled` | 是否要求账号登录 |
-| `scrape.tmdbApiKey` | 可选，填写后才启用 TMDB |
-| `network.proxy` | 可选，刮削或在线源需要代理时填写 |
+| `serverName` | Name shown in the UI and About page |
+| `port` | Listen port, default `8099` |
+| `bind` | `0.0.0.0` for LAN access, `127.0.0.1` for local only |
+| `dataDir` | Database, lyrics, subtitles and user data |
+| `cacheDir` | Artwork, thumbnails and temporary transcoding files |
+| `libraries` | Array of libraries with `id`, `name`, `type`, `path`, `paths` |
+| `ffmpegPath` | `auto` or an explicit ffmpeg path |
+| `auth.usersEnabled` | Require account login |
+| `scrape.tmdbApiKey` | Optional TMDB API key |
+| `network.proxy` | Optional proxy for scraping or online sources |
 
-完整默认值见 `server/src/config.js`。
+See `server/src/config.js` for all defaults.
 
-## 目录结构
+## Project Layout
 
 ```text
 medianest-demo/
 ├─ server/
-│  ├─ src/                 # Node.js 服务端源码
-│  └─ defaults/            # 默认点播源与直播源
+│  ├─ src/                 # Node.js server source
+│  └─ defaults/            # Default online-video and live-TV sources
 ├─ web/
-│  ├─ js/                  # 原生 JavaScript 前端
-│  ├─ css/                 # 主题与布局
-│  ├─ assets/              # 图标
-│  └─ vendor/              # hls.js / mpegts.js 播放内核
-├─ android/                # 可选 Android WebView 壳
-├─ config.example.json     # 配置示例，不含个人路径
-├─ start.bat               # Windows 启动脚本
-├─ start.sh                # Linux/macOS 启动脚本
-└─ README.md / README.en.md
+│  ├─ js/                  # Vanilla JavaScript frontend
+│  ├─ css/                 # Themes and layout
+│  ├─ assets/              # Icons
+│  └─ vendor/              # hls.js / mpegts.js player kernels
+├─ android/                # Optional Android WebView shell
+├─ config.example.json     # Example config with no personal paths
+├─ start.bat               # Windows launcher
+├─ start.sh                # Linux/macOS launcher
+└─ README.md / README.zh-CN.md
 ```
 
-运行时生成的 `data/`、`cache/`、`logs/`、`runtime/` 不会提交到 Git。
+Runtime folders `data/`, `cache/`, `logs/` and `runtime/` are intentionally ignored by Git.
 
-## 技术栈
+## Tech Stack
 
-- Node.js 22+，仅使用内置模块。
-- `node:sqlite` 本地索引库。
-- 原生 JavaScript、HTML、CSS，无前端框架、无打包步骤。
-- FFmpeg / FFprobe 转码与媒体探测。
-- hls.js、mpegts.js 播放内核（已内置在 `web/vendor`）。
-- 可选 Android WebView 壳。
+- Node.js 22+, built-in modules only.
+- `node:sqlite` for the local index.
+- Vanilla JavaScript, HTML and CSS; no frontend framework or bundler.
+- FFmpeg / FFprobe for transcoding and media probing.
+- hls.js and mpegts.js player kernels (bundled in `web/vendor`).
+- Optional Android WebView shell.
 
-## 参考与致谢
+## References and Credits
 
-界面与功能设计参考了以下开源项目：
+The UI and feature design were informed by these open-source projects:
 
-- [Jellyfin](https://github.com/jellyfin/jellyfin) — 媒体库组织、元数据字段、多用户权限。
-- [Emby](https://github.com/MediaBrowser/Emby) — 界面结构、播放器设置和媒体库交互。
-- [Amane](https://github.com/sqzw-x/amane) — 影片多源刮削、按番号聚合元数据、站点专用解析。
-- [LibreTV](https://github.com/LibreSpark/LibreTV) — 在线点播源聚合与换源交互。
-- [TVBoxOSC](https://github.com/o0HalfLife0o/TVBoxOSC) — TVBox 订阅配置兼容。
-- [hls.js](https://github.com/video-dev/hls.js) — HLS 播放内核。
-- [mpegts.js](https://github.com/xqq/mpegts.js) — FLV / TS 低延迟播放内核。
+- [Jellyfin](https://github.com/jellyfin/jellyfin) — media organization, metadata fields and multi-user permissions.
+- [Emby](https://github.com/MediaBrowser/Emby) — interface structure, player settings and library interactions.
+- [Amane](https://github.com/sqzw-x/amane) — multi-source movie scraping, number-based metadata aggregation and site-specific parsers.
+- [LibreTV](https://github.com/LibreSpark/LibreTV) — online source aggregation and source switching.
+- [TVBoxOSC](https://github.com/o0HalfLife0o/TVBoxOSC) — TVBox subscription compatibility.
+- [hls.js](https://github.com/video-dev/hls.js) — HLS playback kernel.
+- [mpegts.js](https://github.com/xqq/mpegts.js) — low-latency FLV/TS playback kernel.
 
-这些项目与影栖 MediaNest 没有隶属或担保关系。第三方播放器内核的许可证保留在 `web/vendor` 目录。
+These projects are not affiliated with or endorsing MediaNest. Third-party licenses remain in `web/vendor`.
 
-## 常见问题
+## FAQ
 
-**启动时报 `node:sqlite` 不存在？**  
-请升级到 Node.js 22.5 或更高版本。
+**`node:sqlite` is missing at startup?**  
+Upgrade to Node.js 22.5 or newer.
 
-**页面能打开但没有媒体？**  
-检查 `data/config.json` 里的路径是否存在、媒体库是否启用，然后在设置页手动扫描。
+**The page loads but shows no media?**  
+Check that paths in `data/config.json` exist, the library is enabled, then run a manual scan in Settings.
 
-**视频不能播放或黑屏？**  
-优先检查浏览器是否支持该编码；HEVC 等格式需要 FFmpeg 转码。确认 `ffmpegPath` 配置正确。
+**Video is black or does not play?**  
+Check browser codec support. HEVC and similar formats need FFmpeg transcoding; verify `ffmpegPath`.
 
-**刮削没有结果？**  
-部分站点有地区限制或需要 Cookie/API Key。先在设置页测试源连通性，必要时配置代理或 TMDB Key。
+**Scraping returns nothing?**  
+Some sources are region-blocked or need cookies/API keys. Test source connectivity in Settings and configure a proxy or TMDB key if needed.
 
-**音乐没有歌词？**  
-优先读取音频内嵌歌词和同目录 `.lrc`；没有时再尝试网易云/LRCLIB。在线接口可能限流，稍后可在歌曲右键菜单重新匹配。
+**Music has no lyrics?**  
+Embedded lyrics and a same-name `.lrc` file are tried first, then NetEase/LRCLIB. Online APIs may rate-limit; retry from the track context menu later.
 
-## 参与测试
+## Testing and Feedback
 
-欢迎提交 Issue、测试反馈和改进建议。请勿在 Issue 中粘贴个人媒体路径、账号密码、API Key、Cookie 或未授权的影视内容。
+Issues, test reports and suggestions are welcome. Please do not post personal media paths, passwords, API keys, cookies or unauthorized media in issues.
 
-如果这个项目对你有帮助，欢迎 Star、Fork 和分享测试结果。
+If this project helps you, a Star, Fork or test report is appreciated.
 
 ## License
 
-原始代码采用 MIT License，详见 [LICENSE](LICENSE)。第三方组件遵循其各自许可证。
+Original code is released under the MIT License; see [LICENSE](LICENSE). Third-party components keep their own licenses.
