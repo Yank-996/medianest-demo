@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<album>
+  <title>北岸</title>
+  <artist>北岸乐队</artist>
+  <albumartist>北岸乐队</albumartist>
+  <year>2023</year>
+  <genre>独立 / 摇滚</genre>
+  <plot>一张关于海风、旧公路和朋友的现场录音。</plot>
+  <thumb>cover.jpg</thumb>
+  <track><title>北岸</title><track>1</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>旧公路</title><track>2</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>朋友的房间</title><track>3</track><disc>1</disc><runtime>30</runtime></track>
+</album>

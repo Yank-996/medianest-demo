@@ -170,6 +170,17 @@
   .panel h3{margin:0 0 12px;font-size:19px;letter-spacing:-.015em}
   .panel p{margin:0 0 16px;color:var(--muted);font-size:14px}
   .panel p:last-child{margin-bottom:0}
+  .settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .setting-card{padding:20px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015))}
+  .setting-card .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 7px;border-radius:6px;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid rgba(43,214,168,.28);background:rgba(43,214,168,.07)}
+  .setting-card h3{margin:10px 0 6px;font-size:15.5px;letter-spacing:-.01em}
+  .setting-card p{margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .setting-card ul{margin:0;padding-left:16px;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .setting-card li{margin:5px 0}
+  .setting-card b{color:var(--text)}
+  .setting-card code{font-family:var(--mono);font-size:11px;color:#a9e8d6;background:rgba(43,214,168,.07);padding:1px 4px;border-radius:4px}
+  @media(max-width:1050px){.settings-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:680px){.settings-grid{grid-template-columns:1fr}}
   .bullets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .bullets li{position:relative;padding-left:22px;color:#c6d1d5;font-size:14px}
   .bullets li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(43,214,168,.09)}
@@ -235,9 +246,11 @@
     <nav class="nav" aria-label="Primary">
       <a href="#features"><span class="lang-en inline">Features</span><span class="lang-zh inline">功能</span></a>
       <a href="#screenshots"><span class="lang-en inline">Screenshots</span><span class="lang-zh inline">截图</span></a>
-      <a href="#start"><span class="lang-en inline">Quick start</span><span class="lang-zh inline">快速开始</span></a>
+      <a href="#start"><span class="lang-en inline">Guide</span><span class="lang-zh inline">教程</span></a>
+      <a href="#libraries"><span class="lang-en inline">Libraries</span><span class="lang-zh inline">媒体库</span></a>
+      <a href="#settings"><span class="lang-en inline">Settings</span><span class="lang-zh inline">设置</span></a>
+      <a href="demo.html" style="color:var(--accent)"><span class="lang-en inline">Demo</span><span class="lang-zh inline">演示</span></a>
       <a href="#hosting"><span class="lang-en inline">Hosting</span><span class="lang-zh inline">部署</span></a>
-      <a href="#faq">FAQ</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -259,8 +272,9 @@
             <h1 id="hero-title">Your media.<br><span>Your library.</span><br>Your nest.</h1>
             <p class="lead">MediaNest turns ordinary folders into a private streaming library for movies, TV, music, photos, online video and live TV — with one small Node.js service and a clean web UI for desktop and mobile.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#start">Get started <span aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost" href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">View on GitHub</a>
+              <a class="btn btn-primary" href="demo.html">Open the fake-data demo <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#start">Read the full guide</a>
+              <a class="btn btn-ghost" href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer">Run full app</a>
             </div>
             <p class="hero-note">No Docker. No npm dependencies. No frontend build step.</p>
           </div>
@@ -269,8 +283,9 @@
             <h1 id="hero-title-zh">你的媒体。<br><span>你的媒体库。</span><br>你的影栖。</h1>
             <p class="lead">影栖 MediaNest 把普通文件夹变成一个私人的流媒体中心：电影、剧集、音乐、照片、在线影视和直播电视，一个轻量 Node.js 服务加一套干净的网页界面，电脑和手机都能用。</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#start">开始使用 <span aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost" href="https://github.com/Yank8695/medianest-demo" target="_blank" rel="noreferrer">在 GitHub 查看</a>
+              <a class="btn btn-primary" href="demo.html">打开假数据演示 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#start">阅读完整教程</a>
+              <a class="btn btn-ghost" href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer">运行完整版</a>
             </div>
             <p class="hero-note">无需 Docker，无需 npm 依赖，无需前端构建。</p>
           </div>
@@ -285,14 +300,14 @@
 
       <div class="notice">
         <span class="notice-icon">NOTE</span>
-        <div class="lang-en"><b>This page is the static project showcase.</b> GitHub Pages can host this guide and the screenshots, but the full MediaNest app needs a Node.js runtime and access to your own media folders. Run it locally, in a Codespace, or on a VPS.</div>
-        <div class="lang-zh"><b>本页是静态项目展示站。</b>GitHub Pages 只能托管这份教程和截图；完整版 MediaNest 需要 Node.js 运行环境和你的媒体目录。请在本地、Codespace 或 VPS 上运行。</div>
+        <div class="lang-en"><b>This page is the static project showcase.</b> GitHub Pages can host this guide, the screenshots and a separate fake-data demo page, but the full MediaNest app needs a Node.js runtime and access to your own media folders. Run it locally, in a Codespace, or on a VPS.</div>
+        <div class="lang-zh"><b>本页是静态项目展示站。</b>GitHub Pages 只能托管这份教程、截图和一个独立的假数据演示页；完整版 MediaNest 需要 Node.js 运行环境和你的媒体目录。请在本地、Codespace 或 VPS 上运行。</div>
       </div>
 
       <div class="stats" aria-label="Project facts">
         <div class="stat"><b>5</b><span class="lang-en inline">library types</span><span class="lang-zh inline">种媒体库类型</span></div>
-        <div class="stat"><b>0</b><span class="lang-en inline">runtime dependencies</span><span class="lang-zh inline">个运行时依赖</span></div>
-        <div class="stat"><b>3</b><span class="lang-en inline">desktop platforms</span><span class="lang-zh inline">个桌面平台</span></div>
+        <div class="stat"><b>11</b><span class="lang-en inline">settings sections</span><span class="lang-zh inline">个设置页签</span></div>
+        <div class="stat"><b>14</b><span class="lang-en inline">demo screenshots</span><span class="lang-zh inline">张演示截图</span></div>
         <div class="stat"><b>1</b><span class="lang-en inline">web UI for all devices</span><span class="lang-zh inline">套全端网页界面</span></div>
       </div>
     </div>
@@ -371,8 +386,8 @@
         <div>
           <p class="kicker">02 / Screenshots</p>
           <h2 id="screenshots-title"><span class="lang-en inline">A tour of the demo library</span><span class="lang-zh inline">演示媒体库一览</span></h2>
-          <p class="lang-en">Every screenshot on this page uses the synthetic demo library — not a personal media collection. Click any image to enlarge it.</p>
-          <p class="lang-zh">本页所有截图都来自合成演示库，不包含任何个人媒体。点击图片可放大查看。</p>
+          <p class="lang-en">Every screenshot on this page uses the synthetic demo library or the fake-data demo page — not a personal collection or a real IPTV subscription. Click any image to enlarge it.</p>
+          <p class="lang-zh">本页所有截图都来自合成演示库或假数据演示页，不包含个人媒体，也不展示真实 IPTV 订阅。点击图片可放大查看。</p>
         </div>
         <span class="section-note">CLICK TO ZOOM</span>
       </div>
@@ -414,6 +429,26 @@
           <img src="screenshots/music-player.png" width="967" height="891" loading="lazy" alt="Full-screen music player with vinyl artwork and scrolling lyrics">
           <figcaption><b>09</b><span class="lang-en">Music player — vinyl artwork, scrolling lyrics, queue and play modes.</span><span class="lang-zh">音乐播放器 — 黑胶封面、滚动歌词、播放队列和播放模式。</span></figcaption>
         </figure>
+        <figure class="shot">
+          <img src="screenshots/homevideos.png" width="967" height="891" loading="lazy" alt="Family videos and photos demo with date timeline and photo tiles">
+          <figcaption><b>10</b><span class="lang-en">Family videos &amp; photos — timeline by date, folder filters, photo viewer and slideshow. Fake-data demo screen.</span><span class="lang-zh">家庭视频与照片 — 按日期时间线、文件夹筛选、照片查看器和幻灯片。假数据演示截图。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/mixed.png" width="967" height="891" loading="lazy" alt="Mixed library demo with movies, series, albums and photos in one folder">
+          <figcaption><b>11</b><span class="lang-en">Mixed library — one folder auto-splits into movies, series, albums and photos. Fake-data demo screen.</span><span class="lang-zh">混合库 — 一个目录自动识别为电影、剧集、专辑和照片。假数据演示截图。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/online.png" width="967" height="891" loading="lazy" alt="Online video demo with fictional sources and sample results">
+          <figcaption><b>12</b><span class="lang-en">Online video — fictional sources only. Real deployments must use sources you are authorized to access.</span><span class="lang-zh">在线影视 — 只使用虚构源。正式部署请只添加你有权访问的来源。</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/live.png" width="967" height="891" loading="lazy" alt="Live TV demo with fictional channels and groups">
+          <figcaption><b>13</b><span class="lang-en">Live TV — fictional demo channels, group filters and favorites. No real broadcaster or stream is shown.</span><span class="lang-zh">直播电视 — 虚构演示频道、分组筛选和收藏。不展示真实电视台或直播流。</span></figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="screenshots/settings.png" width="967" height="891" loading="lazy" alt="Settings demo with eleven sections and read-only fields">
+          <figcaption><b>14</b><span class="lang-en">Settings — 11 sections, from scraper credentials to runtime status. The demo is read-only.</span><span class="lang-zh">设置 — 11 个页签，从刮削凭据到运行状态。演示页为只读。</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -423,10 +458,10 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">03 / Quick start</p>
-          <h2 id="start-title"><span class="lang-en inline">From clone to first scan</span><span class="lang-zh inline">从克隆到第一次扫描</span></h2>
-          <p class="lang-en">A complete install takes about three minutes. No package manager, database server or build pipeline.</p>
-          <p class="lang-zh">完整安装大约三分钟，不需要包管理器、数据库服务或构建流程。</p>
+          <p class="kicker">03 / Zero to one</p>
+          <h2 id="start-title"><span class="lang-en inline">From an empty folder to your first playback</span><span class="lang-zh inline">从空文件夹到第一次播放</span></h2>
+          <p class="lang-en">This is the long version. Follow the steps in order; each one ends with a check so you know it worked before moving on.</p>
+          <p class="lang-zh">这是完整版教程。按顺序操作，每一步都有检查点，确认成功后再进入下一步。</p>
         </div>
         <span class="section-note">WINDOWS / LINUX / MACOS</span>
       </div>
@@ -434,118 +469,382 @@
       <div class="steps">
         <article class="step">
           <div>
-            <h3 class="lang-en">Install the runtime</h3><h3 class="lang-zh">安装运行环境</h3>
-            <p class="lang-en">Install <b>Node.js 22.5 or newer</b> — MediaNest uses the built-in <span class="inline-code">node:sqlite</span> module. FFmpeg is optional but recommended for transcoding, probing and thumbnails.</p>
-            <p class="lang-zh">安装 <b>Node.js 22.5 或更新版本</b> —— 项目使用内置的 <span class="inline-code">node:sqlite</span>。FFmpeg 是可选项，但建议安装，用于转码、探测和缩略图。</p>
-            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>node --version
-ffmpeg -version</code></pre></div>
+            <h3 class="lang-en">1. Prepare one media root and five subfolders</h3><h3 class="lang-zh">1. 准备一个媒体根目录和五个子目录</h3>
+            <p class="lang-en">Keep media, configuration and cache separate. A simple layout is enough; you can add more folders later. Do not put personal media inside the code directory.</p>
+            <p class="lang-zh">媒体、配置和缓存分开放。下面是最简单的目录结构，以后还可以继续加目录。不要把个人媒体放进代码目录。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>D:\Media\
+  Movies\          # movies
+  TV\              # series, one folder per show
+  Music\           # artist / album folders
+  Family\          # photos and family videos
+  Inbox\           # optional: mixed auto-detect
+
+data\              # config.json + SQLite index
+cache\             # artwork, lyrics, transcode cache</code></pre></div>
+            <p class="lang-en" style="margin-top:12px"><b>Check:</b> the folders exist and the account running Node.js can read them. On Windows, avoid OneDrive-synced folders for very large libraries.</p>
+            <p class="lang-zh" style="margin-top:12px"><b>检查：</b>目录已经存在，运行 Node.js 的账号有读取权限。Windows 上不建议把超大媒体库放在 OneDrive 同步目录里。</p>
           </div>
         </article>
 
         <article class="step">
           <div>
-            <h3 class="lang-en">Clone and create your config</h3><h3 class="lang-zh">克隆并创建配置</h3>
-            <p class="lang-en">The repository contains no personal paths. Copy the example config, then point each library at your own folder.</p>
-            <p class="lang-zh">仓库不包含任何个人路径。复制示例配置，再把每个媒体库指向你自己的目录。</p>
+            <h3 class="lang-en">2. Install Node.js 22.5+ and FFmpeg</h3><h3 class="lang-zh">2. 安装 Node.js 22.5+ 和 FFmpeg</h3>
+            <p class="lang-en">MediaNest uses the built-in <span class="inline-code">node:sqlite</span> module, so Node.js must be <b>22.5 or newer</b>. FFmpeg is optional for direct play, but required for probing, thumbnails, HEVC/AV1 transcoding and audio conversion.</p>
+            <p class="lang-zh">影栖使用内置的 <span class="inline-code">node:sqlite</span>，所以 Node.js 必须 <b>22.5 或更新</b>。FFmpeg 对纯直连播放是可选的，但探测、缩略图、HEVC/AV1 转码和音频转换都需要它。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>node --version     # must be v22.5.0 or newer
+npm --version
+ffmpeg -version
+ffprobe -version</code></pre></div>
+            <p class="lang-en" style="margin-top:12px">Install Node from nodejs.org (LTS 22.x). On Windows, FFmpeg can be installed with <span class="inline-code">winget install Gyan.FFmpeg</span>; on macOS use <span class="inline-code">brew install ffmpeg</span>; on Debian/Ubuntu use <span class="inline-code">sudo apt install ffmpeg</span>. Restart the terminal after installation.</p>
+            <p class="lang-zh" style="margin-top:12px">Node 从 nodejs.org 下载 LTS 22.x。Windows 可用 <span class="inline-code">winget install Gyan.FFmpeg</span> 安装 FFmpeg；macOS 用 <span class="inline-code">brew install ffmpeg</span>；Debian/Ubuntu 用 <span class="inline-code">sudo apt install ffmpeg</span>。安装后重新打开终端。</p>
+            <p class="lang-en"><b>Check:</b> all four commands print a version. If FFmpeg is not on PATH, set <span class="inline-code">ffmpegPath</span> and <span class="inline-code">ffprobePath</span> in the config to absolute paths.</p>
+            <p class="lang-zh"><b>检查：</b>四条命令都能输出版本号。如果 FFmpeg 不在 PATH，在配置里把 <span class="inline-code">ffmpegPath</span> 和 <span class="inline-code">ffprobePath</span> 改成绝对路径。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">3. Get the code</h3><h3 class="lang-zh">3. 获取代码</h3>
+            <p class="lang-en">Clone the public demo repository, or download the ZIP and extract it. There is no <span class="inline-code">npm install</span> step and no frontend build step.</p>
+            <p class="lang-zh">克隆公开演示仓库，或者下载 ZIP 解压。项目没有 <span class="inline-code">npm install</span>，也没有前端构建步骤。</p>
             <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/Yank8695/medianest-demo.git
-cd medianest-demo
+cd medianest-demo</code></pre></div>
+            <p class="lang-en" style="margin-top:12px"><b>Check:</b> you can see <span class="inline-code">server/</span>, <span class="inline-code">web/</span> and <span class="inline-code">config.example.json</span>. Do not run the server from a read-only folder.</p>
+            <p class="lang-zh" style="margin-top:12px"><b>检查：</b>能看到 <span class="inline-code">server/</span>、<span class="inline-code">web/</span> 和 <span class="inline-code">config.example.json</span>。不要在只读目录里运行服务。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">4. Create the runtime config</h3><h3 class="lang-zh">4. 创建运行配置</h3>
+            <p class="lang-en">Copy the example config. The <span class="inline-code">data</span> directory holds <span class="inline-code">config.json</span> and the SQLite index; the <span class="inline-code">cache</span> directory holds artwork, lyrics and transcoded segments.</p>
+            <p class="lang-zh">复制示例配置。<span class="inline-code">data</span> 目录保存 <span class="inline-code">config.json</span> 和 SQLite 索引；<span class="inline-code">cache</span> 目录保存海报、歌词和转码分片。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code># Windows
 mkdir data
+copy config.example.json data\config.json
+
+# macOS / Linux
+mkdir -p data
 cp config.example.json data/config.json</code></pre></div>
-            <p class="lang-en" style="margin-top:12px">Windows Command Prompt:</p><p class="lang-zh" style="margin-top:12px">Windows 命令提示符：</p>
-            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>mkdir data
-copy config.example.json data\config.json</code></pre></div>
+            <p class="lang-en" style="margin-top:12px">Key top-level fields: <span class="inline-code">serverName</span> (shown in the UI), <span class="inline-code">port</span> (default 8099), <span class="inline-code">bind</span> (<span class="inline-code">0.0.0.0</span> for LAN access, <span class="inline-code">127.0.0.1</span> for local only), <span class="inline-code">dataDir</span>, <span class="inline-code">cacheDir</span>, <span class="inline-code">libraries</span>, <span class="inline-code">scan</span>, <span class="inline-code">playback</span>, <span class="inline-code">network</span>, <span class="inline-code">scrape</span>, <span class="inline-code">auth</span>, <span class="inline-code">subtitles</span> and <span class="inline-code">ui</span>.</p>
+            <p class="lang-zh" style="margin-top:12px">常用顶层字段：<span class="inline-code">serverName</span>（界面显示名）、<span class="inline-code">port</span>（默认 8099）、<span class="inline-code">bind</span>（局域网访问用 <span class="inline-code">0.0.0.0</span>，只本机用 <span class="inline-code">127.0.0.1</span>）、<span class="inline-code">dataDir</span>、<span class="inline-code">cacheDir</span>、<span class="inline-code">libraries</span>、<span class="inline-code">scan</span>、<span class="inline-code">playback</span>、<span class="inline-code">network</span>、<span class="inline-code">scrape</span>、<span class="inline-code">auth</span>、<span class="inline-code">subtitles</span> 和 <span class="inline-code">ui</span>。</p>
+            <p class="lang-en"><b>Check:</b> <span class="inline-code">data/config.json</span> exists and is valid JSON. A trailing comma will stop the server at startup.</p>
+            <p class="lang-zh"><b>检查：</b><span class="inline-code">data/config.json</span> 已存在且是合法 JSON。多一个逗号都会让服务启动失败。</p>
           </div>
         </article>
 
         <article class="step">
           <div>
-            <h3 class="lang-en">Add one library</h3><h3 class="lang-zh">添加一个媒体库</h3>
-            <p class="lang-en">Edit the <span class="inline-code">libraries</span> array. Supported types are <span class="inline-code">movies</span>, <span class="inline-code">tvshows</span>, <span class="inline-code">homevideos</span>, <span class="inline-code">photos</span> and <span class="inline-code">music</span>.</p>
-            <p class="lang-zh">编辑 <span class="inline-code">libraries</span> 数组。支持的类型有 <span class="inline-code">movies</span>、<span class="inline-code">tvshows</span>、<span class="inline-code">homevideos</span>、<span class="inline-code">photos</span> 和 <span class="inline-code">music</span>。</p>
-            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>{
-  "id": "movies",
-  "name": "Movies",
-  "type": "movies",
-  "path": "D:/Media/Movies",
-  "paths": ["D:/Media/Movies"],
-  "kind": "local",
-  "enabled": true,
-  "scanOnStart": false
-}</code></pre></div>
+            <h3 class="lang-en">5. Add all five library types</h3><h3 class="lang-zh">5. 添加五种媒体库</h3>
+            <p class="lang-en">Each library needs a unique <span class="inline-code">id</span>, a display <span class="inline-code">name</span>, a <span class="inline-code">type</span>, and one or more directories in <span class="inline-code">paths</span>. Supported types are <span class="inline-code">movies</span>, <span class="inline-code">tvshows</span>, <span class="inline-code">music</span>, <span class="inline-code">homevideos</span> and <span class="inline-code">mixed</span>. There is no separate <span class="inline-code">photos</span> type: home videos and photos share <span class="inline-code">homevideos</span>.</p>
+            <p class="lang-zh">每个媒体库需要唯一的 <span class="inline-code">id</span>、显示名 <span class="inline-code">name</span>、类型 <span class="inline-code">type</span>，以及一个或多个目录 <span class="inline-code">paths</span>。支持的类型是 <span class="inline-code">movies</span>、<span class="inline-code">tvshows</span>、<span class="inline-code">music</span>、<span class="inline-code">homevideos</span> 和 <span class="inline-code">mixed</span>。没有单独的 <span class="inline-code">photos</span> 类型：家庭视频和照片共用 <span class="inline-code">homevideos</span>。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>"libraries": [
+  { "id": "movies", "name": "Movies", "type": "movies",
+    "paths": ["D:/Media/Movies"], "kind": "local",
+    "enabled": true, "scanOnStart": false },
+  { "id": "tv", "name": "TV", "type": "tvshows",
+    "paths": ["D:/Media/TV"], "kind": "local",
+    "enabled": true, "scanOnStart": false },
+  { "id": "music", "name": "Music", "type": "music",
+    "paths": ["D:/Media/Music"], "kind": "local",
+    "enabled": true, "scanOnStart": false },
+  { "id": "family", "name": "Family", "type": "homevideos",
+    "paths": ["D:/Media/Family"], "kind": "local",
+    "enabled": true, "scanOnStart": false },
+  { "id": "inbox", "name": "Mixed Inbox", "type": "mixed",
+    "paths": ["D:/Media/Inbox"], "kind": "local",
+    "enabled": true, "scanOnStart": false }
+]</code></pre></div>
+            <p class="lang-en" style="margin-top:12px"><span class="inline-code">kind</span> is <span class="inline-code">local</span> for a disk or <span class="inline-code">cloud</span> for a mounted cloud drive. <span class="inline-code">scanOnStart</span> is per library; keep it false for very large libraries and scan manually the first time.</p>
+            <p class="lang-zh" style="margin-top:12px"><span class="inline-code">kind</span> 对本地磁盘用 <span class="inline-code">local</span>，对挂载的云盘用 <span class="inline-code">cloud</span>。<span class="inline-code">scanOnStart</span> 是按库设置的；超大媒体库第一次建议设为 false，手动扫描。</p>
+            <p class="lang-en"><b>Check:</b> every <span class="inline-code">paths</span> entry exists on the machine running the server. Network shares must be mounted as a drive or path first.</p>
+            <p class="lang-zh"><b>检查：</b>每个 <span class="inline-code">paths</span> 目录在运行服务的机器上都存在。网络共享必须先挂载成盘符或路径。</p>
           </div>
         </article>
 
         <article class="step">
           <div>
-            <h3 class="lang-en">Start the server</h3><h3 class="lang-zh">启动服务</h3>
-            <p class="lang-en">Open <span class="inline-code">http://127.0.0.1:8099</span>. For another device on the same network, use your computer's LAN IP and make sure the port is allowed through the firewall.</p>
-            <p class="lang-zh">打开 <span class="inline-code">http://127.0.0.1:8099</span>。局域网其他设备请使用电脑的局域网 IP，并确保防火墙允许该端口。</p>
+            <h3 class="lang-en">6. Start the server and open the web UI</h3><h3 class="lang-zh">6. 启动服务并打开网页</h3>
+            <p class="lang-en">Start from the repository root. The first start creates the SQLite database and default settings.</p>
+            <p class="lang-zh">在仓库根目录启动。第一次启动会创建 SQLite 数据库和默认设置。</p>
             <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>npm start
-# or
-node server/src/main.js</code></pre></div>
+
+# or with explicit options
+node server/src/main.js --port 8099 --host 0.0.0.0 --data data</code></pre></div>
+            <p class="lang-en" style="margin-top:12px">Open <span class="inline-code">http://127.0.0.1:8099</span>. If the port is busy, choose another port and open that one. Keep the terminal open; closing it stops the service unless you use the built-in autostart option.</p>
+            <p class="lang-zh" style="margin-top:12px">打开 <span class="inline-code">http://127.0.0.1:8099</span>。端口被占用就换一个端口并打开对应地址。终端要保留；关闭终端服务会停止，除非使用设置里的开机自启。</p>
+            <p class="lang-en"><b>Check:</b> the home page loads, and the sidebar shows your library names. If not, read the terminal error before changing the config.</p>
+            <p class="lang-zh"><b>检查：</b>首页能打开，侧栏能看到媒体库名称。如果不行，先看终端报错，再改配置。</p>
           </div>
         </article>
 
         <article class="step">
           <div>
-            <h3 class="lang-en">Scan, scrape and play</h3><h3 class="lang-zh">扫描、刮削并播放</h3>
-            <p class="lang-en">Open <b>Settings → Libraries</b>, confirm the folder, then run a scan. Metadata and artwork are matched afterwards. Music scans read embedded tags first, then try local LRC files and online lyrics.</p>
-            <p class="lang-zh">打开 <b>设置 → 媒体库</b>，确认目录后执行扫描。扫描完成后再匹配元数据和海报。音乐库会先读取内嵌标签，再尝试本地 LRC 和在线歌词。</p>
+            <h3 class="lang-en">7. Add or edit libraries from the UI</h3><h3 class="lang-zh">7. 在界面里添加或编辑媒体库</h3>
+            <p class="lang-en">Open <b>Settings → Libraries → Add library</b>. Choose a name and one of the five types, choose local disk or mounted cloud drive, then add one or more media directories. The same library can span several disks.</p>
+            <p class="lang-zh">打开 <b>设置与扫描 → 媒体库 → 添加媒体库</b>。填写名称，选择五种类型之一，选择本地硬盘或挂载的云盘，然后添加一个或多个媒体目录。同一个库可以跨多块硬盘。</p>
+            <ul class="bullets" style="margin-top:12px">
+              <li><b class="lang-en inline">Browse server directory</b><b class="lang-zh inline">浏览服务器目录</b> <span class="lang-en inline">— the picker shows folders as the server sees them, not your browser's local disk.</span><span class="lang-zh inline">— 选择器看到的是服务器本机目录，不是浏览器的本地磁盘。</span></li>
+              <li><b class="lang-en inline">Scan on start</b><b class="lang-zh inline">启动时扫描</b> <span class="lang-en inline">— enable only for small libraries; large NAS/cloud libraries should scan manually.</span><span class="lang-zh inline">— 只建议小库开启；大 NAS/云盘库手动扫描。</span></li>
+              <li><b class="lang-en inline">Per-library scraper</b><b class="lang-zh inline">按库指定刮削</b> <span class="lang-en inline">— leave empty to follow the global priority.</span><span class="lang-zh inline">— 留空表示跟随全局优先级。</span></li>
+            </ul>
+            <p class="lang-en"><b>Check:</b> the library card shows the correct folder and item count after the first scan.</p>
+            <p class="lang-zh"><b>检查：</b>第一次扫描后，媒体库卡片显示正确的目录和条目数。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">8. Run the first scan and read the result</h3><h3 class="lang-zh">8. 执行第一次扫描并看懂结果</h3>
+            <p class="lang-en">Go to <b>Settings → Scanning</b>. For the first run, keep scheduled scanning off and click <b>Scan</b> on one library. Scanning is incremental: unchanged files are not read again.</p>
+            <p class="lang-zh">进入 <b>设置与扫描 → 扫描与入库</b>。第一次先把定时扫描关掉，在单个媒体库上点 <b>扫描</b>。扫描是增量的：没有变化的文件不会重复读取。</p>
+            <ul class="bullets" style="margin-top:12px">
+              <li><span class="lang-en inline"><b>0 items?</b> Check the path, permissions, extension, and whether the folder name is in the skip list.</span><span class="lang-zh inline"><b>扫描为 0？</b>检查路径、权限、扩展名，以及目录名是否在跳过列表里。</span></li>
+              <li><span class="lang-en inline"><b>Wrong title?</b> Rename the file/folder and rescan, or use NFO. Metadata matching happens after indexing.</span><span class="lang-zh inline"><b>标题不对？</b>重命名文件/目录后重扫，或使用 NFO。元数据匹配在入库之后进行。</span></li>
+              <li><span class="lang-en inline"><b>Cloud drive?</b> First scan reads directories and NFO; images are prefetched in the background with limited concurrency.</span><span class="lang-zh inline"><b>云盘？</b>首次扫描只读目录和 NFO；图片会在后台按有限并发预取。</span></li>
+            </ul>
+            <p class="lang-en"><b>Check:</b> the library count matches the number of movies/series/albums/photos you expect.</p>
+            <p class="lang-zh"><b>检查：</b>媒体库条目数与你预期的电影/剧集/专辑/照片数量一致。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">9. Enable scraping and choose your sources</h3><h3 class="lang-zh">9. 启用刮削并选择来源</h3>
+            <p class="lang-en">Open <b>Settings → Scraper</b>. Enable online scraping, drag the movie and actor priorities, and test all sources. A source that is unreachable, missing credentials or failing is disabled automatically after the test. TMDB needs an API key; credentials are stored in the local config, never sent to the browser in full.</p>
+            <p class="lang-zh">打开 <b>设置与扫描 → 刮削接口</b>。启用在线刮削，拖动影片和演员优先级，然后点“检测全部接口”。不可访问、缺少凭据或连接失败的接口会在检测后自动关闭。TMDB 需要 API Key；凭据只保存在本地配置，不会完整下发到浏览器。</p>
+            <ul class="bullets" style="margin-top:12px">
+              <li><b class="lang-en inline">Scan then scrape</b><b class="lang-zh inline">扫描后自动刮削</b> <span class="lang-en inline">— new items are matched after each scan.</span><span class="lang-zh inline">— 每次扫描后自动匹配新条目。</span></li>
+              <li><b class="lang-en inline">Random frame fallback</b><b class="lang-zh inline">随机帧兜底</b> <span class="lang-en inline">— use a video frame when no poster is found.</span><span class="lang-zh inline">— 找不到海报时截取视频帧。</span></li>
+              <li><b class="lang-en inline">Batch tasks</b><b class="lang-zh inline">批量任务</b> <span class="lang-en inline">— “only new” is safe; “full rescrape” overwrites existing metadata and artwork.</span><span class="lang-zh inline">—“仅新增”安全；“全部重新刮削”会覆盖已有资料和封面。</span></li>
+            </ul>
+            <p class="lang-en"><b>Check:</b> open a detail page and confirm poster, year, synopsis and cast. If a field is wrong, fix the file name or NFO first, then rescrape.</p>
+            <p class="lang-zh"><b>检查：</b>打开详情页确认海报、年份、简介和演员。字段不对时先改文件名或 NFO，再重新刮削。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">10. Play, resume and switch tracks</h3><h3 class="lang-zh">10. 播放、续播和切换轨道</h3>
+            <p class="lang-en">Open a movie or episode and press Play. MediaNest tries direct play first; if the browser cannot decode the codec, it transcodes with FFmpeg. Use the player panel for subtitles, audio tracks, speed, quality and fullscreen.</p>
+            <p class="lang-zh">打开电影或剧集，点播放。影栖优先直连；浏览器无法解码时自动用 FFmpeg 转码。播放器面板可以选字幕、音轨、倍速、清晰度和全屏。</p>
+            <ul class="bullets" style="margin-top:12px">
+              <li><span class="lang-en inline">Progress is saved every few seconds and on exit; the detail page shows “continue”.</span><span class="lang-zh inline">进度每隔几秒和退出时保存；详情页会显示“继续观看”。</span></li>
+              <li><span class="lang-en inline">External subtitles are found next to the video or in a <span class="inline-code">Subs</span> subfolder; the subtitle library is separate.</span><span class="lang-zh inline">外挂字幕会从视频同目录或 <span class="inline-code">Subs</span> 子目录读取；在线字幕保存在独立字幕库。</span></li>
+              <li><span class="lang-en inline">Black screen usually means HEVC/AV1 or an unsupported container. Verify FFmpeg and transcode settings.</span><span class="lang-zh inline">黑屏通常是 HEVC/AV1 或封装不支持。检查 FFmpeg 和转码设置。</span></li>
+            </ul>
+            <p class="lang-en"><b>Check:</b> pause, close, reopen and confirm the resume position. Switch one subtitle and one audio track.</p>
+            <p class="lang-zh"><b>检查：</b>暂停、关闭、重新打开，确认续播位置。切换一次字幕和一次音轨。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">11. Make it reachable on your LAN — safely</h3><h3 class="lang-zh">11. 安全地让局域网访问</h3>
+            <p class="lang-en">Set <span class="inline-code">bind</span> to <span class="inline-code">0.0.0.0</span> (or pass <span class="inline-code">--host 0.0.0.0</span>), allow the port in the OS firewall, then open the LAN URL shown in <b>Settings → Runtime status</b>. Do not expose the port directly to the public internet without HTTPS and authentication.</p>
+            <p class="lang-zh">把 <span class="inline-code">bind</span> 设为 <span class="inline-code">0.0.0.0</span>（或启动时传 <span class="inline-code">--host 0.0.0.0</span>），在系统防火墙放行端口，然后打开 <b>设置与扫描 → 运行状态</b> 里的局域网地址。没有 HTTPS 和登录认证时，不要把端口直接暴露到公网。</p>
+            <ul class="bullets" style="margin-top:12px">
+              <li><b class="lang-en inline">LAN only</b><b class="lang-zh inline">只局域网</b> <span class="lang-en inline">— use the 192.168.x.x / 10.x.x.x URL, not 127.0.0.1.</span><span class="lang-zh inline">— 用 192.168.x.x / 10.x.x.x 地址，不是 127.0.0.1。</span></li>
+              <li><b class="lang-en inline">Remote</b><b class="lang-zh inline">远程</b> <span class="lang-en inline">— reverse proxy with HTTPS, strong passwords, and a VPN or access list is strongly recommended.</span><span class="lang-zh inline">— 强烈建议用反向代理 + HTTPS + 强密码，再加 VPN 或访问白名单。</span></li>
+              <li><b class="lang-en inline">publicUrl</b><b class="lang-zh inline">publicUrl</b> <span class="lang-en inline">— set it in config after the proxy so generated links use the public address.</span><span class="lang-zh inline">— 配好反代后在配置里设置，生成的链接才会用公网地址。</span></li>
+            </ul>
+            <p class="lang-en"><b>Check:</b> another device on the same Wi-Fi opens the LAN URL and can play a file.</p>
+            <p class="lang-zh"><b>检查：</b>同一 Wi-Fi 下的另一台设备能打开局域网地址并播放文件。</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <div>
+            <h3 class="lang-en">12. Back up, update and roll back</h3><h3 class="lang-zh">12. 备份、更新与回退</h3>
+            <p class="lang-en">Before changing code or config, create a version tag in <b>Settings → Version &amp; backup</b>. It records the current code and config; rollback makes a safety backup first and restarts the service. Also copy the whole <span class="inline-code">data</span> directory regularly — it contains the index, users and settings.</p>
+            <p class="lang-zh">改代码或配置前，在 <b>设置与扫描 → 版本与备份</b> 创建版本标签。它会记录当前代码和配置；回退前会先做安全备份，然后自动重启服务。还要定期复制整个 <span class="inline-code">data</span> 目录——索引、用户和设置都在里面。</p>
+            <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>git pull
+# stop the old process, then start again
+npm start</code></pre></div>
+            <p class="lang-en" style="margin-top:12px">Never commit <span class="inline-code">data/</span>, <span class="inline-code">cache/</span>, logs, cookies, API keys or personal media paths to a public repository.</p>
+            <p class="lang-zh" style="margin-top:12px">不要把 <span class="inline-code">data/</span>、<span class="inline-code">cache/</span>、日志、Cookie、API Key 或个人媒体路径提交到公开仓库。</p>
+            <p class="lang-en"><b>Check:</b> you can restore a backup into a fresh folder and start the service with the same libraries.</p>
+            <p class="lang-zh"><b>检查：</b>能把备份恢复到新目录，并用同样的媒体库正常启动。</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- LIBRARY TYPES + GESTURES -->
+  <!-- LIBRARY TYPES -->
+  <section id="libraries" aria-labelledby="libraries-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 / Library types</p>
+          <h2 id="libraries-title"><span class="lang-en inline">Five types, five different jobs</span><span class="lang-zh inline">五种类型，各司其职</span></h2>
+          <p class="lang-en">Choose the type by how the folder is organized, not by file extension. A movie folder and a family album need different scanning rules.</p>
+          <p class="lang-zh">按目录的组织方式选类型，不要按文件扩展名选。电影目录和家庭相册需要不同的扫描规则。</p>
+        </div>
+        <span class="section-note">MOVIES / TV / MUSIC / HOME / MIXED</span>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <h3><span class="lang-en inline">Movies</span><span class="lang-zh inline">电影</span> <span class="inline-code">movies</span></h3>
+          <p class="lang-en">One folder per film, or a flat folder of films. MediaNest reads the title and year from the folder/file name, then matches metadata. Multi-part files such as CD1/CD2 are stacked into one entry.</p>
+          <p class="lang-zh">每部电影一个目录，或直接把电影文件平铺在一个目录。影栖从目录/文件名读取片名和年份，再匹配元数据。CD1/CD2 等分段文件会合并成一个条目。</p>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>Movies\
+  Midnight Train (2022)\
+    Midnight Train (2022).mkv
+    poster.jpg
+    movie.nfo
+  Between Mountains and Sea (2025).mp4</code></pre></div>
+          <ul class="bullets" style="margin-top:14px">
+            <li><b class="lang-en inline">Best for</b><b class="lang-zh inline">适合</b> <span class="lang-en inline">feature films, documentaries, animation films.</span><span class="lang-zh inline">长片、纪录片、动画电影。</span></li>
+            <li><b class="lang-en inline">NFO</b><b class="lang-zh inline">NFO</b> <span class="lang-en inline">— optional, but the most reliable way to lock title, year, cast and poster.</span><span class="lang-zh inline">— 可选，但这是锁定片名、年份、演员和海报最可靠的方式。</span></li>
+            <li><b class="lang-en inline">Do not</b><b class="lang-zh inline">不要</b> <span class="lang-en inline">put series episodes in a movie library; use <span class="inline-code">tvshows</span>.</span><span class="lang-zh inline">把剧集放进电影库；剧集请用 <span class="inline-code">tvshows</span>。</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3><span class="lang-en inline">TV shows</span><span class="lang-zh inline">剧集</span> <span class="inline-code">tvshows</span></h3>
+          <p class="lang-en">Use one folder per show, one subfolder per season, and <span class="inline-code">S01E01</span> in the episode file name. The scanner groups seasons and episodes, then shows “next episode” and resume progress.</p>
+          <p class="lang-zh">每部剧一个目录，每季一个子目录，分集文件名带 <span class="inline-code">S01E01</span>。扫描器会按季和集分组，然后提供“下一集”和续播进度。</p>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>TV\
+  Town Diner (2024)\
+    Season 01\
+      Town Diner S01E01.mkv
+      Town Diner S01E02.mkv
+    tvshow.nfo</code></pre></div>
+          <ul class="bullets" style="margin-top:14px">
+            <li><b class="lang-en inline">Specials</b><b class="lang-zh inline">特别篇</b> <span class="lang-en inline">— use <span class="inline-code">Season 00</span> if you keep them.</span><span class="lang-zh inline">— 如果有，放在 <span class="inline-code">Season 00</span>。</span></li>
+            <li><b class="lang-en inline">Multi-episode files</b><b class="lang-zh inline">多集文件</b> <span class="lang-en inline">— name them clearly; the scanner keeps the episode order from the file name.</span><span class="lang-zh inline">— 命名要清楚；扫描器按文件名保持集数顺序。</span></li>
+            <li><b class="lang-en inline">Anime</b><b class="lang-zh inline">番剧</b> <span class="lang-en inline">— absolute numbering works, but season folders are easier to maintain.</span><span class="lang-zh inline">— 绝对集数也能用，但按季分目录更好维护。</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3><span class="lang-en inline">Music</span><span class="lang-zh inline">音乐</span> <span class="inline-code">music</span></h3>
+          <p class="lang-en">Reads embedded tags first (title, artist, album, track, disc, cover), then groups albums and artists. Lyrics are resolved from embedded lyrics, a same-name LRC, online providers and manual rescrape.</p>
+          <p class="lang-zh">优先读取内嵌标签（标题、歌手、专辑、音轨、碟号、封面），再按专辑和歌手分组。歌词依次从内嵌歌词、同名 LRC、在线来源和手动刮削获取。</p>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>Music\
+  Linjian Radio\
+    2024 - Night Flight Radio\
+      01 - Night Flight.flac
+      02 - Latitude 30.flac
+      cover.jpg
+      Night Flight.lrc</code></pre></div>
+          <ul class="bullets" style="margin-top:14px">
+            <li><b class="lang-en inline">Flat folders work too</b><b class="lang-zh inline">平铺目录也可以</b> <span class="lang-en inline">— proper tags are enough; folder structure is a fallback.</span><span class="lang-zh inline">— 标签正确就够了；目录结构只是兜底。</span></li>
+            <li><b class="lang-en inline">Playback modes</b><b class="lang-zh inline">播放模式</b> <span class="lang-en inline">— sequential, reverse and shuffle for all songs and for a single artist.</span><span class="lang-zh inline">— 全部歌曲和单个歌手都支持顺序、倒序、随机。</span></li>
+            <li><b class="lang-en inline">Bilingual lyrics</b><b class="lang-zh inline">双语歌词</b> <span class="lang-en inline">— foreign tracks can show a Chinese translation line under the original.</span><span class="lang-zh inline">— 外文歌曲可在原文下显示中文翻译。</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3><span class="lang-en inline">Family videos &amp; photos</span><span class="lang-zh inline">家庭视频和照片</span> <span class="inline-code">homevideos</span></h3>
+          <p class="lang-en">This one type handles both photos and family videos. It scans recursively, treats every image/video as one item, does not read NFO and does not scrape metadata. The date comes from the file's modified time; the folder name is kept for filtering.</p>
+          <p class="lang-zh">这一种类型同时处理照片和家庭视频。它会递归扫描，把每个图片/视频当作一个条目，不读 NFO，也不刮削元数据。日期取文件修改时间，目录名会保留用于筛选。</p>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code>Family\
+  2025-08-12 Beach\
+    IMG_0012.jpg
+    IMG_0013.jpg
+    clip_01.mp4
+  2025-06-15 Birthday\
+    cake.jpg
+    candles.mp4</code></pre></div>
+          <ul class="bullets" style="margin-top:14px">
+            <li><b class="lang-en inline">Timeline</b><b class="lang-zh inline">时间线</b> <span class="lang-en inline">— grouped by day; the folder name appears under each item.</span><span class="lang-zh inline">— 按天分组；每个条目下面显示目录名。</span></li>
+            <li><b class="lang-en inline">Photo viewer</b><b class="lang-zh inline">照片查看器</b> <span class="lang-en inline">— swipe/arrow to navigate, pinch or double-tap to zoom, rotate, slideshow, download, fullscreen.</span><span class="lang-zh inline">— 滑动/方向键切换，双指或双击缩放，旋转、幻灯片、下载、全屏。</span></li>
+            <li><b class="lang-en inline">Videos</b><b class="lang-zh inline">视频</b> <span class="lang-en inline">— play with the same player, resume and gesture controls.</span><span class="lang-zh inline">— 用同一个播放器，支持续播和手势。</span></li>
+          </ul>
+          <p class="lang-en" style="margin-top:12px"><b>Tip:</b> set the correct file date before scanning. Rename folders as <span class="inline-code">YYYY-MM-DD Event</span> so the timeline is readable.</p>
+          <p class="lang-zh" style="margin-top:12px"><b>提示：</b>扫描前先把文件日期改正确。目录建议命名为 <span class="inline-code">YYYY-MM-DD 事件</span>，时间线会更清楚。</p>
+        </article>
+
+        <article class="panel" style="grid-column:1/-1">
+          <h3><span class="lang-en inline">Mixed (auto-detect)</span><span class="lang-zh inline">混合（自动识别）</span> <span class="inline-code">mixed</span></h3>
+          <p class="lang-en">Point it at one messy folder — a download inbox, a camera card, or a single media root. The scanner looks at each directory and decides what it looks like: series naming first, then a movie directory, then an audio-only album, then photos. Poster/fanart images are excluded from the photo list.</p>
+          <p class="lang-zh">把它指向一个“乱”目录——下载收件箱、相机卡，或者一个总媒体根目录。扫描器会按目录判断内容：先看是不是剧集命名，再看是不是电影目录，再看是不是只有音频的专辑，最后把图片当照片。poster/fanart 等封面图会从照片列表里排除。</p>
+          <div class="split" style="margin-top:6px">
+            <div>
+              <ul class="bullets">
+                <li><b class="lang-en inline">Series first</b><b class="lang-zh inline">剧集优先</b> <span class="lang-en inline">— <span class="inline-code">S01E01</span> style names are treated as episodes.</span><span class="lang-zh inline">— <span class="inline-code">S01E01</span> 这类命名会按剧集处理。</span></li>
+                <li><b class="lang-en inline">Video directory</b><b class="lang-zh inline">视频目录</b> <span class="lang-en inline">— a directory with videos and no series pattern becomes a movie.</span><span class="lang-zh inline">— 有视频但没有剧集特征的目录按电影处理。</span></li>
+                <li><b class="lang-en inline">Audio-only directory</b><b class="lang-zh inline">纯音频目录</b> <span class="lang-en inline">— becomes an album.</span><span class="lang-zh inline">— 按专辑处理。</span></li>
+                <li><b class="lang-en inline">Images</b><b class="lang-zh inline">图片</b> <span class="lang-en inline">— become photos, excluding artwork names.</span><span class="lang-zh inline">— 按照片处理，排除封面类文件名。</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="lang-en"><b>Use it for:</b> a downloads inbox, a mixed USB drive, or a first pass over an unknown disk. <b>Do not use it for</b> a carefully organized movie/TV library — dedicated types give better naming and scraping.</p>
+              <p class="lang-zh"><b>适合：</b>下载收件箱、混合 U 盘、第一次整理未知磁盘。<b>不适合：</b>已经整理好的电影/剧集库——专用类型命名和刮削更准确。</p>
+              <p class="lang-en"><b>Trade-off:</b> mixed scanning does more directory inspection and can be slower on huge libraries. If a folder is ambiguous, split it into dedicated libraries.</p>
+              <p class="lang-zh"><b>代价：</b>混合扫描要检查更多目录，超大库会更慢。目录有歧义时，拆成专用媒体库更稳。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead><tr>
+            <th><span class="lang-en inline">File kind</span><span class="lang-zh inline">文件类型</span></th>
+            <th><span class="lang-en inline">Supported extensions</span><span class="lang-zh inline">支持的扩展名</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Video</td><td><code>.mkv .mp4 .m4v .avi .mov .wmv .flv .webm .ts .m2ts .mpg .mpeg .rmvb .rm .ogv .asf .3gp .vob .divx .f4v</code></td></tr>
+            <tr><td>Audio</td><td><code>.mp3 .flac .m4a .aac .ogg .opus .wav .ape .wma .alac .dsf .dff .mka</code></td></tr>
+            <tr><td>Image</td><td><code>.jpg .jpeg .png .webp .bmp .gif .tbn</code></td></tr>
+            <tr><td>Subtitle</td><td><code>.srt .ass .ssa .vtt .sub .smi</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lang-en" style="color:var(--muted);font-size:12.5px;margin-top:10px">A supported extension does not guarantee the browser can decode it. HEVC, AV1, RMVB and some containers may need FFmpeg transcoding.</p>
+      <p class="lang-zh" style="color:var(--muted);font-size:12.5px;margin-top:10px">扩展名受支持不代表浏览器一定能解码。HEVC、AV1、RMVB 和部分封装可能需要 FFmpeg 转码。</p>
+    </div>
+  </section>
+
+  <!-- GESTURES -->
   <section id="details" aria-labelledby="details-title">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">04 / Daily use</p>
-          <h2 id="details-title"><span class="lang-en inline">Library types and player gestures</span><span class="lang-zh inline">媒体库类型与播放手势</span></h2>
-          <p class="lang-en">The same rules apply on desktop and mobile web. Keyboard shortcuts and touch gestures are designed to stay out of the way.</p>
-          <p class="lang-zh">电脑网页和移动网页使用同一套规则，键盘快捷键与触屏手势都尽量不打扰观看。</p>
+          <p class="kicker">05 / Player</p>
+          <h2 id="details-title"><span class="lang-en inline">Player gestures and keyboard shortcuts</span><span class="lang-zh inline">播放手势与键盘快捷键</span></h2>
+          <p class="lang-en">Desktop web and mobile web share the same player. Gestures work on the local player, online video and live TV.</p>
+          <p class="lang-zh">电脑网页和移动网页共用同一个播放器。本地播放、在线影视和直播电视都支持这些手势。</p>
         </div>
         <span class="section-note">DESKTOP + MOBILE</span>
-      </div>
-
-      <div class="table-wrap" style="margin-bottom:22px">
-        <table>
-          <thead><tr>
-            <th><span class="lang-en inline">Type</span><span class="lang-zh inline">类型</span></th>
-            <th><span class="lang-en inline">Best for</span><span class="lang-zh inline">适合内容</span></th>
-            <th><span class="lang-en inline">What you get</span><span class="lang-zh inline">主要能力</span></th>
-          </tr></thead>
-          <tbody>
-            <tr><td><code>movies</code></td><td><span class="lang-en inline">Feature films</span><span class="lang-zh inline">电影长片</span></td><td><span class="lang-en inline">Poster grid, metadata, subtitles, resume, collections.</span><span class="lang-zh inline">海报墙、元数据、字幕、续播、合集。</span></td></tr>
-            <tr><td><code>tvshows</code></td><td><span class="lang-en inline">Series and anime</span><span class="lang-zh inline">剧集与番剧</span></td><td><span class="lang-en inline">Seasons, episodes, next-episode play, progress.</span><span class="lang-zh inline">季与集、下一集播放、观看进度。</span></td></tr>
-            <tr><td><code>homevideos</code></td><td><span class="lang-en inline">Family clips</span><span class="lang-zh inline">家庭录像</span></td><td><span class="lang-en inline">Folder browsing, thumbnails, direct playback.</span><span class="lang-zh inline">文件夹浏览、缩略图、直接播放。</span></td></tr>
-            <tr><td><code>photos</code></td><td><span class="lang-en inline">Photo folders</span><span class="lang-zh inline">照片目录</span></td><td><span class="lang-en inline">Timeline and folder views, full-screen viewer.</span><span class="lang-zh inline">时间线与文件夹视图、全屏查看器。</span></td></tr>
-            <tr><td><code>music</code></td><td><span class="lang-en inline">Albums and tracks</span><span class="lang-zh inline">专辑与歌曲</span></td><td><span class="lang-en inline">Album/artist views, lyrics, queue and play modes.</span><span class="lang-zh inline">专辑/歌手视图、歌词、队列和播放模式。</span></td></tr>
-          </tbody>
-        </table>
       </div>
 
       <div class="split">
         <article class="panel">
           <h3 class="lang-en">Desktop web</h3><h3 class="lang-zh">电脑网页版</h3>
           <ul class="bullets">
-            <li><b class="lang-en inline">Single click in the center</b><b class="lang-zh inline">单击画面中间</b> <span class="lang-en inline">— play or pause.</span><span class="lang-zh inline">— 播放或暂停。</span></li>
-            <li><b class="lang-en inline">Double click</b><b class="lang-zh inline">双击画面</b> <span class="lang-en inline">— enter or exit real browser fullscreen.</span><span class="lang-zh inline">— 进入或退出浏览器真全屏。</span></li>
-            <li><b class="lang-en inline">Space</b><b class="lang-zh inline">空格键</b> <span class="lang-en inline">— play or pause when the player has focus.</span><span class="lang-zh inline">— 播放器聚焦时播放或暂停。</span></li>
-            <li><b class="lang-en inline">Hover</b><b class="lang-zh inline">鼠标悬停</b> <span class="lang-en inline">— reveal progress, speed, subtitle, audio and fullscreen controls.</span><span class="lang-zh inline">— 显示进度、倍速、字幕、音轨和全屏控制。</span></li>
+            <li><b class="lang-en inline">Single click in the center</b><b class="lang-zh inline">单击画面中间</b> <span class="lang-en inline">— play or pause. Clicking near the edges toggles the controls instead.</span><span class="lang-zh inline">— 播放或暂停。点靠近边缘的区域则是显示/隐藏控制栏。</span></li>
+            <li><b class="lang-en inline">Double click</b><b class="lang-zh inline">双击画面</b> <span class="lang-en inline">— enter or exit real browser fullscreen, not a fake “fill window”.</span><span class="lang-zh inline">— 进入或退出浏览器真全屏，不是假全屏。</span></li>
+            <li><b class="lang-en inline">Space / Enter</b><b class="lang-zh inline">空格 / 回车</b> <span class="lang-en inline">— play or pause.</span><span class="lang-zh inline">— 播放或暂停。</span></li>
+            <li><b class="lang-en inline">← / →</b><b class="lang-zh inline">← / →</b> <span class="lang-en inline">— seek back or forward 10 seconds.</span><span class="lang-zh inline">— 后退或前进 10 秒。</span></li>
+            <li><b class="lang-en inline">F / M / N</b><b class="lang-zh inline">F / M / N</b> <span class="lang-en inline">— fullscreen / mute / next episode.</span><span class="lang-zh inline">— 全屏 / 静音 / 下一集。</span></li>
+            <li><b class="lang-en inline">Esc</b><b class="lang-zh inline">Esc</b> <span class="lang-en inline">— close a panel, exit fullscreen, then close the player.</span><span class="lang-zh inline">— 先关面板，再退出全屏，最后关闭播放器。</span></li>
           </ul>
         </article>
         <article class="panel">
           <h3 class="lang-en">Mobile web</h3><h3 class="lang-zh">移动网页版</h3>
           <ul class="bullets">
-            <li><b class="lang-en inline">Tap the center</b><b class="lang-zh inline">点按屏幕中间</b> <span class="lang-en inline">— play or pause.</span><span class="lang-zh inline">— 播放或暂停。</span></li>
+            <li><b class="lang-en inline">Tap the center</b><b class="lang-zh inline">点按屏幕中间</b> <span class="lang-en inline">— play or pause; tapping outside the center shows the controls.</span><span class="lang-zh inline">— 播放或暂停；点中间以外区域显示控制栏。</span></li>
             <li><b class="lang-en inline">Double tap</b><b class="lang-zh inline">双击播放器</b> <span class="lang-en inline">— enter or exit fullscreen.</span><span class="lang-zh inline">— 进入或退出全屏。</span></li>
-            <li><b class="lang-en inline">Long press</b><b class="lang-zh inline">长按</b> <span class="lang-en inline">— temporary 1.5× playback. No toast, no interruption.</span><span class="lang-zh inline">— 临时 1.5 倍速播放，不弹提示、不打断观看。</span></li>
+            <li><b class="lang-en inline">Long press the right side</b><b class="lang-zh inline">长按画面右侧</b> <span class="lang-en inline">— temporary 1.5× playback while held; release returns to the previous speed. No toast, no interruption.</span><span class="lang-zh inline">— 按住时临时 1.5 倍速，松开恢复原倍速。不弹提示、不打断观看。</span></li>
+            <li><b class="lang-en inline">Horizontal swipe</b><b class="lang-zh inline">左右滑动</b> <span class="lang-en inline">— seek forward or backward; the HUD shows the target time.</span><span class="lang-zh inline">— 快进/快退，画面上会显示目标时间。</span></li>
             <li><b class="lang-en inline">Progress bar</b><b class="lang-zh inline">进度条</b> <span class="lang-en inline">— drag to seek; subtitles stay in sync.</span><span class="lang-zh inline">— 拖动跳转，字幕保持同步。</span></li>
           </ul>
         </article>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="lang-en">Photo viewer gestures</h3><h3 class="lang-zh">照片查看器手势</h3>
+        <ul class="bullets">
+          <li><b class="lang-en inline">Swipe / ← →</b><b class="lang-zh inline">左右滑动 / ← →</b> <span class="lang-en inline">— previous or next photo.</span><span class="lang-zh inline">— 上一张 / 下一张。</span></li>
+          <li><b class="lang-en inline">Pinch / double tap / wheel</b><b class="lang-zh inline">双指缩放 / 双击 / 滚轮</b> <span class="lang-en inline">— zoom from 100% to 600%; double tap resets.</span><span class="lang-zh inline">— 100%–600% 缩放；双击复位。</span></li>
+          <li><b class="lang-en inline">Drag</b><b class="lang-zh inline">拖动</b> <span class="lang-en inline">— pan when zoomed in.</span><span class="lang-zh inline">— 放大后拖动画面。</span></li>
+          <li><b class="lang-en inline">Space</b><b class="lang-zh inline">空格</b> <span class="lang-en inline">— start or stop the 4.2-second slideshow; <b>R</b> rotates, <b>0</b> resets, <b>F</b> fullscreen.</span><span class="lang-zh inline">— 开始/停止 4.2 秒幻灯片；<b>R</b> 旋转，<b>0</b> 复位，<b>F</b> 全屏。</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -555,7 +854,7 @@ node server/src/main.js</code></pre></div>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">05 / Music</p>
+          <p class="kicker">06 / Music</p>
           <h2 id="music-title"><span class="lang-en inline">A music library that respects local files</span><span class="lang-zh inline">尊重本地文件的音乐库</span></h2>
           <p class="lang-en">Point it at a music folder. MediaNest reads tags and embedded artwork, groups albums and artists, then fills in what is missing.</p>
           <p class="lang-zh">把它指向音乐文件夹。影栖会读取标签和内嵌封面，按专辑与歌手分组，再补齐缺失信息。</p>
@@ -587,39 +886,368 @@ node server/src/main.js</code></pre></div>
     </div>
   </section>
 
-  <!-- ONLINE / LIVE -->
+  <!-- ONLINE -->
   <section id="online" aria-labelledby="online-title">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">06 / Online &amp; live</p>
-          <h2 id="online-title"><span class="lang-en inline">Beyond your own disk</span><span class="lang-zh inline">不止本地磁盘</span></h2>
-          <p class="lang-en">Online video and live TV are optional modules. They can be disabled entirely if you only want a local library.</p>
-          <p class="lang-zh">在线影视和直播电视是可选模块。如果只需要本地媒体库，可以完全关闭。</p>
+          <p class="kicker">07 / Online video</p>
+          <h2 id="online-title"><span class="lang-en inline">Online video: Apple CMS aggregation</span><span class="lang-zh inline">在线影视：Apple CMS 聚合</span></h2>
+          <p class="lang-en">This module does not host or download content. It queries third-party Apple CMS JSON APIs, merges duplicate titles across sources, and plays the selected line through a server proxy.</p>
+          <p class="lang-zh">这个模块不托管、不下载内容。它查询第三方 Apple CMS JSON 接口，把多源同名结果合并，再通过服务端代理播放选中的线路。</p>
         </div>
-        <span class="section-note">OPTIONAL MODULES</span>
+        <span class="section-note">OPTIONAL · THIRD-PARTY</span>
+      </div>
+
+      <div class="panel">
+        <h3 class="lang-en">What interface it accepts</h3><h3 class="lang-zh">支持什么接口</h3>
+        <p class="lang-en">The source must expose an <b>Apple CMS v10-style JSON API</b>: <span class="inline-code">?ac=list</span> for categories, <span class="inline-code">?ac=detail</span> or <span class="inline-code">?wd=keyword</span> for search/detail, returning <span class="inline-code">list</span> with <span class="inline-code">vod_id</span>, <span class="inline-code">vod_name</span>, <span class="inline-code">vod_pic</span>, <span class="inline-code">vod_play_url</span>. It is not a web page scraper and does not accept arbitrary HTML sites.</p>
+        <p class="lang-zh">片源必须提供 <b>Apple CMS v10 风格的 JSON 接口</b>：<span class="inline-code">?ac=list</span> 取分类，<span class="inline-code">?ac=detail</span> 或 <span class="inline-code">?wd=关键词</span> 搜索/详情，返回 <span class="inline-code">list</span>，字段含 <span class="inline-code">vod_id</span>、<span class="inline-code">vod_name</span>、<span class="inline-code">vod_pic</span>、<span class="inline-code">vod_play_url</span>。它不是网页爬虫，也不接受任意 HTML 站点。</p>
+        <ul class="bullets" style="margin-top:12px">
+          <li><b class="lang-en inline">Base URL only</b><b class="lang-zh inline">只填域名</b> <span class="lang-en inline">— MediaNest appends <span class="inline-code">/api.php/provide/vod</span> automatically.</span><span class="lang-zh inline">— 影栖会自动补上 <span class="inline-code">/api.php/provide/vod</span>。</span></li>
+          <li><b class="lang-en inline">Full API URL</b><b class="lang-zh inline">完整接口地址</b> <span class="lang-en inline">— also accepted, including a custom path.</span><span class="lang-zh inline">— 也支持，包括自定义路径。</span></li>
+          <li><b class="lang-en inline">TVBox config import</b><b class="lang-zh inline">TVBox 配置导入</b> <span class="lang-en inline">— reads <span class="inline-code">sites</span> entries whose API looks like Apple CMS; unsupported types are skipped.</span><span class="lang-zh inline">— 读取 <span class="inline-code">sites</span> 中接口类似 Apple CMS 的条目，不支持的类型会跳过。</span></li>
+        </ul>
+        <p class="lang-en" style="margin-top:12px;color:var(--muted);font-size:13px"><b>Legal:</b> you are responsible for the sources you add. Prefer sources you are authorized to use; availability and legality change over time.</p>
+        <p class="lang-zh" style="margin-top:12px;color:var(--muted);font-size:13px"><b>合规：</b>添加什么源由你负责。请优先使用你有权使用的来源；可用性和合法性都会变化。</p>
+      </div>
+
+      <h3 style="margin:28px 0 12px;font-size:20px"><span class="lang-en inline">Add and test a source</span><span class="lang-zh inline">添加并检测片源</span></h3>
+      <div class="steps">
+        <article class="step"><div>
+          <h3 class="lang-en">Open the source manager</h3><h3 class="lang-zh">打开片源管理</h3>
+          <p class="lang-en">Go to <b>Settings → Video sources</b>. You will see the source list, enabled switches, latency, last test time, and the buttons for one-source and all-source tests.</p>
+          <p class="lang-zh">进入 <b>设置与扫描 → 点播源</b>。这里能看到片源列表、启用开关、延迟、上次检测时间，以及单源检测和全部检测按钮。</p>
+        </div></article>
+        <article class="step"><div>
+          <h3 class="lang-en">Add a source</h3><h3 class="lang-zh">新增片源</h3>
+          <p class="lang-en">Click <b>Add source</b>, give it a recognizable name, paste the Apple CMS URL, and keep it enabled. On save it is tested immediately; a failing source is disabled automatically instead of silently staying on.</p>
+          <p class="lang-zh">点 <b>新增片源</b>，起一个能认出来的名字，粘贴 Apple CMS 地址，保持启用。保存后会立即检测；失败会自动关闭，而不是悄悄留在列表里。</p>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code># accepted
+https://example.com
+https://example.com/api.php/provide/vod
+https://example.com/custom/api.php/provide/vod
+
+# not accepted
+https://example.com/movie/123.html   (HTML page)
+https://example.com/playlist.m3u      (live playlist; use Live TV)</code></pre></div>
+        </div></article>
+        <article class="step"><div>
+          <h3 class="lang-en">Test and sort</h3><h3 class="lang-zh">检测与排序</h3>
+          <p class="lang-en">Use <b>Test this source</b> to check one without changing its switch. Use <b>Test all</b> to measure latency, disable dead sources and refresh the list. Sort by latency ascending/descending, available first, or name. A low latency does not guarantee good picture quality; it only means the API responds fast.</p>
+          <p class="lang-zh">用 <b>检测此源</b> 单独检查，不改变开关。用 <b>检测全部</b> 测延迟、自动关闭失效源并刷新列表。可按延迟升/降、可用优先、名称排序。延迟低不代表画质好，只代表接口响应快。</p>
+        </div></article>
+        <article class="step"><div>
+          <h3 class="lang-en">Import a TVBox config</h3><h3 class="lang-zh">导入 TVBox 配置</h3>
+          <p class="lang-en">Paste or upload the TVBox JSON. MediaNest keeps only sites with a compatible Apple CMS API and ignores spider/JAR types it cannot call. Duplicate URLs are skipped, so importing twice does not create duplicate sources.</p>
+          <p class="lang-zh">粘贴或上传 TVBox JSON。影栖只保留接口兼容 Apple CMS 的站点，忽略无法调用的 spider/JAR 类型。重复地址会跳过，导入两次不会产生重复源。</p>
+        </div></article>
+      </div>
+
+      <h3 style="margin:28px 0 12px;font-size:20px"><span class="lang-en inline">Search, switch lines and play</span><span class="lang-zh inline">搜索、换线与播放</span></h3>
+      <div class="split">
+        <article class="panel">
+          <ul class="bullets">
+            <li><b class="lang-en inline">Source chips</b><b class="lang-zh inline">源标签</b> <span class="lang-en inline">— switch between one source and “all sources”; the chip shows enabled state.</span><span class="lang-zh inline">— 在单个源和“全部源”之间切换；标签会显示启用状态。</span></li>
+            <li><b class="lang-en inline">Cross-source search</b><b class="lang-zh inline">跨源搜索</b> <span class="lang-en inline">— searches enabled sources in parallel and merges identical titles.</span><span class="lang-zh inline">— 并行搜索已启用源，并合并同名结果。</span></li>
+            <li><b class="lang-en inline">Latency badge</b><b class="lang-zh inline">延迟标识</b> <span class="lang-en inline">— helps you pick a responsive line, not a quality rating.</span><span class="lang-zh inline">— 帮你选响应快的线路，不是画质评分。</span></li>
+            <li><b class="lang-en inline">Switch line</b><b class="lang-zh inline">换源</b> <span class="lang-en inline">— if one line stalls or lacks episodes, switch to another source without searching again.</span><span class="lang-zh inline">— 线路卡顿或缺集时，直接换源，不用重新搜索。</span></li>
+            <li><b class="lang-en inline">Episodes</b><b class="lang-zh inline">选集</b> <span class="lang-en inline">— episode list, reverse order, auto-next and resume.</span><span class="lang-zh inline">— 分集列表、倒序、自动下一集和续播。</span></li>
+            <li><b class="lang-en inline">Playback proxy</b><b class="lang-zh inline">播放代理</b> <span class="lang-en inline">— HLS playlists and segments go through <span class="inline-code">/api/aggregator/proxy</span>; this avoids CORS, mixed-content and hotlink blocks. HTTP-FLV is passed through.</span><span class="lang-zh inline">— HLS 播放列表和分片走 <span class="inline-code">/api/aggregator/proxy</span>，避开 CORS、混合内容和防盗链；HTTP-FLV 原样转发。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Common failures</h3><h3 class="lang-zh">常见故障</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">“Source unavailable”</b><b class="lang-zh inline">“源不可用”</b> <span class="lang-en inline">— the API is down, blocked, or not Apple CMS JSON. Open the URL in a browser and confirm it returns JSON.</span><span class="lang-zh inline">— 接口挂了、被墙，或不是 Apple CMS JSON。用浏览器打开地址确认返回 JSON。</span></li>
+            <li><b class="lang-en inline">Search empty but source is enabled</b><b class="lang-zh inline">源已启用但搜不到</b> <span class="lang-en inline">— the source may require a different keyword, or its search endpoint is restricted.</span><span class="lang-zh inline">— 可能需要不同关键词，或它的搜索接口受限。</span></li>
+            <li><b class="lang-en inline">Plays for a minute then stops</b><b class="lang-zh inline">播一分钟就停</b> <span class="lang-en inline">— expired token or hotlink protection in the upstream line; switch source.</span><span class="lang-zh inline">— 上游线路 token 过期或防盗链；换源。</span></li>
+            <li><b class="lang-en inline">Black screen</b><b class="lang-zh inline">黑屏</b> <span class="lang-en inline">— unsupported codec or container. Try another line or enable transcoding.</span><span class="lang-zh inline">— 编码/封装不支持。换线或开启转码。</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section id="live" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">08 / Live TV</p>
+          <h2 id="live-title"><span class="lang-en inline">Live TV: playlists, EPG and multiple lines</span><span class="lang-zh inline">直播电视：播放列表、EPG 与多线路</span></h2>
+          <p class="lang-en">Live TV reads M3U/M3U8 playlists or simple “name,url” TXT lists, groups channels, merges same-name lines and proxies playback through the server.</p>
+          <p class="lang-zh">直播电视读取 M3U/M3U8 播放列表或“频道名,地址”TXT，按分组整理频道，合并同名线路，并通过服务端代理播放。</p>
+        </div>
+        <span class="section-note">OPTIONAL · IPTV</span>
       </div>
 
       <div class="split">
         <article class="panel">
-          <h3 class="lang-en">Online video</h3><h3 class="lang-zh">在线影视</h3>
-          <ul class="bullets">
-            <li><span class="lang-en inline">Import TVBox / LibreTV-compatible subscriptions.</span><span class="lang-zh inline">导入兼容 TVBox / LibreTV 的订阅。</span></li>
-            <li><span class="lang-en inline">Search across sources, then switch if a line is slow.</span><span class="lang-zh inline">跨源搜索，线路慢时一键换源。</span></li>
-            <li><span class="lang-en inline">Episode selection, playback speed and resume.</span><span class="lang-zh inline">选集、倍速和续播。</span></li>
-            <li><span class="lang-en inline">Sources are third-party; availability changes over time.</span><span class="lang-zh inline">片源来自第三方，可用性会随时间变化。</span></li>
+          <h3 class="lang-en">Accepted playlist formats</h3><h3 class="lang-zh">支持的播放列表格式</h3>
+          <div class="codeblock"><button class="copy" type="button">Copy</button><pre><code># M3U / M3U8
+#EXTM3U
+#EXTINF:-1 tvg-id="news01" tvg-name="News One" \
+  tvg-logo="https://example.com/logo.png" group-title="News",News One
+https://example.com/live/news01.m3u8
+
+# TXT (name,url)
+#genre# News
+News One,https://example.com/live/news01.m3u8
+Movie One,https://example.com/live/movie01.m3u8</code></pre></div>
+          <ul class="bullets" style="margin-top:14px">
+            <li><b class="lang-en inline">Subscription URL</b><b class="lang-zh inline">订阅地址</b> <span class="lang-en inline">— fetched by the server, not by your browser.</span><span class="lang-zh inline">— 由服务端拉取，不由浏览器直接拉取。</span></li>
+            <li><b class="lang-en inline">Local file</b><b class="lang-zh inline">本地文件</b> <span class="lang-en inline">— upload an M3U/M3U8/TXT up to 8 MB; it is stored as a local source.</span><span class="lang-zh inline">— 可上传最大 8MB 的 M3U/M3U8/TXT，保存为本地源。</span></li>
+            <li><b class="lang-en inline">Per-source cap</b><b class="lang-zh inline">单源上限</b> <span class="lang-en inline">— up to 8,000 channels per source; lines beyond that are ignored.</span><span class="lang-zh inline">— 每个源最多 8,000 个频道；超出部分会被忽略。</span></li>
           </ul>
         </article>
         <article class="panel">
-          <h3 class="lang-en">Live TV</h3><h3 class="lang-zh">直播电视</h3>
+          <h3 class="lang-en">Add a live source</h3><h3 class="lang-zh">添加直播源</h3>
+          <ol class="steps" style="gap:10px;margin-top:4px">
+            <li><p class="lang-en"><b>Settings → Live sources → Add</b>, then choose URL or local file.</p><p class="lang-zh"><b>设置与扫描 → 直播源 → 新增</b>，选择订阅地址或本地文件。</p></li>
+            <li><p class="lang-en">Name it. A name like “Provider A — news” is easier to disable later than “source 3”.</p><p class="lang-zh">起名。叫“供应商 A—新闻”比“源 3”更容易以后停用。</p></li>
+            <li><p class="lang-en">Add EPG if you have one, and a UA only if the provider requires a specific client string.</p><p class="lang-zh">有 EPG 就填，只有供应商要求特定客户端标识时才填 UA。</p></li>
+            <li><p class="lang-en">Save, then test. The tester samples a handful of streams instead of playing all 8,000 channels.</p><p class="lang-zh">保存后检测。检测器只抽样播放少量流，不会把 8,000 个频道全部播一遍。</p></li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:18px">
+        <article class="panel">
+          <h3 class="lang-en">EPG: two accepted shapes</h3><h3 class="lang-zh">EPG：两种可用形式</h3>
           <ul class="bullets">
-            <li><span class="lang-en inline">Import m3u playlists and organize channels by group.</span><span class="lang-zh inline">导入 m3u 播放列表，按分组整理频道。</span></li>
-            <li><span class="lang-en inline">EPG program guide and channel favorites.</span><span class="lang-zh inline">EPG 节目单和频道收藏。</span></li>
-            <li><span class="lang-en inline">Same-name channels become multiple lines; dead lines can be removed.</span><span class="lang-zh inline">同名频道合并为多线路，可剔除失效线路。</span></li>
-            <li><span class="lang-en inline">HLS and FLV/TS playback through bundled player kernels.</span><span class="lang-zh inline">通过内置播放内核支持 HLS 与 FLV/TS。</span></li>
+            <li><b class="lang-en inline">XMLTV</b><b class="lang-zh inline">XMLTV</b> <span class="lang-en inline">— a standard <span class="inline-code">.xml</span> / <span class="inline-code">.xml.gz</span> guide URL. Channel matching uses <span class="inline-code">tvg-id</span>, then <span class="inline-code">tvg-name</span>, then the display name.</span><span class="lang-zh inline">— 标准 <span class="inline-code">.xml</span> / <span class="inline-code">.xml.gz</span> 节目单地址。频道匹配依次用 <span class="inline-code">tvg-id</span>、<span class="inline-code">tvg-name</span>、显示名。</span></li>
+            <li><b class="lang-en inline">JSON template</b><b class="lang-zh">JSON 模板</b> <span class="lang-en inline">— a 112114-style URL with <span class="inline-code">{name}</span> and <span class="inline-code">{date}</span> placeholders, for example <span class="inline-code">https://example.com/epg?name={name}&amp;date={date}</span>.</span><span class="lang-zh inline">— 112114 风格地址，用 <span class="inline-code">{name}</span> 和 <span class="inline-code">{date}</span> 占位，例如 <span class="inline-code">https://example.com/epg?name={name}&amp;date={date}</span>。</span></li>
+            <li><b class="lang-en inline">Date format</b><b class="lang-zh">日期格式</b> <span class="lang-en inline">— <span class="inline-code">{date}</span> is replaced with <span class="inline-code">YYYY-MM-DD</span>.</span><span class="lang-zh inline">— <span class="inline-code">{date}</span> 会替换成 <span class="inline-code">YYYY-MM-DD</span>。</span></li>
+            <li><b class="lang-en inline">No guide?</b><b class="lang-zh">没有节目单？</b> <span class="lang-en inline">— leave EPG empty or point it at a guide that contains your channel IDs; a mismatched ID gives an empty guide, not a playback failure.</span><span class="lang-zh inline">— 留空，或指向包含你频道 ID 的节目单；ID 不匹配只会导致节目单为空，不影响播放。</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="lang-en">Channels, groups and lines</h3><h3 class="lang-zh">频道、分组与线路</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">Grouping</b><b class="lang-zh">分组</b> <span class="lang-en inline">— uses <span class="inline-code">group-title</span>, then <span class="inline-code">#EXTGRP</span>, then <span class="inline-code">#genre#</span>; if none exists, the name is classified into a natural group.</span><span class="lang-zh inline">— 依次使用 <span class="inline-code">group-title</span>、<span class="inline-code">#EXTGRP</span>、<span class="inline-code">#genre#</span>；都没有时按频道名归入自然分组。</span></li>
+            <li><b class="lang-en inline">Same-name merge</b><b class="lang-zh">同名合并</b> <span class="lang-en inline">— identical channel names become one entry with several lines; pick a line in the player.</span><span class="lang-zh inline">— 同名频道合并成一个条目、多条线路；在播放器里选线路。</span></li>
+            <li><b class="lang-en inline">Favorites</b><b class="lang-zh">收藏</b> <span class="lang-en inline">— star channels; favorites stay in a separate row.</span><span class="lang-zh inline">— 星标频道，收藏单独一排。</span></li>
+            <li><b class="lang-en inline">Refresh</b><b class="lang-zh">刷新</b> <span class="lang-en inline">— “Refetch subscription” clears the channel cache for that source; use it after the provider changes its list.</span><span class="lang-zh inline">— “重新拉取订阅”会清掉该源的频道缓存；供应商换列表后用它。</span></li>
+            <li><b class="lang-en inline">Protocol badge</b><b class="lang-zh">协议标识</b> <span class="lang-en inline">— HLS or HTTP-FLV is detected from the response content, not only the URL suffix.</span><span class="lang-zh inline">— HLS 或 HTTP-FLV 按响应内容识别，不只看地址后缀。</span></li>
           </ul>
         </article>
       </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="lang-en">How live playback is proxied</h3><h3 class="lang-zh">直播播放如何代理</h3>
+        <p class="lang-en">The player calls <span class="inline-code">/api/live/stream</span> with a signed channel/line reference. The server fetches the upstream stream, rewrites HLS playlist segment URLs so every segment also goes through the proxy, and passes HTTP-FLV through unchanged. This avoids browser CORS and mixed-content failures, and hides your real client IP from some providers.</p>
+        <p class="lang-zh">播放器用带签名的频道/线路参数请求 <span class="inline-code">/api/live/stream</span>。服务端拉取上游流，重写 HLS 播放列表里的分片地址，让每个分片也走代理；HTTP-FLV 原样转发。这样能避开浏览器 CORS 和混合内容限制，也会对部分供应商隐藏你的真实客户端 IP。</p>
+        <p class="lang-en" style="margin-top:10px"><b>Because of the proxy, the server must be able to reach the stream.</b> A channel that works on your phone but not in MediaNest usually means the server's network, DNS, UA or geo location is different.</p>
+        <p class="lang-zh" style="margin-top:10px"><b>因为走代理，服务端必须能访问该流。</b> 手机上能播、影栖不能播，通常是服务端的网络、DNS、UA 或所在地区不同。</p>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="lang-en">Why channels are missing or won't play</h3><h3 class="lang-zh">为什么频道没识别或播不了</h3>
+        <div class="split">
+          <div>
+            <ul class="bullets">
+              <li><b class="lang-en inline">No #EXTINF</b><b class="lang-zh">缺少 #EXTINF</b> <span class="lang-en inline">— M3U needs a valid <span class="inline-code">#EXTINF</span> line before each URL; otherwise it is ignored.</span><span class="lang-zh">— M3U 每个地址前必须有合法 <span class="inline-code">#EXTINF</span>，否则会被忽略。</span></li>
+              <li><b class="lang-en inline">TXT without comma</b><b class="lang-zh">TXT 没有逗号</b> <span class="lang-en inline">— TXT lines must be <span class="inline-code">name,url</span>; comment and blank lines are skipped.</span><span class="lang-zh">— TXT 必须是 <span class="inline-code">频道名,地址</span>；注释和空行会跳过。</span></li>
+              <li><b class="lang-en inline">Over 8 MB / 8,000 channels</b><b class="lang-zh">超过 8MB / 8,000 频道</b> <span class="lang-en inline">— the excess is truncated. Split the playlist by category.</span><span class="lang-zh">— 超出部分会被截断。按分类拆成多个播放列表。</span></li>
+              <li><b class="lang-en inline">Duplicate local file</b><b class="lang-zh">本地文件重复</b> <span class="lang-en inline">— the same file content is rejected as already added.</span><span class="lang-zh">— 相同内容的文件会被判定为已添加而拒绝。</span></li>
+              <li><b class="lang-en inline">All channels dead</b><b class="lang-zh">频道全失效</b> <span class="lang-en inline">— the subscription may be expired, geo-blocked, or require a UA/Referer the server does not send.</span><span class="lang-zh">— 订阅可能过期、地区限制，或需要服务端没有发送的 UA/Referer。</span></li>
+            </ul>
+          </div>
+          <div>
+            <ul class="bullets">
+              <li><b class="lang-en inline">Works elsewhere, not here</b><b class="lang-zh">别处能播这里不能</b> <span class="lang-en inline">— check server DNS, IPv6, proxy and geo location.</span><span class="lang-zh">— 检查服务端 DNS、IPv6、代理和所在地区。</span></li>
+              <li><b class="lang-en inline">Channel switches but stays black</b><b class="lang-zh">切了频道还是黑屏</b> <span class="lang-en inline">— the line may return an error page with 200; test another line.</span><span class="lang-zh">— 线路可能返回 200 的错误页；换一条线路。</span></li>
+              <li><b class="lang-en inline">EPG empty</b><b class="lang-zh">节目单为空</b> <span class="lang-en inline">— <span class="inline-code">tvg-id</span> mismatch or the template lacks <span class="inline-code">{name}</span>/<span class="inline-code">{date}</span>.</span><span class="lang-zh">— <span class="inline-code">tvg-id</span> 不匹配，或模板缺少 <span class="inline-code">{name}</span>/<span class="inline-code">{date}</span>。</span></li>
+              <li><b class="lang-en inline">Playback stalls after a while</b><b class="lang-zh">播一会儿卡住</b> <span class="lang-en inline">— upstream token expiry or bandwidth; try another line.</span><span class="lang-zh">— 上游 token 过期或带宽不足；换线路。</span></li>
+              <li><b class="lang-en inline">Copyright</b><b class="lang-zh">版权</b> <span class="lang-en inline">— only use playlists you are allowed to use. The project ships no channels.</span><span class="lang-zh">— 只使用你有权使用的播放列表。项目本身不附带任何频道。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" aria-labelledby="settings-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">09 / Settings</p>
+          <h2 id="settings-title"><span class="lang-en inline">Every settings tab, in the order you should touch it</span><span class="lang-zh inline">按使用顺序讲清每个设置页签</span></h2>
+          <p class="lang-en">There are eleven tabs. You do not need to change all of them: a local-only setup can ignore online sources, live TV, users and subtitles until you need them.</p>
+          <p class="lang-zh">一共十一个页签，不需要全部改。只做本地播放时，在线源、直播、用户和字幕都可以以后再用。</p>
+        </div>
+        <span class="section-note">11 TABS</span>
+      </div>
+
+      <div class="settings-grid">
+        <article class="setting-card">
+          <span class="num">01</span>
+          <h3><span class="lang-en inline">Scraper sources</span><span class="lang-zh inline">刮削接口</span></h3>
+          <p class="lang-en">Metadata providers for movies, TV and actors. Built-in sources are preconfigured; TMDB needs a key; custom sources use a detect URL plus a search URL.</p>
+          <p class="lang-zh">电影、剧集和演员的元数据来源。内置源已配好；TMDB 需要 Key；自定义源需要检测地址和检索地址。</p>
+          <ul>
+            <li><span class="lang-en inline">Set movie priority and actor priority separately.</span><span class="lang-zh inline">影片优先级和演员优先级分开设置。</span></li>
+            <li><span class="lang-en inline">Custom fields: ID, display name, homepage, detect URL, search URL with <code>{qEnc}</code>, type (movie / actor / both).</span><span class="lang-zh inline">自定义字段：标识、显示名、主页、检测地址、检索地址（<code>{qEnc}</code> 替换关键词）、类型（影片/演员/两者）。</span></li>
+            <li><span class="lang-en inline">Test all; failures are disabled automatically. Re-enable manually after fixing the key or URL.</span><span class="lang-zh inline">检测全部；失败会自动停用。修好 Key 或地址后手动重新启用。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">02</span>
+          <h3><span class="lang-en inline">Video sources</span><span class="lang-zh inline">点播源</span></h3>
+          <p class="lang-en">Apple CMS JSON endpoints for online video. A bare domain gets <code>/api.php/provide/vod</code> appended.</p>
+          <p class="lang-zh">在线影视的 Apple CMS JSON 接口。只填域名会自动补 <code>/api.php/provide/vod</code>。</p>
+          <ul>
+            <li><span class="lang-en inline">Add, enable/disable, test one, test all, delete.</span><span class="lang-zh inline">新增、启用/停用、单测、全测、删除。</span></li>
+            <li><span class="lang-en inline">Sort by latency ascending/descending, available first, or name.</span><span class="lang-zh inline">按延迟升/降、可用优先、名称排序。</span></li>
+            <li><span class="lang-en inline">Import TVBox config; incompatible site types are skipped.</span><span class="lang-zh inline">导入 TVBox 配置；不兼容的站点类型会跳过。</span></li>
+            <li><span class="lang-en inline">New sources are tested on save; failing ones are disabled.</span><span class="lang-zh inline">新增保存即检测；失败自动停用。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">03</span>
+          <h3><span class="lang-en inline">Live sources</span><span class="lang-zh inline">直播源</span></h3>
+          <p class="lang-en">M3U/M3U8 playlists or “name,url” TXT. Add a subscription URL or upload a local file up to 8 MB.</p>
+          <p class="lang-zh">M3U/M3U8 播放列表或“频道名,地址”TXT。可以填订阅地址，或上传最大 8MB 的本地文件。</p>
+          <ul>
+            <li><span class="lang-en inline">EPG: XMLTV URL, or JSON template with <code>{name}</code> and <code>{date}</code>.</span><span class="lang-zh inline">EPG：XMLTV 地址，或带 <code>{name}</code>、<code>{date}</code> 的 JSON 模板。</span></li>
+            <li><span class="lang-en inline">UA is optional; only set it when the provider rejects the default client.</span><span class="lang-zh inline">UA 可选；只有供应商拒绝默认客户端时才填。</span></li>
+            <li><span class="lang-en inline">Test samples a few streams, not all channels. Max 8,000 channels per source.</span><span class="lang-zh inline">检测只抽样少量流，不会测全部频道。单源最多 8,000 个频道。</span></li>
+            <li><span class="lang-en inline">Same-name channels become multiple lines; groups come from the playlist.</span><span class="lang-zh inline">同名频道合并为多线路；分组来自播放列表。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">04</span>
+          <h3><span class="lang-en inline">Network &amp; proxy</span><span class="lang-zh inline">网络与代理</span></h3>
+          <p class="lang-en">Controls outbound metadata, online source and live stream requests. It does not change your router or system proxy.</p>
+          <p class="lang-zh">控制刮削、点播源和直播流的外连请求，不会改路由器或系统代理。</p>
+          <ul>
+            <li><span class="lang-en inline">Proxy: <code>http://</code> or <code>socks5://</code>.</span><span class="lang-zh inline">代理：<code>http://</code> 或 <code>socks5://</code>。</span></li>
+            <li><span class="lang-en inline">Recommended defaults: timeout 15000 ms, retry 1, same-host interval 900 ms, concurrency 1.</span><span class="lang-zh inline">推荐默认值：超时 15000ms、重试 1 次、同站间隔 900ms、并发 1。</span></li>
+            <li><span class="lang-en inline">Proxy failure falls back to direct and is logged.</span><span class="lang-zh inline">代理失败会自动回退直连并记录日志。</span></li>
+            <li><span class="lang-en inline">Do not route LAN addresses through the proxy.</span><span class="lang-zh inline">不要把局域网地址走代理。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">05</span>
+          <h3><span class="lang-en inline">Libraries</span><span class="lang-zh inline">媒体库</span></h3>
+          <p class="lang-en">The main working page: add, edit, scan and remove libraries. Five types only.</p>
+          <p class="lang-zh">主要工作页：添加、编辑、扫描、移除媒体库。只有五种类型。</p>
+          <ul>
+            <li><span class="lang-en inline">Fields: name, type, local/cloud, scan on start, multiple directories, per-library scraper.</span><span class="lang-zh inline">字段：名称、类型、本地/云盘、启动时扫描、多个目录、按库指定刮削。</span></li>
+            <li><span class="lang-en inline">Browse server directory, add directory, save, then scan.</span><span class="lang-zh inline">浏览服务器目录、添加目录、保存后扫描。</span></li>
+            <li><span class="lang-en inline">Scan all, or force re-read NFO when metadata files changed.</span><span class="lang-zh inline">可扫描全部；NFO 改动后用“强制重读 NFO”。</span></li>
+            <li><span class="lang-en inline">Photos and family videos both use <code>homevideos</code>.</span><span class="lang-zh inline">照片和家庭视频都用 <code>homevideos</code>。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">06</span>
+          <h3><span class="lang-en inline">Scan &amp; import</span><span class="lang-zh inline">扫描与入库</span></h3>
+          <p class="lang-en">Decides when scanning happens and whether new items are scraped automatically.</p>
+          <p class="lang-zh">决定什么时候扫描，以及新条目是否自动刮削。</p>
+          <ul>
+            <li><span class="lang-en inline">Scan on service start; per-library opt-out.</span><span class="lang-zh inline">服务启动后扫描；可按库关闭。</span></li>
+            <li><span class="lang-en inline">Scheduled discovery: off, every N minutes, or daily at a fixed time.</span><span class="lang-zh inline">定时发现：关闭、按间隔分钟、每天固定时间。</span></li>
+            <li><span class="lang-en inline">Auto-scrape new items after scan.</span><span class="lang-zh inline">扫描后自动刮削新条目。</span></li>
+            <li><span class="lang-en inline">Zero results? Check path, permission, extension, skip list and log.</span><span class="lang-zh inline">结果为 0？检查路径、权限、扩展名、跳过列表和日志。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">07</span>
+          <h3><span class="lang-en inline">Subtitle library</span><span class="lang-zh inline">字幕库</span></h3>
+          <p class="lang-en">Online Chinese subtitle matching and a local subtitle store. Local subtitles next to the video always work without this page.</p>
+          <p class="lang-zh">在线中文字幕匹配和本地字幕库。视频同目录的外挂字幕不依赖这个页面。</p>
+          <ul>
+            <li><span class="lang-en inline">Enable online Chinese matching and auto-search when the player subtitle panel opens.</span><span class="lang-zh inline">启用在线中文字幕匹配；打开播放器字幕面板时自动搜索。</span></li>
+            <li><span class="lang-en inline">Language: Simplified or Traditional Chinese; max 20 candidates.</span><span class="lang-zh inline">语言：简中或繁中；每次最多 20 个候选。</span></li>
+            <li><span class="lang-en inline">SubDL needs a free API key; SubtitleCat needs none; local library is always on.</span><span class="lang-zh inline">SubDL 需要免费 API Key；SubtitleCat 不需要；本地字幕库始终启用。</span></li>
+            <li><span class="lang-en inline">Change the save folder if the default cache disk is small.</span><span class="lang-zh inline">默认缓存盘小的话可以改保存目录。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">08</span>
+          <h3><span class="lang-en inline">Scrape tasks</span><span class="lang-zh inline">刮削任务</span></h3>
+          <p class="lang-en">Batch jobs and their progress. Use it after the first scan or after renaming many files.</p>
+          <p class="lang-zh">批量任务和进度。第一次扫描后，或大量改文件名后使用。</p>
+          <ul>
+            <li><span class="lang-en inline">Movie batch by library: only new items, or full rescrape.</span><span class="lang-zh inline">影片批量按库：仅新增，或全部重新刮削。</span></li>
+            <li><span class="lang-en inline">Actor batch: skip or overwrite existing actors; deep-scrape detail pages.</span><span class="lang-zh inline">演员批量：跳过或覆盖已有演员；深刮详情页。</span></li>
+            <li><span class="lang-en inline">Cancel a running batch; finished records remain.</span><span class="lang-zh inline">可取消进行中的批量；已完成记录保留。</span></li>
+            <li><span class="lang-en inline">Full rescrape overwrites edits — back up first.</span><span class="lang-zh inline">全部重刮会覆盖手工修改——先备份。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">09</span>
+          <h3><span class="lang-en inline">Users &amp; login</span><span class="lang-zh inline">用户与登录</span></h3>
+          <p class="lang-en">Local accounts only. Login is off by default so the first launch is frictionless.</p>
+          <p class="lang-zh">只有本地账号。默认免登录，第一次使用不需要登录。</p>
+          <ul>
+            <li><span class="lang-en inline">Add an administrator first, then enable login.</span><span class="lang-zh inline">先添加管理员，再开启登录。</span></li>
+            <li><span class="lang-en inline">Each account has its own password and watch progress.</span><span class="lang-zh inline">每个账号独立密码、独立观看进度。</span></li>
+            <li><span class="lang-en inline">Choose which libraries each account can see.</span><span class="lang-zh inline">可为每个账号选择能看哪些媒体库。</span></li>
+            <li><span class="lang-en inline">No OAuth/LDAP; accounts live in the local database.</span><span class="lang-zh inline">不支持 OAuth/LDAP；账号保存在本地数据库。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">10</span>
+          <h3><span class="lang-en inline">Version &amp; backup</span><span class="lang-zh inline">版本与备份</span></h3>
+          <p class="lang-en">Records the current code and config as a Git tag so you can return to a known-good state.</p>
+          <p class="lang-zh">把当前代码和配置记录成 Git 标签，方便回到已知可用状态。</p>
+          <ul>
+            <li><span class="lang-en inline">Create a version before changing code or config.</span><span class="lang-zh inline">改代码或配置前先创建版本。</span></li>
+            <li><span class="lang-en inline">Rollback makes a safety backup first, then restarts the service.</span><span class="lang-zh inline">回退前先做安全备份，然后自动重启服务。</span></li>
+            <li><span class="lang-en inline">If Git is not on PATH, set <code>GIT_EXE</code> to the executable.</span><span class="lang-zh inline">Git 不在 PATH 时，用 <code>GIT_EXE</code> 指向可执行文件。</span></li>
+            <li><span class="lang-en inline">Also copy <code>data/</code>; the index, users and settings live there.</span><span class="lang-zh inline">还要复制 <code>data/</code>；索引、用户和设置都在里面。</span></li>
+          </ul>
+        </article>
+
+        <article class="setting-card">
+          <span class="num">11</span>
+          <h3><span class="lang-en inline">Runtime status</span><span class="lang-zh inline">运行状态</span></h3>
+          <p class="lang-en">The health page: addresses, tools, cache, counts and service controls.</p>
+          <p class="lang-zh">健康检查页：地址、工具、缓存、条目数和服务控制。</p>
+          <ul>
+            <li><span class="lang-en inline">Hostname, version, HTTP port, local/LAN/WAN addresses.</span><span class="lang-zh inline">主机名、版本、HTTP 端口、本机/局域网/广域网地址。</span></li>
+            <li><span class="lang-en inline">FFmpeg/FFprobe status; cache usage, image queue, cache folder.</span><span class="lang-zh inline">FFmpeg/FFprobe 状态；缓存占用、图片队列、缓存目录。</span></li>
+            <li><span class="lang-en inline">Item count, uptime, PID, autostart, restart and stop.</span><span class="lang-zh inline">条目数、运行时长、PID、开机自启、重启和关闭。</span></li>
+            <li><span class="lang-en inline">Scan task list — use it to confirm a scan is still running.</span><span class="lang-zh inline">扫描任务列表——用它确认扫描是否还在跑。</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin:30px 0 12px;font-size:20px"><span class="lang-en inline">What interface goes where</span><span class="lang-zh inline">接口类型速查</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th><span class="lang-en inline">Feature</span><span class="lang-zh inline">功能</span></th>
+            <th><span class="lang-en inline">Accepts</span><span class="lang-zh inline">接什么</span></th>
+            <th><span class="lang-en inline">Required</span><span class="lang-zh inline">必填</span></th>
+            <th><span class="lang-en inline">Notes</span><span class="lang-zh inline">说明</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><span class="lang-en inline">Metadata</span><span class="lang-zh inline">刮削</span></td><td><span class="lang-en inline">Built-in HTTP JSON providers, TMDB API, custom search API</span><span class="lang-zh inline">内置 HTTP JSON 源、TMDB API、自定义检索接口</span></td><td><span class="lang-en inline">TMDB: API key; custom: detect + search URL</span><span class="lang-zh inline">TMDB：API Key；自定义：检测 + 检索地址</span></td><td><span class="lang-en inline">Custom search uses <code>{qEnc}</code>; type movie/actor/both.</span><span class="lang-zh inline">自定义检索用 <code>{qEnc}</code>；类型选影片/演员/两者。</span></td></tr>
+            <tr><td><span class="lang-en inline">Online video</span><span class="lang-zh inline">在线影视</span></td><td><span class="lang-en inline">Apple CMS v10 JSON</span><span class="lang-zh inline">Apple CMS v10 JSON</span></td><td><span class="lang-en inline">API base or full endpoint</span><span class="lang-zh inline">接口域名或完整地址</span></td><td><span class="lang-en inline">HTML pages and M3U are not accepted here.</span><span class="lang-zh inline">这里不接受 HTML 网页和 M3U。</span></td></tr>
+            <tr><td><span class="lang-en inline">Live TV</span><span class="lang-zh inline">直播电视</span></td><td><span class="lang-en inline">M3U/M3U8, or TXT “name,url”</span><span class="lang-zh inline">M3U/M3U8，或 TXT“频道名,地址”</span></td><td><span class="lang-en inline">Subscription URL or local file ≤8 MB</span><span class="lang-zh inline">订阅地址或 ≤8MB 本地文件</span></td><td><span class="lang-en inline">EPG: XMLTV or JSON template; 8,000-channel cap.</span><span class="lang-zh inline">EPG：XMLTV 或 JSON 模板；上限 8,000 频道。</span></td></tr>
+            <tr><td><span class="lang-en inline">Subtitles</span><span class="lang-zh inline">字幕</span></td><td><span class="lang-en inline">SubDL, SubtitleCat, local subtitle folder</span><span class="lang-zh inline">SubDL、SubtitleCat、本地字幕目录</span></td><td><span class="lang-en inline">SubDL: free API key; others: none</span><span class="lang-zh inline">SubDL：免费 Key；其他：不需要</span></td><td><span class="lang-en inline">Chinese results only; local subtitles always work.</span><span class="lang-zh inline">只保留中文结果；本地字幕始终可用。</span></td></tr>
+            <tr><td><span class="lang-en inline">Lyrics</span><span class="lang-zh inline">歌词</span></td><td><span class="lang-en inline">Embedded, same-name LRC, NetEase, LRCLIB</span><span class="lang-zh inline">内嵌、同名 LRC、网易云、LRCLIB</span></td><td><span class="lang-en inline">None</span><span class="lang-zh inline">无需 Key</span></td><td><span class="lang-en inline">Local first; manual rescrape when a match is wrong.</span><span class="lang-zh inline">本地优先；匹配错误可手动重刮。</span></td></tr>
+            <tr><td><span class="lang-en inline">Proxy</span><span class="lang-zh inline">代理</span></td><td><span class="lang-en inline">HTTP or SOCKS5</span><span class="lang-zh inline">HTTP 或 SOCKS5</span></td><td><span class="lang-en inline">Host: port, optional user/password</span><span class="lang-zh inline">主机:端口，可选用户名/密码</span></td><td><span class="lang-en inline">Only outbound requests; falls back to direct.</span><span class="lang-zh inline">只影响外连请求；失败回退直连。</span></td></tr>
+            <tr><td><span class="lang-en inline">Storage</span><span class="lang-zh inline">存储</span></td><td><span class="lang-en inline">Local disk or mounted cloud drive</span><span class="lang-zh inline">本地磁盘或挂载云盘</span></td><td><span class="lang-en inline">Readable absolute path</span><span class="lang-zh inline">可读的绝对路径</span></td><td><span class="lang-en inline">Mount the cloud drive before adding it.</span><span class="lang-zh inline">云盘要先挂载再添加。</span></td></tr>
+            <tr><td><span class="lang-en inline">Accounts</span><span class="lang-zh inline">账号</span></td><td><span class="lang-en inline">Local username + password</span><span class="lang-zh inline">本地用户名 + 密码</span></td><td><span class="lang-en inline">Administrator first</span><span class="lang-zh inline">先建管理员</span></td><td><span class="lang-en inline">No external identity provider.</span><span class="lang-zh inline">不接外部身份提供商。</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lang-en" style="color:var(--muted);font-size:12.5px;margin-top:10px">Keys and passwords stay in the local config/database and are never committed to Git. Do not paste them into screenshots, issues or chat.</p>
+      <p class="lang-zh" style="color:var(--muted);font-size:12.5px;margin-top:10px">Key 和密码只保存在本地配置/数据库，不会提交到 Git。不要把它们贴进截图、Issue 或聊天。</p>
     </div>
   </section>
 
@@ -628,10 +1256,10 @@ node server/src/main.js</code></pre></div>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">07 / Hosting</p>
-          <h2 id="hosting-title"><span class="lang-en inline">Put it online the right way</span><span class="lang-zh inline">用正确的方式放到网上</span></h2>
-          <p class="lang-en">GitHub Pages is perfect for this showcase, but it cannot run a Node.js server or scan a disk. Choose the hosting model that matches what you want to show.</p>
-          <p class="lang-zh">GitHub Pages 很适合做这个展示站，但它不能运行 Node.js 服务，也不能扫描磁盘。请按展示目标选择部署方式。</p>
+          <p class="kicker">10 / Hosting</p>
+          <h2 id="hosting-title"><span class="lang-en inline">Three ways to show it, three different limits</span><span class="lang-zh inline">三种展示方式，三种不同边界</span></h2>
+          <p class="lang-en">GitHub Pages can host this guide, the screenshots and a fake-data demo. A real app needs Node.js and media access — use Codespaces for a temporary run, or a VPS with a persistent disk for a permanent one.</p>
+          <p class="lang-zh">GitHub Pages 可以托管这份教程、截图和假数据演示。真实应用需要 Node.js 和媒体访问权限——临时运行用 Codespaces，长期运行用带持久磁盘的 VPS。</p>
         </div>
         <span class="section-note">STATIC VS FULL APP</span>
       </div>
@@ -640,10 +1268,10 @@ node server/src/main.js</code></pre></div>
         <article class="host-card">
           <span class="tag">STATIC</span>
           <h3>GitHub Pages</h3>
-          <p class="lang-en">Hosts this HTML guide and the screenshots for free. Best for a project homepage, documentation and a visual tour.</p>
-          <p class="lang-zh">免费托管这份 HTML 教程和截图，适合做项目主页、文档和视觉导览。</p>
-          <p class="lang-en"><b>Cannot</b> run the app, scan media or play local files.</p>
-          <p class="lang-zh"><b>不能</b>运行应用、扫描媒体或播放本地文件。</p>
+          <p class="lang-en">Hosts this HTML guide, the screenshots and <span class="inline-code">demo.html</span> — a standalone fake-data demo with no database and no real sources. Best for a project homepage and a visual tour.</p>
+          <p class="lang-zh">托管这份教程、截图和 <span class="inline-code">demo.html</span>——一个不连数据库、不接真实源的独立假数据演示。适合做项目主页和视觉导览。</p>
+          <p class="lang-en"><b>Cannot</b> run the Node.js app, scan a disk or play local files.</p>
+          <p class="lang-zh"><b>不能</b>运行 Node.js 应用、扫描磁盘或播放本地文件。</p>
         </article>
         <article class="host-card">
           <span class="tag">TEMPORARY</span>
@@ -663,6 +1291,22 @@ node server/src/main.js</code></pre></div>
         </article>
       </div>
 
+      <div class="panel" style="margin-top:18px">
+        <h3><span class="lang-en inline">What the static fake-data demo does</span><span class="lang-zh inline">静态假数据演示能做什么</span></h3>
+        <div class="split">
+          <div>
+            <p class="lang-en"><b>It does:</b> show the real layout and interactions — browse five library types, open a movie detail, play with the mock player, view family photos, try the music queue and lyrics, search fake online sources, switch fake live channels, and read all eleven settings tabs.</p>
+            <p class="lang-zh"><b>它会：</b>展示真实布局和交互——浏览五种媒体库、打开电影详情、用模拟播放器播放、查看家庭照片、试听音乐队列和歌词、搜索虚构在线源、切换虚构直播频道，以及查看全部十一个设置页签。</p>
+          </div>
+          <div>
+            <p class="lang-en"><b>It does not:</b> connect to a database, scan your disk, request any real video/live source, store settings, or play real media. The yellow banner and every mock page say so explicitly.</p>
+            <p class="lang-zh"><b>它不会：</b>连接数据库、扫描你的磁盘、请求任何真实点播/直播源、保存设置或播放真实媒体。顶部黄色横幅和每个模拟页面都会明确说明。</p>
+            <p class="lang-en"><a href="demo.html"><b>Open demo.html →</b></a> · <a href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer"><b>Run the full app in Codespaces →</b></a></p>
+            <p class="lang-zh"><a href="demo.html"><b>打开 demo.html →</b></a> · <a href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer"><b>在 Codespaces 运行完整版 →</b></a></p>
+          </div>
+        </div>
+      </div>
+
       <div class="split" style="margin-top:20px">
         <article class="panel">
           <h3 class="lang-en">Enable GitHub Pages for this guide</h3><h3 class="lang-zh">为这份教程开启 GitHub Pages</h3>
@@ -677,12 +1321,82 @@ node server/src/main.js</code></pre></div>
         <article class="panel">
           <h3 class="lang-en">Run a real demo in Codespaces</h3><h3 class="lang-zh">在 Codespaces 运行真实演示</h3>
           <ol class="bullets" style="list-style:none">
-            <li><span class="lang-en inline">1. Repository → <b>Code → Codespaces → Create</b>.</span><span class="lang-zh inline">1. 仓库页 → <b>Code → Codespaces → Create</b>。</span></li>
-            <li><span class="lang-en inline">2. In the terminal: <span class="inline-code">mkdir -p data && cp config.example.json data/config.json</span>.</span><span class="lang-zh inline">2. 终端执行：<span class="inline-code">mkdir -p data && cp config.example.json data/config.json</span>。</span></li>
-            <li><span class="lang-en inline">3. Start: <span class="inline-code">npm start</span>.</span><span class="lang-zh inline">3. 启动：<span class="inline-code">npm start</span>。</span></li>
-            <li><span class="lang-en inline">4. Open the forwarded port 8099 and share the temporary URL.</span><span class="lang-zh inline">4. 打开转发的 8099 端口，分享临时地址。</span></li>
+            <li><span class="lang-en inline">1. Open <a href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer">codespaces.new/Yank8695/medianest-demo</a>, or repository → <b>Code → Codespaces → Create</b>.</span><span class="lang-zh inline">1. 打开 <a href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer">codespaces.new/Yank8695/medianest-demo</a>，或仓库页 → <b>Code → Codespaces → Create</b>。</span></li>
+            <li><span class="lang-en inline">2. The <span class="inline-code">.devcontainer</span> installs Node 22 and FFmpeg, then generates <span class="inline-code">data/config.json</span> from the synthetic <span class="inline-code">demo/media</span> folders.</span><span class="lang-zh inline">2. <span class="inline-code">.devcontainer</span> 会安装 Node 22 和 FFmpeg，然后用合成目录 <span class="inline-code">demo/media</span> 生成 <span class="inline-code">data/config.json</span>。</span></li>
+            <li><span class="lang-en inline">3. The app starts on port 8099. Open the <b>Ports</b> tab, click the forwarded address, and make it public only if you want to share the temporary demo.</span><span class="lang-zh inline">3. 应用在 8099 端口启动。打开 <b>Ports</b> 页签，点转发地址；只有要分享临时演示时才设为公开。</span></li>
+            <li><span class="lang-en inline">4. Follow the built-in “?” guide: it walks through the five library types, player gestures, online/live modules and settings.</span><span class="lang-zh inline">4. 按内置“?”指引操作：它会带你走一遍五种媒体库、播放手势、在线/直播模块和设置。</span></li>
+            <li><span class="lang-en inline">5. Manual start if needed: <span class="inline-code">bash .devcontainer/setup.sh</span>, then <span class="inline-code">npm start</span>; logs are in <span class="inline-code">/tmp/medianest.log</span>.</span><span class="lang-zh inline">5. 需要手动启动时：<span class="inline-code">bash .devcontainer/setup.sh</span>，再 <span class="inline-code">npm start</span>；日志在 <span class="inline-code">/tmp/medianest.log</span>。</span></li>
+            <li><span class="lang-en inline">6. Stop the Codespace when finished. It is a temporary machine, not a permanent public server; free minutes are limited.</span><span class="lang-zh inline">6. 用完停止 Codespace。它是临时机器，不是永久公网服务器；免费时长有限。</span></li>
+          </ol>
+          <p class="lang-en" style="margin-top:12px;color:var(--muted);font-size:13px">The demo uses only synthetic titles, abstract posters and silent clips. It never mounts your personal disk.</p>
+          <p class="lang-zh" style="margin-top:12px;color:var(--muted);font-size:13px">演示只使用虚构片名、抽象海报和静音片段，不会挂载你的个人磁盘。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- USER GUIDE -->
+  <section id="userguide" aria-labelledby="userguide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">11 / Full app guide</p>
+          <h2 id="userguide-title"><span class="lang-en inline">Your first ten minutes in the real app</span><span class="lang-zh inline">真实应用的前十分钟</span></h2>
+          <p class="lang-en">This is the short operational checklist for the full app, not the static demo. Follow it once and the rest of the interface is self-explanatory.</p>
+          <p class="lang-zh">这是完整应用的操作用清单，不是静态演示。照着走一遍，后面的界面就很容易理解。</p>
+        </div>
+        <span class="section-note">CHECKLIST</span>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <h3 class="lang-en">First-run checklist</h3><h3 class="lang-zh">首次启动清单</h3>
+          <ol class="bullets" style="list-style:none">
+            <li><span class="lang-en inline">1. Open <span class="inline-code">http://127.0.0.1:8099</span> and confirm the sidebar loads.</span><span class="lang-zh inline">1. 打开 <span class="inline-code">http://127.0.0.1:8099</span>，确认侧栏能加载。</span></li>
+            <li><span class="lang-en inline">2. Add one small library first — do not start with the whole NAS.</span><span class="lang-zh inline">2. 先加一个小媒体库——不要一上来就扫整个 NAS。</span></li>
+            <li><span class="lang-en inline">3. Scan it, confirm the item count, then open one detail page.</span><span class="lang-zh inline">3. 扫描，确认条目数，再打开一个详情页。</span></li>
+            <li><span class="lang-en inline">4. Enable one scraper, test it, then scrape only new items.</span><span class="lang-zh inline">4. 启用一个刮削源，检测通过后只刮新增。</span></li>
+            <li><span class="lang-en inline">5. Play one file, switch a subtitle and an audio track, then close and resume.</span><span class="lang-zh inline">5. 播放一个文件，切换字幕和音轨，关闭后确认续播。</span></li>
+            <li><span class="lang-en inline">6. Add the remaining libraries and run “scan all” overnight if large.</span><span class="lang-zh inline">6. 再加其余媒体库；很大的库可以晚上“扫描全部”。</span></li>
+            <li><span class="lang-en inline">7. Enable login only after creating an administrator.</span><span class="lang-zh inline">7. 先创建管理员，再开启登录。</span></li>
+            <li><span class="lang-en inline">8. Create a version tag before you change code or config.</span><span class="lang-zh inline">8. 改代码或配置前创建版本标签。</span></li>
           </ol>
         </article>
+        <article class="panel">
+          <h3 class="lang-en">Where everything lives</h3><h3 class="lang-zh">界面地图</h3>
+          <ul class="bullets">
+            <li><b class="lang-en inline">Home</b><b class="lang-zh inline">首页</b> <span class="lang-en inline">— library cards, continue watching, recently added.</span><span class="lang-zh inline">— 媒体库卡片、继续观看、最近添加。</span></li>
+            <li><b class="lang-en inline">Library pages</b><b class="lang-zh inline">媒体库页</b> <span class="lang-en inline">— grid/list, folder mode, search, sort, filter, multi-select.</span><span class="lang-zh inline">— 网格/列表、文件夹模式、搜索、排序、筛选、多选。</span></li>
+            <li><b class="lang-en inline">Detail page</b><b class="lang-zh inline">详情页</b> <span class="lang-en inline">— poster, synopsis, cast, episodes, subtitles, audio, play/resume.</span><span class="lang-zh inline">— 海报、简介、演员、分集、字幕、音轨、播放/续播。</span></li>
+            <li><b class="lang-en inline">Music</b><b class="lang-zh inline">音乐</b> <span class="lang-en inline">— albums, all songs, artists, queue, lyrics, sequential/reverse/shuffle.</span><span class="lang-zh inline">— 专辑、全部歌曲、歌手、队列、歌词、顺序/倒序/随机。</span></li>
+            <li><b class="lang-en inline">Family</b><b class="lang-zh inline">家庭影像</b> <span class="lang-en inline">— date timeline, folder filter, photo viewer, slideshow.</span><span class="lang-zh inline">— 日期时间线、目录筛选、照片查看器、幻灯片。</span></li>
+            <li><b class="lang-en inline">Online / Live</b><b class="lang-zh inline">在线/直播</b> <span class="lang-en inline">— source chips, search, line switching, groups, favorites.</span><span class="lang-zh inline">— 源标签、搜索、换线、分组、收藏。</span></li>
+            <li><b class="lang-en inline">Settings</b><b class="lang-zh inline">设置</b> <span class="lang-en inline">— the eleven tabs above; the runtime tab is your health check.</span><span class="lang-zh inline">— 上面十一个页签；运行状态页是健康检查入口。</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="lang-en">Common tasks and where to click</h3><h3 class="lang-zh">常见任务点哪里</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th><span class="lang-en inline">I want to…</span><span class="lang-zh inline">我想……</span></th>
+              <th><span class="lang-en inline">Go to</span><span class="lang-zh inline">去哪里</span></th>
+              <th><span class="lang-en inline">Do this</span><span class="lang-zh inline">怎么做</span></th>
+            </tr></thead>
+            <tbody>
+              <tr><td><span class="lang-en inline">Add a library</span><span class="lang-zh inline">加媒体库</span></td><td><span class="lang-en inline">Settings → Libraries</span><span class="lang-zh inline">设置 → 媒体库</span></td><td><span class="lang-en inline">Add, choose type, add directories, save, scan.</span><span class="lang-zh inline">添加、选类型、加目录、保存、扫描。</span></td></tr>
+              <tr><td><span class="lang-en inline">Fix a wrong title</span><span class="lang-zh inline">改错片名</span></td><td><span class="lang-en inline">Detail page → edit / NFO</span><span class="lang-zh inline">详情页 → 编辑 / NFO</span></td><td><span class="lang-en inline">Rename first; then rescrape only that item.</span><span class="lang-zh inline">先改名；再只重刮这一条。</span></td></tr>
+              <tr><td><span class="lang-en inline">Add subtitles</span><span class="lang-zh inline">加字幕</span></td><td><span class="lang-en inline">Player → subtitle panel</span><span class="lang-zh inline">播放器 → 字幕面板</span></td><td><span class="lang-en inline">Pick an external file or search Chinese subtitles.</span><span class="lang-zh inline">选外挂文件或搜索中文字幕。</span></td></tr>
+              <tr><td><span class="lang-en inline">Add online video</span><span class="lang-zh inline">加在线影视</span></td><td><span class="lang-en inline">Settings → Video sources</span><span class="lang-zh inline">设置 → 点播源</span></td><td><span class="lang-en inline">Paste Apple CMS API, save, test.</span><span class="lang-zh inline">填 Apple CMS 接口，保存，检测。</span></td></tr>
+              <tr><td><span class="lang-en inline">Add live TV</span><span class="lang-zh inline">加直播</span></td><td><span class="lang-en inline">Settings → Live sources</span><span class="lang-zh inline">设置 → 直播源</span></td><td><span class="lang-en inline">URL or local M3U/TXT, save, test.</span><span class="lang-zh inline">填地址或传本地 M3U/TXT，保存，检测。</span></td></tr>
+              <tr><td><span class="lang-en inline">Create a user</span><span class="lang-zh inline">建用户</span></td><td><span class="lang-en inline">Settings → Users</span><span class="lang-zh inline">设置 → 用户与登录</span></td><td><span class="lang-en inline">Add admin, then enable login.</span><span class="lang-zh inline">先加管理员，再开登录。</span></td></tr>
+              <tr><td><span class="lang-en inline">Back up</span><span class="lang-zh inline">备份</span></td><td><span class="lang-en inline">Settings → Version &amp; backup</span><span class="lang-zh inline">设置 → 版本与备份</span></td><td><span class="lang-en inline">Create a tag; copy <span class="inline-code">data/</span> too.</span><span class="lang-zh inline">创建标签；同时复制 <span class="inline-code">data/</span>。</span></td></tr>
+              <tr><td><span class="lang-en inline">Check health</span><span class="lang-zh inline">看运行状态</span></td><td><span class="lang-en inline">Settings → Runtime status</span><span class="lang-zh inline">设置 → 运行状态</span></td><td><span class="lang-en inline">Check FFmpeg, cache, port, PID and scan tasks.</span><span class="lang-zh inline">看 FFmpeg、缓存、端口、PID 和扫描任务。</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -692,10 +1406,10 @@ node server/src/main.js</code></pre></div>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">08 / Privacy</p>
+          <p class="kicker">12 / Privacy</p>
           <h2 id="privacy-title"><span class="lang-en inline">A sanitized public export</span><span class="lang-zh inline">经过净化的公开版本</span></h2>
-          <p class="lang-en">This repository contains source code, example configuration and public player kernels only. Runtime data stays on your machine.</p>
-          <p class="lang-zh">这个仓库只包含源代码、示例配置和公开播放器内核，运行数据始终留在你自己的机器上。</p>
+          <p class="lang-en">This repository contains source code, example configuration, a small synthetic demo library and public player kernels. Runtime data stays on your machine.</p>
+          <p class="lang-zh">这个仓库只包含源代码、示例配置、一套小型合成演示库和公开播放器内核，运行数据始终留在你自己的机器上。</p>
         </div>
         <span class="section-note">NO PERSONAL DATA</span>
       </div>
@@ -708,14 +1422,14 @@ node server/src/main.js</code></pre></div>
             <li><span class="lang-en inline">Disk paths, LAN IPs, usernames or passwords</span><span class="lang-zh inline">磁盘路径、局域网 IP、用户名或密码</span></li>
             <li><span class="lang-en inline">Watch history, favorites or playback progress</span><span class="lang-zh inline">观看历史、收藏或播放进度</span></li>
             <li><span class="lang-en inline">The scan database, artwork or lyric caches</span><span class="lang-zh inline">扫描数据库、海报或歌词缓存</span></li>
-            <li><span class="lang-en inline">Logs or live-source subscriptions</span><span class="lang-zh inline">日志或直播源订阅</span></li>
+            <li><span class="lang-en inline">Logs or real live-source subscriptions</span><span class="lang-zh inline">日志或真实直播源订阅</span></li>
             <li><span class="lang-en inline">API keys, cookies, tokens or proxy credentials</span><span class="lang-zh inline">API Key、Cookie、Token 或代理凭据</span></li>
           </ul>
         </article>
         <article class="panel">
           <h3 class="lang-en">What the screenshots show</h3><h3 class="lang-zh">截图里是什么</h3>
-          <p class="lang-en">Every image uses a synthetic demo library generated for this repository: fictional titles, abstract posters and silent sample clips. No personal collection was opened for these screenshots.</p>
-          <p class="lang-zh">所有图片都来自为这个仓库单独生成的合成演示库：虚构片名、抽象海报和静音示例片段。截图过程没有打开任何个人媒体库。</p>
+          <p class="lang-en">Every image comes from a synthetic demo library or the fake-data <span class="inline-code">demo.html</span>: fictional titles, abstract posters and silent sample clips. No personal collection was opened for these screenshots, and no real IPTV subscription is shown.</p>
+          <p class="lang-zh">所有图片都来自合成演示库或假数据 <span class="inline-code">demo.html</span>：虚构片名、抽象海报和静音示例片段。截图过程没有打开任何个人媒体库，也没有展示真实 IPTV 订阅。</p>
           <p class="lang-en">Only index and play media you own or are authorized to access. Third-party metadata, posters, streams and online videos remain the property of their respective owners.</p>
           <p class="lang-zh">请只索引和播放你拥有或有权访问的媒体。第三方元数据、海报、直播流和在线视频版权归各自所有者。</p>
         </article>
@@ -728,7 +1442,7 @@ node server/src/main.js</code></pre></div>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">09 / FAQ</p>
+          <p class="kicker">13 / FAQ</p>
           <h2 id="faq-title"><span class="lang-en inline">Common questions</span><span class="lang-zh inline">常见问题</span></h2>
         </div>
         <span class="section-note">TROUBLESHOOTING</span>
@@ -756,8 +1470,8 @@ node server/src/main.js</code></pre></div>
           <div class="answer"><p class="lang-en">No. Pages serves static files only. This guide works there, but the app needs Node.js, FFmpeg and access to media. Use Codespaces for a temporary interactive demo, or a VPS/Render/Railway with a persistent disk for a permanent one.</p><p class="lang-zh">不能。Pages 只提供静态文件。这份教程可以放在 Pages 上，但应用需要 Node.js、FFmpeg 和媒体访问权限。临时交互演示可用 Codespaces；长期演示请用带持久磁盘的 VPS / Render / Railway。</p></div>
         </details>
         <details>
-          <summary><span class="lang-en inline">Why does this repository not include demo media?</span><span class="lang-zh inline">为什么仓库里没有演示媒体？</span></summary>
-          <div class="answer"><p class="lang-en">To keep the public repository small and free of anything that could be mistaken for personal media. The screenshots use a separately generated demo library that is not committed.</p><p class="lang-zh">为了让公开仓库保持轻量，并避免任何可能被误认为个人媒体的内容。截图使用单独生成、未提交到仓库的演示库。</p></div>
+          <summary><span class="lang-en inline">Does the repository include demo media?</span><span class="lang-zh inline">仓库里有演示媒体吗？</span></summary>
+          <div class="answer"><p class="lang-en">Yes — <span class="inline-code">demo/media</span> contains a small synthetic library (four films, two series, four albums, three family photos and one clip) used by Codespaces. It is fictional and safe to publish; it is not personal media.</p><p class="lang-zh">有——<span class="inline-code">demo/media</span> 包含一套小型合成演示库（4 部电影、2 部剧集、4 张专辑、3 张家庭照片和 1 段视频），供 Codespaces 使用。内容虚构、可公开，不是个人媒体。</p></div>
         </details>
       </div>
     </div>
@@ -768,7 +1482,7 @@ node server/src/main.js</code></pre></div>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">10 / Credits</p>
+          <p class="kicker">14 / Credits</p>
           <h2 id="credits-title"><span class="lang-en inline">Built on the shoulders of open source</span><span class="lang-zh inline">站在开源项目的肩膀上</span></h2>
           <p class="lang-en">The UI and feature design were informed by these projects. They are not affiliated with or endorsing MediaNest.</p>
           <p class="lang-zh">界面与功能设计参考了这些项目。它们与影栖没有隶属关系，也不代表为其背书。</p>
@@ -815,8 +1529,8 @@ node server/src/main.js</code></pre></div>
       </div>
     </div>
     <p class="ai-note">
-      <span class="lang-en">MediaNest is an independent, self-hosted project. This project was programmed end-to-end with <b>Doubao Workbench (豆包工作台) AI</b>. Screenshots use a synthetic demo library. Third-party names and trademarks belong to their respective owners.</span>
-      <span class="lang-zh">影栖是一个独立的自托管项目。本项目全程由 <b>豆包工作台 AI</b> 编程完成。截图使用合成演示库。第三方名称与商标归各自所有者。</span>
+      <span class="lang-en">MediaNest is an independent, self-hosted project. This project was programmed end-to-end with <b>Doubao Workbench (豆包工作台) AI</b>. Screenshots use a synthetic demo library or the fake-data demo page. Third-party names and trademarks belong to their respective owners.</span>
+      <span class="lang-zh">影栖是一个独立的自托管项目。本项目全程由 <b>豆包工作台 AI</b> 编程完成。截图使用合成演示库或假数据演示页。第三方名称与商标归各自所有者。</span>
     </p>
   </div>
 </footer>

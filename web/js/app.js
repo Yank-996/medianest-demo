@@ -405,6 +405,24 @@
     }, true);
   }
 
+  function showHelp() {
+    const body = `
+      <div style="line-height:1.85;font-size:13.5px">
+        <p style="margin:0 0 10px;color:var(--muted)">第一次使用按这个顺序，几步就能跑起来。</p>
+        <ol style="margin:0;padding-left:20px">
+          <li><b>添加媒体库</b>：设置与扫描 → 媒体库 → 添加媒体库，选择电影/剧集/音乐/家庭影像/混合，再添加目录。</li>
+          <li><b>扫描</b>：保存后点扫描；大库第一次建议手动扫描，不要在启动时全扫。</li>
+          <li><b>刮削</b>：设置与扫描 → 刮削接口，启用一个源并检测；扫描后只刮新增。</li>
+          <li><b>播放</b>：打开详情页点播放；单击画面中间暂停/播放，双击全屏，长按右侧 1.5 倍速。</li>
+          <li><b>在线影视</b>：设置 → 点播源，填 Apple CMS JSON 接口；直播电视填 M3U/M3U8 或 TXT。</li>
+          <li><b>账号</b>：先在用户与登录里建管理员，再开启登录；每个账号可单独分配媒体库。</li>
+          <li><b>备份</b>：改代码或配置前，在版本与备份里创建版本标签，并复制 data 目录。</li>
+        </ol>
+        <p style="margin:12px 0 0;color:var(--muted)">更完整的图文教程在项目的 docs/index.html。</p>
+      </div>`;
+    return UI.modal({ title: '使用指引', body, okText: '开始使用', hideCancel: true });
+  }
+
   function renderShell() {
     const cfg = State.config || {};
     const user = State.user || (cfg.auth && cfg.auth.user) || null;
@@ -448,6 +466,7 @@
       <button class="icon-btn menu-btn" aria-label="菜单">${UI.icon('menu')}</button>
       <div class="search-box">${UI.icon('search')}<input id="search-input" type="search" placeholder="搜索电影、剧集、专辑..." autocomplete="off" enterkeyhint="search"></div>
       <div class="top-actions">
+        <button class="icon-btn" id="help-btn" title="使用指引" aria-label="使用指引">?</button>
         <button class="icon-btn" id="theme-btn" data-act="theme" title="主题" aria-label="主题">${UI.icon('palette')}</button>
         ${isAdmin ? `<button class="icon-btn" data-act="settings" title="设置">${UI.icon('settings')}</button>` : ''}
         <button class="user-chip" data-act="account" title="${UI.esc(user ? user.username : '我的账号')}"><span class="avatar-sm">${UI.icon('user')}</span><span>${UI.esc(user ? user.username : '本地')}</span></button>
@@ -457,6 +476,8 @@
     if (setB) setB.onclick = () => go('#/settings');
     const themeB = $('#theme-btn');
     if (themeB) themeB.onclick = () => showThemePicker();
+    const helpB = $('#help-btn');
+    if (helpB) helpB.onclick = () => showHelp();
     $('[data-act="account"]').onclick = () => go('#/account');
     const input = $('#search-input');
     input.oninput = () => {
@@ -6685,6 +6706,12 @@
     } else {
       await renderRoute();
     }
+    try {
+      if (!localStorage.getItem('medianest-help-seen')) {
+        localStorage.setItem('medianest-help-seen', '1');
+        setTimeout(() => { showHelp(); }, 600);
+      }
+    } catch { /* ignore private mode */ }
   }
 
   // 播放器关闭后回到之前的页面

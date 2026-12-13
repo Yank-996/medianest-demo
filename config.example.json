@@ -37,6 +37,26 @@
       "kind": "local",
       "enabled": true,
       "scanOnStart": false
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "type": "homevideos",
+      "path": "C:/Media/Family",
+      "paths": ["C:/Media/Family"],
+      "kind": "local",
+      "enabled": true,
+      "scanOnStart": false
+    },
+    {
+      "id": "inbox",
+      "name": "Mixed Inbox",
+      "type": "mixed",
+      "path": "C:/Media/Inbox",
+      "paths": ["C:/Media/Inbox"],
+      "kind": "local",
+      "enabled": true,
+      "scanOnStart": false
     }
   ],
   "scan": {

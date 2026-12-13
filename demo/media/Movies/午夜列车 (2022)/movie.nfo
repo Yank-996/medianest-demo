@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<movie>
+  <title>午夜列车</title>
+  <originaltitle>The Midnight Train</originaltitle>
+  <sorttitle>午夜列车</sorttitle>
+  <year>2022</year>
+  <plot>一列没有终点站的夜班列车，七名互不相识的乘客，以及一份在车厢里不断易手的档案。</plot>
+  <outline>一列没有终点站的夜班列车，七名互不相识的乘客，以及一份在车厢里不断易手的档案。</outline>
+  <tagline>下一站，无人知晓。</tagline>
+  <runtime>112</runtime>
+  <rating>8.5</rating>
+  <genre>悬疑</genre>
+  <genre>犯罪</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <director>演示导演</director>
+  <actor><name>演示演员 F</name><role>秦川</role><order>0</order></actor>
+  <actor><name>演示演员 G</name><role>苏芮</role><order>1</order></actor>
+  <actor><name>演示演员 H</name><role>老赵</role><order>2</order></actor>
+  <premiered>2022-06-14</premiered>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</movie>

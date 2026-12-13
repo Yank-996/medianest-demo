@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<album>
+  <title>城市采样</title>
+  <artist>林间电波</artist>
+  <albumartist>林间电波</albumartist>
+  <year>2025</year>
+  <genre>电子 / 实验</genre>
+  <plot>把地铁、雨声和人群，剪成一张城市切片。</plot>
+  <thumb>cover.jpg</thumb>
+  <track><title>采样 01</title><track>1</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>采样 02</title><track>2</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>采样 03</title><track>3</track><disc>1</disc><runtime>30</runtime></track>
+</album>

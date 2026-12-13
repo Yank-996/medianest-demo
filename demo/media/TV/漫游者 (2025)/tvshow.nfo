@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tvshow>
+  <title>漫游者</title>
+  <originaltitle>The Wanderer</originaltitle>
+  <year>2025</year>
+  <plot>一艘失联多年的探索船突然回到轨道，船上只有一名不记得自己是谁的乘客。</plot>
+  <tagline>回家的路，比宇宙更远。</tagline>
+  <rating>8.7</rating>
+  <genre>科幻</genre>
+  <genre>冒险</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</tvshow>

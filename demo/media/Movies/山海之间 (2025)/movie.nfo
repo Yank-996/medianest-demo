@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<movie>
+  <title>山海之间</title>
+  <originaltitle>Between Mountains and Sea</originaltitle>
+  <sorttitle>山海之间</sorttitle>
+  <year>2025</year>
+  <plot>从高原的雪线到海岸的红树林，一支小型摄影队用四季时间记录山海之间的迁徙、生长与呼吸。</plot>
+  <outline>从高原的雪线到海岸的红树林，一支小型摄影队用四季时间记录山海之间的迁徙、生长与呼吸。</outline>
+  <tagline>把时间，还给自然。</tagline>
+  <runtime>96</runtime>
+  <rating>9.1</rating>
+  <genre>纪录片</genre>
+  <genre>自然</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <director>演示导演</director>
+  <actor><name>演示解说</name><role>旁白</role><order>0</order></actor>
+  <premiered>2025-06-14</premiered>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</movie>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<movie>
+  <title>星海回声</title>
+  <originaltitle>Echoes of the Stars</originaltitle>
+  <sorttitle>星海回声</sorttitle>
+  <year>2024</year>
+  <plot>一段来自深空的回声，让两位素未谋面的研究者走到一起。他们必须在信号消失前，解开一段跨越三十年的秘密。</plot>
+  <outline>一段来自深空的回声，让两位素未谋面的研究者走到一起。他们必须在信号消失前，解开一段跨越三十年的秘密。</outline>
+  <tagline>有些答案，来自很远的地方。</tagline>
+  <runtime>118</runtime>
+  <rating>8.2</rating>
+  <genre>科幻</genre>
+  <genre>剧情</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <director>演示导演</director>
+  <actor><name>演示演员 A</name><role>林澈</role><order>0</order></actor>
+  <actor><name>演示演员 B</name><role>周岚</role><order>1</order></actor>
+  <actor><name>演示演员 C</name><role>顾远</role><order>2</order></actor>
+  <premiered>2024-06-14</premiered>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</movie>

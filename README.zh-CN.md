@@ -6,7 +6,7 @@
 
 **本项目全程由豆包工作台 AI 编程完成。** 这是一个可公开演示的净化版本，欢迎使用、测试和反馈问题。
 
-[项目展示站与图文教程](https://yank8695.github.io/medianest-demo/) · [界面截图](docs/screenshots)
+[项目展示站与图文教程](https://yank8695.github.io/medianest-demo/) · [假数据演示](https://yank8695.github.io/medianest-demo/demo.html) · [在 Codespaces 运行完整版](https://codespaces.new/Yank8695/medianest-demo) · [界面截图](docs/screenshots)
 
 ![影栖 MediaNest 首页](docs/screenshots/home.png)
 
@@ -25,12 +25,12 @@
 
 ## 主要功能
 
-- **多类型媒体库**：电影、剧集、家庭视频、照片、音乐。
+- **多类型媒体库**：`movies`、`tvshows`、`music`、`homevideos`（照片和家庭视频共用）、`mixed`（自动识别）。
 - **本地与云盘**：普通磁盘、CloudDrive2、WebDAV 挂载目录都可以按路径扫描。
-- **影视刮削**：豆瓣、TMDB、javbus、javdb 等多源元数据；支持 NFO 读写、封面、演员和失败回退。
+- **影视刮削**：豆瓣、TMDB 等可配置元数据源；支持 NFO 读写、封面、演员和失败回退。
 - **字幕**：外挂字幕识别、在线中文字幕搜索、本地字幕库、字号/颜色/描边/位置调节。
 - **播放器**：直连优先，HEVC 等不能直连时自动转码；多音轨、字幕选择、倍速、断点续播。
-- **网页手势**：单击画面中间播放/暂停，双击进入/退出全屏，移动端同样适用。
+- **网页手势**：单击画面中间播放/暂停，双击进入/退出全屏，长按右侧临时 1.5 倍速；电脑和移动端一致。
 - **直播与在线影视**：IPTV m3u 源、EPG、频道收藏；TVBox 配置兼容导入、点播源测速与换源。
 - **音乐库**：按专辑/歌手聚合，读取音频标签与封面；支持内嵌歌词、本地 LRC、网易云和 LRCLIB 歌词，外文歌词可补中文双语。
 - **音乐播放**：网易云风格界面，黑胶封面、滚动歌词、播放队列、顺序/倒序/随机播放。
@@ -38,15 +38,15 @@
 
 ## 演示版与隐私说明
 
-这个仓库是**净化后的演示版本**，不包含以下内容：
+这个仓库是**净化后的演示版本**，`demo/media` 中只有为 Codespaces 准备的**合成演示媒体**，不包含以下内容：
 
 - 任何个人媒体文件、音乐文件或图片。
 - 个人电脑的磁盘路径、局域网 IP、服务器账号或密码。
-- 观看记录、收藏、播放进度、扫描数据库。
-- 刮削缓存、歌词缓存、封面缓存、日志和直播源订阅数据。
+- 观看记录、收藏、播放进度、个人扫描数据库。
+- 刮削缓存、歌词缓存、封面缓存、日志和真实直播源订阅数据。
 - 任何 API Key、Cookie、访问令牌或代理凭据。
 
-仓库只保留源码、默认配置示例和第三方播放器内核。首次运行时，请使用你自己的媒体目录，并在本地生成自己的 `data/config.json`。
+`demo/media` 里全部是虚构内容：虚构片名、抽象海报、合成家庭照片和静音示例片段，只用于让 Codespace 启动后五个媒体库都有内容。首次运行自己的媒体库时，请使用你自己的媒体目录，并在本地生成自己的 `data/config.json`。
 
 > 请只在合法授权的范围内索引和播放媒体内容。刮削简介、海报、评分、直播和点播内容来自第三方站点，版权归原权利人所有。
 
@@ -57,6 +57,13 @@
 - **Node.js 22.5 或更高版本**（需要内置 `node:sqlite`）。
 - 可选：**FFmpeg / FFprobe**，用于转码、探测媒体信息和提取缩略图。
 - 可选：现代浏览器（Chrome、Edge、Safari、Firefox）。
+
+### 不安装也能看
+
+- **静态假数据演示**：<https://yank8695.github.io/medianest-demo/demo.html>，可点五种媒体库、播放器、音乐和设置，不连数据库、不接真实源。
+- **Codespaces 完整版**：<https://codespaces.new/Yank8695/medianest-demo>，启动真实 Node.js 应用、FFmpeg 和 `demo/media` 合成媒体库，端口 8099。
+
+手动打开 Codespace 时，先运行 `bash .devcontainer/setup.sh`，再 `npm start`。
 
 项目没有 npm 依赖，不需要 `npm install`。
 
@@ -157,13 +164,16 @@ http://<这台电脑的局域网IP>:8099
 medianest-demo/
 ├─ server/
 │  ├─ src/                 # Node.js 服务端源码
-│  └─ defaults/            # 默认点播源与直播源
+│  └─ defaults/            # 点播/直播占位示例，不含真实源
 ├─ web/
 │  ├─ js/                  # 原生 JavaScript 前端
 │  ├─ css/                 # 主题与布局
 │  ├─ assets/              # 图标
 │  └─ vendor/              # hls.js / mpegts.js 播放内核
 ├─ android/                # 可选 Android WebView 壳
+├─ docs/                   # GitHub Pages 教程与假数据 demo.html
+├─ demo/media/             # Codespaces 用的合成演示媒体
+├─ .devcontainer/          # Codespaces 完整应用启动配置
 ├─ config.example.json     # 配置示例，不含个人路径
 ├─ start.bat               # Windows 启动脚本
 ├─ start.sh                # Linux/macOS 启动脚本

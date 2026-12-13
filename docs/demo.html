@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MediaNest — 假数据交互演示</title>
+<style>
+  :root{
+    --bg:#080b0d;--bg2:#0d1215;--panel:#11181c;--panel2:#151e23;
+    --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+    --text:#edf4f4;--muted:#9aa9ae;--muted2:#6f7d82;
+    --accent:#2bd6a8;--accent2:#58c8ff;--warm:#ffd27a;--danger:#ff9b8f;
+    --radius:16px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 80% -10%,rgba(43,214,168,.12),transparent 65%),radial-gradient(700px 500px at 0 0,rgba(88,200,255,.08),transparent 60%)}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1240px,calc(100% - 32px));margin:0 auto}
+  .demo-banner{background:linear-gradient(90deg,rgba(255,210,122,.16),rgba(255,210,122,.05));border-bottom:1px solid rgba(255,210,122,.22);color:#ffdf9e;font-size:12.5px;padding:8px 0}
+  .demo-banner .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .demo-banner b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;border:1px solid rgba(255,210,122,.35);padding:2px 6px;border-radius:5px}
+  .demo-banner span{color:#d9c9a4}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(8,11,13,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;white-space:nowrap}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted2);line-height:1.3}
+  .brand strong{display:block;font-size:16px;line-height:1.2}
+  .nav{display:flex;gap:4px;align-items:center;margin-left:auto;overflow:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 11px;border-radius:9px;font-size:13px;white-space:nowrap}
+  .nav button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .nav button.on{color:#04110d;background:var(--accent);font-weight:700}
+  .icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+  .icon-btn:hover{border-color:rgba(43,214,168,.55)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin:0 0 18px}
+  .back-link:hover{color:var(--accent)}
+  main{padding:30px 0 110px;min-height:70vh}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch;margin-bottom:28px}
+  .hero-copy{padding:34px 0 12px}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--accent);margin:0 0 16px;text-transform:uppercase}
+  h1{font-size:clamp(30px,4.3vw,52px);line-height:1.04;letter-spacing:-.04em;margin:0 0 16px}
+  h1 span{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:#c2ced2;font-size:15.5px;max-width:600px;margin:0 0 20px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 15px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:13px;background:rgba(255,255,255,.05);color:var(--text)}
+  .btn:hover{border-color:var(--line2);background:rgba(255,255,255,.08)}
+  .btn.primary{background:var(--accent);color:#04110d}
+  .btn.primary:hover{background:#4ae3bb}
+  .btn.small{min-height:32px;padding:0 11px;font-size:12px}
+  .hero-art{position:relative;border:1px solid var(--line2);border-radius:22px;overflow:hidden;min-height:300px;background:linear-gradient(135deg,#132a31,#0d1518 55%,#1b2630);display:flex;align-items:flex-end;padding:22px;box-shadow:0 26px 80px rgba(0,0,0,.4)}
+  .hero-art::before{content:"";position:absolute;inset:-20% -10% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(43,214,168,.4),transparent 70%);filter:blur(18px)}
+  .hero-art .rings{position:absolute;width:240px;height:240px;border:1px solid rgba(43,214,168,.35);border-radius:50%;right:-40px;top:-40px;box-shadow:0 0 0 28px rgba(43,214,168,.06),0 0 0 58px rgba(43,214,168,.035)}
+  .hero-art .art-copy{position:relative;z-index:1}
+  .hero-art b{display:block;font-size:22px;letter-spacing:-.02em}
+  .hero-art p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-family:var(--mono);font-size:10px;color:var(--muted);background:rgba(255,255,255,.03)}
+  .pill.accent{color:var(--accent);border-color:rgba(43,214,168,.3);background:rgba(43,214,168,.07)}
+  .section{margin:34px 0 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+  .section-head p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+  .grid{display:grid;gap:14px}
+  .libs{grid-template-columns:repeat(5,1fr)}
+  .lib{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));padding:16px;min-height:136px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s}
+  .lib:hover{transform:translateY(-2px);border-color:rgba(43,214,168,.45)}
+  .lib .lib-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(43,214,168,.1);border:1px solid rgba(43,214,168,.2);font-family:var(--mono);font-size:9px;color:var(--accent)}
+  .lib b{display:block;font-size:15px;margin-top:10px}
+  .lib span{font-size:12px;color:var(--muted)}
+  .lib .lib-count{font-family:var(--mono);font-size:10px;color:var(--muted2);margin-top:8px}
+  .toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+  .toolbar .spacer{flex:1}
+  select,input[type=search],input[type=text],input[type=number]{background:#0a1013;color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;outline:none;min-height:36px}
+  select:focus,input:focus{border-color:rgba(43,214,168,.6)}
+  .search{display:flex;align-items:center;gap:8px;background:#0a1013;border:1px solid var(--line2);border-radius:10px;padding:0 10px;min-width:min(360px,100%)}
+  .search input{border:0;background:transparent;flex:1;padding:9px 0}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px}
+  .chip.on{color:#04110d;background:var(--accent);border-color:var(--accent);font-weight:700}
+  .media-grid{grid-template-columns:repeat(6,1fr)}
+  .card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);transition:transform .18s,border-color .18s;position:relative;cursor:pointer}
+  .card:hover{transform:translateY(-3px);border-color:rgba(88,200,255,.4)}
+  .poster{aspect-ratio:2/3;background:linear-gradient(145deg,var(--c1,#17343a),var(--c2,#0a1114));position:relative;display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+  .poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.18),transparent 42%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.68));opacity:.9}
+  .poster .pt{position:relative;z-index:1;font-weight:750;line-height:1.2;font-size:14px}
+  .poster .badge{position:absolute;top:9px;right:9px;z-index:1;font-family:var(--mono);font-size:9px;padding:3px 5px;border-radius:5px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);color:#fff}
+  .card-body{padding:9px 10px 11px}
+  .card-body b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-body span{display:block;color:var(--muted);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wide-grid{grid-template-columns:repeat(4,1fr)}
+  .album .poster{aspect-ratio:1/1;align-items:center;justify-content:center;text-align:center;padding:16px}
+  .album .poster .pt{font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .album .poster::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.18);border-radius:50%;opacity:.75}
+  .photo-grid{grid-template-columns:repeat(5,1fr)}
+  .photo{position:relative;aspect-ratio:1/1;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,var(--c1,#214b55),var(--c2,#102024));cursor:pointer}
+  .photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 42%),linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+  .photo .ph-label{position:absolute;left:9px;right:9px;bottom:8px;z-index:1;font-size:11.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .photo .ph-kind{position:absolute;top:8px;left:8px;z-index:1;font-family:var(--mono);font-size:9px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);padding:2px 5px;border-radius:4px}
+  .date-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted2);margin:20px 0 8px}
+  .detail{display:grid;grid-template-columns:280px 1fr;gap:30px;align-items:start}
+  .detail-poster{aspect-ratio:2/3;border-radius:18px;background:linear-gradient(145deg,var(--c1,#17343a),var(--c2,#0a1114));border:1px solid var(--line2);display:flex;align-items:flex-end;padding:22px;position:relative;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+  .detail-poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 10%,rgba(255,255,255,.2),transparent 45%),linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
+  .detail-poster b{position:relative;z-index:1;font-size:24px;line-height:1.15}
+  .detail h2{margin:0 0 6px;font-size:32px;letter-spacing:-.035em}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+  .synopsis{color:#c2ced2;max-width:720px;margin:0 0 22px}
+  .detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .episodes{border-top:1px solid var(--line);padding-top:18px}
+  .ep{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .ep .ep-no{font-family:var(--mono);font-size:10px;color:var(--accent);width:34px}
+  .ep b{font-size:13px;flex:1}
+  .ep span{font-size:11px;color:var(--muted)}
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow:auto}
+  .tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 13px;font-size:13px;white-space:nowrap}
+  .tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+  .tracklist{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .track{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);cursor:pointer}
+  .track:last-child{border-bottom:0}
+  .track:hover{background:rgba(43,214,168,.06)}
+  .track .no{font-family:var(--mono);font-size:10px;color:var(--muted2);width:22px}
+  .track b{font-size:13px;flex:1}
+  .track span{font-size:11px;color:var(--muted)}
+  .track .play{color:var(--accent);font-size:15px}
+  .empty{padding:48px;text-align:center;border:1px dashed var(--line2);border-radius:var(--radius);color:var(--muted)}
+  .notice{border:1px solid rgba(255,210,122,.25);background:rgba(255,210,122,.06);color:#e3d7b8;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.65;margin:0 0 18px}
+  .notice b{color:var(--warm)}
+  .hero-mini{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(43,214,168,.09),rgba(88,200,255,.04));margin-bottom:18px}
+  .hero-mini h2{margin:0 0 6px;font-size:26px}
+  .hero-mini p{margin:0;color:var(--muted)}
+  .live-grid{grid-template-columns:repeat(4,1fr)}
+  .channel{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel);display:flex;align-items:center;gap:11px;cursor:pointer}
+  .channel:hover{border-color:rgba(43,214,168,.4)}
+  .ch-logo{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;background:linear-gradient(145deg,var(--c1,#1c4a50),var(--c2,#101b1f));color:#dff8ef;flex:0 0 auto}
+  .ch-meta{min-width:0;flex:1}
+  .ch-meta b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch-meta span{font-size:10.5px;color:var(--muted)}
+  .ch-fav{border:0;background:transparent;color:var(--muted2);font-size:14px}
+  .ch-fav.on{color:var(--warm)}
+  .player-modal{position:fixed;inset:0;z-index:80;background:rgba(3,6,7,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+  .player-modal.open{display:flex}
+  .player-box{width:min(900px,96vw);border:1px solid var(--line2);border-radius:16px;background:#070b0d;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+  .player-screen{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--c1,#14353c),var(--c2,#081014));display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .player-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(43,214,168,.2),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);animation:scan 7s linear infinite}
+  @keyframes scan{to{transform:translateY(24px)}}
+  .player-screen .screen-copy{position:relative;z-index:1;padding:20px}
+  .player-screen .screen-copy small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--accent)}
+  .player-screen .screen-copy b{display:block;font-size:clamp(20px,4vw,38px);margin:8px 0 4px;letter-spacing:-.03em}
+  .player-screen .screen-copy span{color:var(--muted);font-size:12px}
+  .player-controls{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .pc-btn{border:0;background:transparent;color:var(--text);font-size:15px;padding:4px}
+  .pc-btn:hover{color:var(--accent)}
+  .pc-progress{height:4px;background:rgba(255,255,255,.14);border-radius:999px;flex:1;min-width:120px;overflow:hidden}
+  .pc-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+  .pc-time{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .player-close{position:absolute;right:12px;top:12px;z-index:2}
+  .musicbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,15,17,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 0}
+  .musicbar .wrap{display:flex;align-items:center;gap:12px}
+  .mb-cover{width:40px;height:40px;border-radius:8px;background:linear-gradient(145deg,var(--c1,#1c3b44),var(--c2,#0b1418));border:1px solid var(--line2);flex:0 0 auto}
+  .mb-meta{min-width:0;width:180px}
+  .mb-meta b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-meta span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-progress{flex:1;height:3px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;min-width:80px}
+  .mb-progress i{display:block;height:100%;width:0;background:var(--accent)}
+  .mb-btns{display:flex;gap:4px}
+  .mb-btns button{border:0;background:transparent;color:var(--text);font-size:15px;padding:4px}
+  .mb-btns button:hover{color:var(--accent)}
+  .musicbar.hidden{display:none}
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(2,5,6,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+  .modal.open{display:flex}
+  .modal-box{width:min(760px,96vw);max-height:90vh;overflow:auto;background:#0b1114;border:1px solid var(--line2);border-radius:16px;padding:22px;position:relative}
+  .modal-box h3{margin:0 0 6px;font-size:22px}
+  .modal-box p{color:var(--muted);font-size:13px}
+  .modal-close{position:absolute;right:12px;top:12px}
+  .photo-view{position:fixed;inset:0;z-index:95;background:rgba(1,3,4,.96);display:none;align-items:center;justify-content:center;padding:18px}
+  .photo-view.open{display:flex}
+  .pv-stage{width:min(980px,96vw);aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(145deg,var(--c1,#2a5a6a),var(--c2,#0d181c));position:relative;display:flex;align-items:flex-end;padding:24px;overflow:hidden}
+  .pv-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.24),transparent 45%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.7))}
+  .pv-caption{position:relative;z-index:1}
+  .pv-caption b{display:block;font-size:22px}
+  .pv-caption span{color:#d8e2e5;font-size:12px}
+  .pv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.4);color:#fff;font-size:18px}
+  .pv-nav.prev{left:12px}.pv-nav.next{right:12px}
+  .pv-close{position:absolute;right:12px;top:12px;z-index:3}
+  .pv-tools{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:6px}
+  .guide-step{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .guide-step:last-child{border-bottom:0}
+  .guide-step b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(43,214,168,.4);color:var(--accent);font-family:var(--mono);font-size:11px}
+  .guide-step strong{display:block;font-size:13.5px}
+  .guide-step span{display:block;color:var(--muted);font-size:12.5px}
+  .settings-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+  .settings-tabs{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.02)}
+  .settings-tabs button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;color:var(--muted);padding:11px 13px;font-size:12.5px}
+  .settings-tabs button:last-child{border-bottom:0}
+  .settings-tabs button.on{background:rgba(43,214,168,.1);color:var(--accent);font-weight:700}
+  .settings-panel{border:1px solid var(--line);border-radius:13px;padding:20px;background:rgba(255,255,255,.02);min-height:400px}
+  .settings-panel h3{margin:0 0 6px;font-size:20px}
+  .settings-panel .desc{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+  .setting-row{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .setting-row:last-child{border-bottom:0}
+  .setting-row b{display:block;font-size:12.5px}
+  .setting-row span{display:block;color:var(--muted2);font-size:11px}
+  .fake-input{background:#0a1013;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;color:var(--muted);font-size:11.5px;min-height:32px}
+  .fake-toggle{width:38px;height:21px;border-radius:99px;background:rgba(43,214,168,.25);border:1px solid rgba(43,214,168,.4);position:relative;margin-left:auto}
+  .fake-toggle::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;font-size:12.5px;margin:14px 0 0}
+  .kv dt{color:var(--muted2)}
+  .kv dd{margin:0;color:#c8d3d7}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(14px);z-index:120;background:#111b1f;border:1px solid var(--line2);color:var(--text);padding:9px 14px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted2);font-size:11.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media(max-width:1100px){.libs{grid-template-columns:repeat(3,1fr)}.media-grid{grid-template-columns:repeat(4,1fr)}.photo-grid{grid-template-columns:repeat(3,1fr)}.live-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.detail{grid-template-columns:180px 1fr;gap:20px}.settings-layout{grid-template-columns:1fr}.settings-tabs{display:flex;overflow:auto}.settings-tabs button{white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.05)}.nav{max-width:100%}}
+  @media(max-width:560px){.libs{grid-template-columns:1fr 1fr}.media-grid{grid-template-columns:1fr 1fr}.wide-grid{grid-template-columns:1fr 1fr}.photo-grid{grid-template-columns:1fr 1fr}.live-grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.detail-poster{max-width:220px}.mb-meta{width:110px}.setting-row{grid-template-columns:1fr}.topbar-in{gap:8px}.brand small{display:none}.nav button{padding:6px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="demo-banner"><div class="wrap"><b>FAKE DATA</b><span>静态假数据演示：不连接数据库，不扫描磁盘，不加载任何真实点播源、直播源或第三方频道。所有片名、频道和界面均为虚构示例。</span></div></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/home" aria-label="MediaNest demo home">
+      <img src="assets/logo.svg" alt="">
+      <span><strong>MediaNest</strong><small>DEMO / 假数据</small></span>
+    </a>
+    <nav class="nav" aria-label="Demo navigation">
+      <button data-go="home">首页</button>
+      <button data-go="movies">电影</button>
+      <button data-go="tv">剧集</button>
+      <button data-go="music">音乐</button>
+      <button data-go="family">家庭影像</button>
+      <button data-go="mixed">混合库</button>
+      <button data-go="online">在线影视</button>
+      <button data-go="live">直播电视</button>
+      <button data-go="settings">设置</button>
+    </nav>
+    <button class="icon-btn" id="help-btn" title="使用指引" aria-label="使用指引">?</button>
+    <a class="icon-btn" href="index.html" title="返回教程" aria-label="返回教程">↗</a>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="musicbar hidden" id="musicbar">
+  <div class="wrap">
+    <div class="mb-cover" id="mb-cover"></div>
+    <div class="mb-meta"><b id="mb-title">未播放</b><span id="mb-artist">选择一首歌</span></div>
+    <button class="pc-btn" id="mb-toggle" aria-label="播放或暂停">▶</button>
+    <div class="mb-progress"><i id="mb-progress"></i></div>
+    <span class="pc-time" id="mb-time">0:00 / 0:00</span>
+    <div class="mb-btns">
+      <button id="mb-lyrics" title="歌词">词</button>
+      <button id="mb-next" title="下一首">⏭</button>
+    </div>
+  </div>
+</div>
+
+<div class="player-modal" id="player-modal" role="dialog" aria-modal="true" aria-label="示例播放器">
+  <div class="player-box">
+    <div class="player-screen" id="player-screen">
+      <button class="icon-btn player-close" id="player-close" aria-label="关闭">×</button>
+      <div class="screen-copy"><small id="player-kicker">DEMO PLAYER</small><b id="player-title">示例视频</b><span id="player-sub">这是静态演示，不会加载真实媒体</span></div>
+    </div>
+    <div class="player-controls">
+      <button class="pc-btn" id="player-toggle">▶</button>
+      <span class="pc-time" id="player-time">0:00 / 1:52</span>
+      <div class="pc-progress"><i id="player-progress"></i></div>
+      <button class="pc-btn" id="player-speed" title="倍速">1.0×</button>
+      <button class="pc-btn" id="player-full" title="全屏">⛶</button>
+    </div>
+  </div>
+</div>
+
+<div class="photo-view" id="photo-view" role="dialog" aria-modal="true" aria-label="照片查看器">
+  <div class="pv-stage" id="pv-stage">
+    <button class="icon-btn pv-close" id="pv-close" aria-label="关闭">×</button>
+    <div class="pv-tools">
+      <button class="icon-btn" id="pv-play" title="幻灯片">▶</button>
+      <button class="icon-btn" id="pv-download" title="下载原图（演示）">↓</button>
+    </div>
+    <button class="icon-btn pv-nav prev" id="pv-prev" aria-label="上一张">‹</button>
+    <button class="icon-btn pv-nav next" id="pv-next" aria-label="下一张">›</button>
+    <div class="pv-caption"><b id="pv-title"></b><span id="pv-meta"></span></div>
+  </div>
+</div>
+
+<div class="modal" id="guide-modal" role="dialog" aria-modal="true" aria-label="使用指引">
+  <div class="modal-box">
+    <button class="icon-btn modal-close" id="guide-close" aria-label="关闭">×</button>
+    <h3>5 分钟看懂这个演示</h3>
+    <p>这是一个纯静态的假数据演示页，用来展示界面和操作路径。真正的 MediaNest 需要 Node.js 服务和你的媒体目录。</p>
+    <div class="guide-step"><b>1</b><div><strong>首页</strong><span>先看五个媒体库入口：电影、剧集、音乐、家庭影像、混合库。右上角可以随时打开这份指引。</span></div></div>
+    <div class="guide-step"><b>2</b><div><strong>媒体库</strong><span>进入电影或剧集，试试排序、筛选和卡片点击；家庭影像支持时间线、照片查看器和幻灯片。</span></div></div>
+    <div class="guide-step"><b>3</b><div><strong>播放器</strong><span>点“播放示例”打开模拟播放器：单击中间暂停/播放，双击进入真全屏，和正式版手势一致。</span></div></div>
+    <div class="guide-step"><b>4</b><div><strong>音乐</strong><span>点专辑或歌曲，底部会出现迷你播放器；点“词”查看滚动歌词，支持顺序、倒序、随机。</span></div></div>
+    <div class="guide-step"><b>5</b><div><strong>在线影视 / 直播</strong><span>这里只显示虚构的“示例点播源”和“示例频道”，不会请求任何真实接口，避免版权和隐私风险。</span></div></div>
+    <div class="hero-actions" style="margin-top:18px">
+      <a class="btn primary" href="index.html#start">看完整从零到一教程</a>
+      <a class="btn" href="https://codespaces.new/Yank8695/medianest-demo" target="_blank" rel="noreferrer">在 Codespaces 运行完整版</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="wrap"><span>MediaNest 假数据演示 · 不连接数据库 · 不加载真实片源或直播源</span><span>由豆包工作台 AI 编程完成 · MIT</span></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const DATA = {
+    movies: [
+      {id:'m1',title:'午夜列车',en:'Midnight Train',year:2022,rating:7.8,runtime:'112 分钟',genres:['剧情','悬疑'],quality:'1080P',c1:'#1b3a4b',c2:'#081317',synopsis:'一列驶向海边的夜班列车，载着四个互不相识的乘客。天亮之前，他们必须决定谁可以下车。'},
+      {id:'m2',title:'山海之间',en:'Between Mountains and Sea',year:2025,rating:8.4,runtime:'126 分钟',genres:['剧情','家庭'],quality:'4K',c1:'#3b4b2e',c2:'#0d1510',synopsis:'离开故乡十年的摄影师回到山村，用一台旧相机重新记录父亲和那片即将消失的海。'},
+      {id:'m3',title:'城市微光',en:'City Glimmer',year:2023,rating:7.2,runtime:'98 分钟',genres:['爱情','都市'],quality:'1080P',c1:'#4a2c3d',c2:'#160b12',synopsis:'两个在便利店上夜班的年轻人，用一张张收据写下只属于这座城市的秘密。'},
+      {id:'m4',title:'星海回声',en:'Echo of the Star Sea',year:2024,rating:8.1,runtime:'134 分钟',genres:['科幻','冒险'],quality:'4K HDR',c1:'#24345e',c2:'#090e1c',synopsis:'深空探测器传回一段不属于任何已知文明的信号，一名语言学家被派去倾听。'}
+    ],
+    series: [
+      {id:'s1',title:'小镇食堂',en:'Town Diner',year:2024,rating:8.2,seasons:1,episodes:5,genres:['剧情','美食'],c1:'#5a3c22',c2:'#181007',synopsis:'一间只在傍晚营业的小食堂，老板根据客人的故事决定当天菜单。'},
+      {id:'s2',title:'漫游者',en:'The Wanderer',year:2025,rating:8.6,seasons:1,episodes:3,genres:['科幻','公路'],c1:'#2b3f5a',c2:'#0a121b',synopsis:'一辆没有目的地的房车，载着三个寻找答案的人穿过荒原。'}
+    ],
+    albums: [
+      {id:'a1',title:'夜航电台',artist:'林间电波',year:2024,c1:'#1c2a3a',c2:'#080c12',tracks:[{title:'夜航',dur:'4:12',lyrics:['灯在云层上面亮起','城市把声音调得很低','我们沿着频率前行','像一封没有地址的信']},{title:'北纬三十度',dur:'3:48',lyrics:['风从山口吹来','带着潮湿的松木味','你说那就是远方']},{title:'未读消息',dur:'4:02',lyrics:['屏幕亮了一下又暗下去','像海面上一闪而过的光']},{title:'落地之前',dur:'5:06',lyrics:['系好安全带','把没说完的话留给明天']}]},
+      {id:'a2',title:'城市采样',artist:'林间电波',year:2025,c1:'#3a2b1d',c2:'#120c07',tracks:[{title:'早班地铁',dur:'3:31',lyrics:['站台的风把头发吹乱','每个人都在赶同一班车']},{title:'便利店灯光',dur:'4:18',lyrics:['凌晨两点的关东煮','冒着一点不肯熄灭的热气']},{title:'天台',dur:'3:57',lyrics:['城市在脚下呼吸','我们把音量开到最大']}]},
+      {id:'a3',title:'晨雾',artist:'晨雾',year:2025,c1:'#24413d',c2:'#0a1413',tracks:[{title:'山谷来信',dur:'4:40',lyrics:['雾从谷底升起来','遮住了回家的路']},{title:'慢一点',dur:'3:22',lyrics:['把脚步放慢一点','听见石头下面的水声']},{title:'日出之前',dur:'5:11',lyrics:['天边还有一点蓝','我们已经在路上']}]},
+      {id:'a4',title:'北岸',artist:'北岸乐队',year:2023,c1:'#3c2b45',c2:'#120a14',tracks:[{title:'潮汐',dur:'4:05',lyrics:['潮水退去以后','沙滩上留下一条银线']},{title:'旧灯塔',dur:'3:44',lyrics:['灯塔不再发光','但海还记得它的方向']},{title:'北岸',dur:'4:26',lyrics:['我们沿着北岸走','直到风把名字吹散']}]}
+    ],
+    photos: [
+      {id:'p1',title:'海边清晨',date:'2025-08-12',folder:'旅行 / 海边',kind:'photo',c1:'#2a5a6a',c2:'#0b171b'},
+      {id:'p2',title:'礁石与浪',date:'2025-08-12',folder:'旅行 / 海边',kind:'photo',c1:'#3d5c4c',c2:'#0c1512'},
+      {id:'p3',title:'夏日汽水',date:'2025-08-12',folder:'旅行 / 海边',kind:'video',dur:'0:18',c1:'#6a4a2a',c2:'#1b1008'},
+      {id:'p4',title:'山顶云海',date:'2025-07-28',folder:'旅行 / 山里',kind:'photo',c1:'#46556a',c2:'#10151c'},
+      {id:'p5',title:'林间小路',date:'2025-07-28',folder:'旅行 / 山里',kind:'photo',c1:'#2f4d34',c2:'#0b140d'},
+      {id:'p6',title:'露营晚餐',date:'2025-07-27',folder:'旅行 / 山里',kind:'video',dur:'0:42',c1:'#5b3b25',c2:'#170e08'},
+      {id:'p7',title:'生日蛋糕',date:'2025-06-15',folder:'家庭 / 生日',kind:'photo',c1:'#5a3050',c2:'#170b14'},
+      {id:'p8',title:'吹蜡烛',date:'2025-06-15',folder:'家庭 / 生日',kind:'video',dur:'0:26',c1:'#6a4a2a',c2:'#1b1008'},
+      {id:'p9',title:'老屋门口',date:'2025-05-03',folder:'家庭 / 老屋',kind:'photo',c1:'#4b463a',c2:'#14120e'},
+      {id:'p10',title:'院子里的猫',date:'2025-05-03',folder:'家庭 / 老屋',kind:'photo',c1:'#3a4a3a',c2:'#101510'},
+      {id:'p11',title:'雨后',date:'2025-04-18',folder:'日常',kind:'photo',c1:'#2e4a55',c2:'#0b1418'},
+      {id:'p12',title:'窗边',date:'2025-04-18',folder:'日常',kind:'photo',c1:'#55453a',c2:'#17120e'}
+    ],
+    mixed: [
+      {id:'x1',title:'午夜列车',kind:'电影',c1:'#1b3a4b',c2:'#081317',target:'m1'},
+      {id:'x2',title:'小镇食堂',kind:'剧集',c1:'#5a3c22',c2:'#181007',target:'s1'},
+      {id:'x3',title:'夜航电台',kind:'专辑',c1:'#1c2a3a',c2:'#080c12',target:'a1'},
+      {id:'x4',title:'海边清晨',kind:'照片',c1:'#2a5a6a',c2:'#0b171b',target:'p1'},
+      {id:'x5',title:'露营晚餐',kind:'家庭视频',c1:'#5b3b25',c2:'#170e08',target:'p6'},
+      {id:'x6',title:'星海回声',kind:'电影',c1:'#24345e',c2:'#090e1c',target:'m4'},
+      {id:'x7',title:'晨雾',kind:'专辑',c1:'#24413d',c2:'#0a1413',target:'a3'},
+      {id:'x8',title:'山顶云海',kind:'照片',c1:'#46556a',c2:'#10151c',target:'p4'}
+    ],
+    onlineSources: ['示例点播源 A','示例点播源 B','示例点播源 C'],
+    onlineResults: [
+      {id:'o1',title:'示例影片：夜航',year:'2025',type:'电影',line:'示例线路 1',quality:'1080P',c1:'#24345e',c2:'#090e1c'},
+      {id:'o2',title:'示例剧集：慢城',year:'2024',type:'剧集',line:'示例线路 2',quality:'4K',c1:'#3b4b2e',c2:'#0d1510'},
+      {id:'o3',title:'示例影片：回声',year:'2023',type:'电影',line:'示例线路 1',quality:'1080P',c1:'#4a2c3d',c2:'#160b12'}
+    ],
+    liveGroups: ['全部频道','新闻','影视','少儿','纪录'],
+    liveChannels: [
+      {id:'l1',name:'演示新闻 01',group:'新闻',quality:'1080P',proto:'HLS',c1:'#1d4050'},
+      {id:'l2',name:'演示新闻 02',group:'新闻',quality:'1080P',proto:'HTTP-FLV',c1:'#2a4a3a'},
+      {id:'l3',name:'演示影院 01',group:'影视',quality:'4K',proto:'HLS',c1:'#4a3320'},
+      {id:'l4',name:'演示影院 02',group:'影视',quality:'1080P',proto:'HLS',c1:'#3a2b45'},
+      {id:'l5',name:'演示少儿 01',group:'少儿',quality:'1080P',proto:'HTTP-FLV',c1:'#4a4030'},
+      {id:'l6',name:'演示纪录 01',group:'纪录',quality:'1080P',proto:'HLS',c1:'#2b3f5a'},
+      {id:'l7',name:'演示纪录 02',group:'纪录',quality:'1080P',proto:'HLS',c1:'#3c3c2a'},
+      {id:'l8',name:'演示音乐 01',group:'影视',quality:'1080P',proto:'HLS',c1:'#3a2a2a'}
+    ],
+    settings: {
+      scrape:{title:'刮削接口',desc:'管理影片与演员元数据来源，设置优先级、凭据和批量节奏。',rows:[['启用在线刮削','扫描后自动匹配海报、简介和演员'],['接口优先级','从上到下依次尝试，命中即停止'],['凭据','只保存在本地配置，页面只显示后四位'],['批量节奏','条目并发、间隔和连续失败暂停']]},
+      vod:{title:'点播源',desc:'管理 Apple CMS 点播接口；只添加你有权访问的接口。',rows:[['接口地址','形如 https://example.com/api.php/provide/vod'],['排序','延迟从低到高 / 可用优先 / 名称'],['检测','检测全部并自动启停；单个检测不改开关'],['导入','支持 TVBox 配置中的 CMS 站点']]},
+      live:{title:'直播源',desc:'管理 M3U / M3U8 与「频道名,地址」TXT 订阅。',rows:[['订阅地址','http(s) 链接，省略协议默认补 https://'],['本地文件','M3U / M3U8 / TXT，最大 8MB'],['EPG','XMLTV，或 {name}、{date} 模板'],['UA','部分源需要自定义 User-Agent']]},
+      network:{title:'网络与代理',desc:'代理、超时、重试和同站限速。',rows:[['代理地址','http:// 或 socks5://'],['请求超时','默认 15000 毫秒'],['失败重试','默认 1 次'],['同站间隔','默认 900 毫秒，避免被限流']]},
+      libraries:{title:'媒体库',desc:'一个库可以挂多个目录；每个库可单独指定刮削接口。',rows:[['名称与类型','电影 / 剧集 / 音乐 / 家庭视频和照片 / 混合'],['存储位置','本地硬盘或挂载的云盘目录'],['启动扫描','服务启动时扫描这个库'],['多目录','同一个库可以添加多个视频目录']]},
+      scan:{title:'扫描与入库',desc:'控制什么时候发现新视频，以及扫描后是否自动刮削。',rows:[['启动后自动扫描','服务启动后扫一次'],['定时发现','关闭 / 按间隔 / 每天固定时间'],['扫描后刮削','新条目自动匹配元数据'],['参与启动扫描的库','可逐个关闭']]},
+      subtitles:{title:'字幕库',desc:'在线中文字幕只下载到独立字幕库，不改动媒体目录。',rows:[['启用字幕库','保存位置必须可写'],['自动搜索','打开字幕面板时按标题搜索'],['语言','简体中文优先 / 繁体中文优先'],['字幕源','SubDL 需要免费 Key；SubtitleCat 免 Key']]},
+      tasks:{title:'刮削任务',desc:'查看进行中的条目和演员批量任务，或手动发起。',rows:[['影片目标库','选择电影或剧集库'],['仅新增 / 全部重刮','只处理未刮削，或覆盖已有资料'],['演员批量','可跳过或覆盖已有演员'],['深刮详情页','逐人读取生日和出生地，较慢']]},
+      users:{title:'用户与登录',desc:'像 Emby 一样为家人创建独立账号。',rows:[['免登录模式','关闭登录后所有人可直接访问'],['管理员','第一个账号建议设为管理员'],['媒体库权限','每个账号可选择能看哪些库'],['独立进度','每个账号有自己的观看进度和收藏']]},
+      backup:{title:'版本与备份',desc:'把当前代码和配置记录成 Git 版本标签，需要时安全回退。',rows:[['创建版本','记录当前代码与配置'],['全量备份','回退前先备份'],['回退','回退后服务自动重启'],['Git 路径','找不到 Git 时可设置 GIT_EXE']]},
+      status:{title:'运行状态',desc:'查看网络地址、FFmpeg、缓存、端口和扫描任务。',rows:[['局域网访问','用主机名或局域网 IP 访问'],['FFmpeg / ffprobe','转码、探测和缩略图依赖'],['缓存目录','可更改，建议放在大容量磁盘'],['服务控制','保存端口、重启、关闭、开机自启']]}
+    }
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const app = $('#app');
+  let music = null, musicTimer = null, playerTimer = null, playerPct = 0, playerPlaying = false, playerRate = 1;
+  let photoIndex = 0, slideTimer = null;
+  let onlineQuery = '';
+  let liveGroup = '全部频道';
+  let favorites = new Set();
+
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+  function go(route){ location.hash = '#/' + route; }
+  function card(item, kind){
+    return `<article class="card ${kind==='album'?'album':''}" data-open="${esc(item.id)}" data-kind="${kind||'movie'}">
+      <div class="poster" style="--c1:${item.c1};--c2:${item.c2}"><span class="badge">${esc(item.quality||item.year||'')}</span><div class="pt">${esc(item.title)}</div></div>
+      <div class="card-body"><b>${esc(item.title)}</b><span>${esc(kind==='album'?(item.artist+' · '+(item.year||'')):(item.year+' · '+(item.genres||[]).join(' / ')))}</span></div>
+    </article>`;
+  }
+  function home(){
+    const libs = [
+      ['movies','电影','MOV','4 部电影'],['tv','剧集','TV','2 部剧 / 5 集'],['music','音乐','MUS','4 张专辑 / 13 首'],
+      ['family','家庭影像','HOME','12 张照片 / 3 段视频'],['mixed','混合库','MIX','8 个自动识别条目']
+    ];
+    app.innerHTML = `<section class="hero"><div class="hero-copy">
+      <p class="eyebrow">SELF-HOSTED · STATIC DEMO</p>
+      <h1>你的媒体。<br><span>你的媒体库。</span><br>你的影栖。</h1>
+      <p class="lead">这是一个假数据交互演示：界面、片名、频道和播放器都是虚构的，不连接数据库，也不加载任何真实片源。先在这里熟悉操作，再去运行完整版。</p>
+      <div class="hero-actions"><button class="btn primary" data-go="movies">逛逛电影库</button><button class="btn" data-go="family">看看家庭影像</button><button class="btn" id="open-guide">使用指引</button></div>
+    </div><div class="hero-art"><div class="rings"></div><div class="art-copy"><b>5 种媒体库</b><p>电影 · 剧集 · 音乐 · 家庭影像 · 混合自动识别</p><div class="pill accent" style="margin-top:10px">FAKE DATA / 仅供演示</div></div></div></section>
+    <div class="notice"><b>重要：</b>本页是 GitHub Pages 上的静态演示，不会请求任何真实点播接口或直播源。正式版需要 Node.js 22+ 和你的媒体目录；在线影视与直播电视请只添加你有权访问的来源。</div>
+    <section class="section"><div class="section-head"><div><h2>媒体库</h2><p>点击任意卡片进入对应页面</p></div><span class="pill">5 LIBRARIES</span></div>
+      <div class="grid libs">${libs.map(([id,name,icon,count])=>`<button class="lib" data-go="${id}"><div><div class="lib-icon">${icon}</div><b>${name}</b><span>${count}</span></div><div class="lib-count">打开 →</div></button>`).join('')}</div></section>
+    <section class="section"><div class="section-head"><div><h2>继续观看</h2><p>演示用的观看进度</p></div><span class="pill">RESUME</span></div>
+      <div class="grid media-grid">${card(DATA.movies[0],'movie')}${card(DATA.series[0],'series')}${card(DATA.movies[2],'movie')}${card(DATA.series[1],'series')}</div></section>
+    <section class="section"><div class="section-head"><div><h2>最近添加</h2><p>电影、专辑和家庭照片混排</p></div><span class="pill">RECENT</span></div>
+      <div class="grid media-grid">${card(DATA.movies[3],'movie')}${card(DATA.albums[0],'album')}${card(DATA.movies[1],'movie')}${card(DATA.albums[2],'album')}</div></section>`;
+  }
+  function movies(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>电影</h2><p>4 部电影 · 支持正序 / 倒序 / 按评分排序</p></div><span class="pill">MOVIES</span></div>
+      <div class="toolbar"><div class="search"><span>⌕</span><input type="search" id="movie-q" placeholder="搜索电影…"></div><select id="movie-sort"><option value="year">年份从新到旧</option><option value="year-asc">年份从旧到新</option><option value="rating">评分从高到低</option><option value="title">标题 A–Z</option></select><span class="spacer"></span><span class="chip on">全部</span><span class="chip">4K</span><span class="chip">1080P</span></div>
+      <div class="grid media-grid" id="movie-grid"></div>`;
+    const render = () => {
+      const q = ($('#movie-q').value||'').trim().toLowerCase();
+      const sort = $('#movie-sort').value;
+      let list = DATA.movies.filter(m=>!q||m.title.toLowerCase().includes(q)||m.en.toLowerCase().includes(q));
+      list.sort((a,b)=>sort==='year-asc'?a.year-b.year:sort==='rating'?b.rating-a.rating:sort==='title'?a.title.localeCompare(b.title,'zh'):b.year-a.year);
+      $('#movie-grid').innerHTML = list.length?list.map(m=>card(m,'movie')).join(''):'<div class="empty">没有匹配的电影</div>';
+    };
+    $('#movie-q').oninput = render; $('#movie-sort').onchange = render; render();
+  }
+  function tv(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>剧集</h2><p>2 部剧 · 季与集、续播和下一集</p></div><span class="pill">TV SHOWS</span></div>
+      <div class="grid wide-grid">${DATA.series.map(s=>`<article class="card" data-open="${s.id}" data-kind="series"><div class="poster" style="--c1:${s.c1};--c2:${s.c2}"><span class="badge">${s.year}</span><div class="pt">${s.title}</div></div><div class="card-body"><b>${s.title}</b><span>${s.seasons} 季 · ${s.episodes} 集 · ${s.rating}</span></div></article>`).join('')}</div>`;
+  }
+  function musicPage(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>音乐</h2><p>4 张专辑 · 13 首歌曲 · 本地歌词优先</p></div><span class="pill">MUSIC</span></div>
+      <div class="toolbar"><button class="btn small primary" data-play-all="asc">顺序播放全部</button><button class="btn small" data-play-all="desc">倒序播放全部</button><button class="btn small" data-play-all="shuffle">随机播放全部</button><span class="spacer"></span><span class="pill">顺序 / 倒序 / 随机</span></div>
+      <div class="tabs"><button class="on" data-mtab="albums">专辑</button><button data-mtab="songs">全部歌曲</button><button data-mtab="artists">歌手</button></div><div id="music-body"></div>`;
+    const body = $('#music-body');
+    const show = (tab) => {
+      document.querySelectorAll('[data-mtab]').forEach(b=>b.classList.toggle('on',b.dataset.mtab===tab));
+      if(tab==='albums') body.innerHTML = `<div class="grid wide-grid">${DATA.albums.map(a=>card(a,'album')).join('')}</div>`;
+      if(tab==='songs') body.innerHTML = `<div class="tracklist">${allTracks().map((t,i)=>`<div class="track" data-track="${i}"><span class="no">${String(i+1).padStart(2,'0')}</span><b>${esc(t.title)}</b><span>${esc(t.artist)} · ${esc(t.album)}</span><span class="play">▶</span></div>`).join('')}</div>`;
+      if(tab==='artists') body.innerHTML = `<div class="grid wide-grid">${[...new Set(DATA.albums.map(a=>a.artist))].map(ar=>`<div class="card" data-artist="${esc(ar)}"><div class="poster" style="--c1:#1c2a3a;--c2:#080c12"><div class="pt">${esc(ar)}</div></div><div class="card-body"><b>${esc(ar)}</b><span>${allTracks().filter(t=>t.artist===ar).length} 首歌曲</span></div></div>`).join('')}</div>`;
+    };
+    document.querySelectorAll('[data-mtab]').forEach(b=>b.onclick=()=>show(b.dataset.mtab));
+    document.querySelectorAll('[data-play-all]').forEach(b=>b.onclick=()=>{ const mode=b.dataset.playAll; const list=allTracks().slice(); if(mode==='desc') list.reverse(); if(mode==='shuffle') list.sort(()=>Math.random()-.5); playTrack(list[0]); toast(mode==='shuffle'?'随机播放全部（演示）':mode==='desc'?'倒序播放全部（演示）':'顺序播放全部（演示）'); });
+    show('albums');
+  }
+  function allTracks(){ const out=[]; DATA.albums.forEach(a=>a.tracks.forEach(t=>out.push({...t,artist:a.artist,album:a.title,c1:a.c1,c2:a.c2}))); return out; }
+  function family(){
+    const groups = {};
+    DATA.photos.forEach(p=>{ (groups[p.date]=groups[p.date]||[]).push(p); });
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>家庭影像</h2><p>照片与视频按拍摄日期分组 · 文件夹筛选 · 全屏查看</p></div><span class="pill">HOME VIDEOS + PHOTOS</span></div>
+      <div class="toolbar"><div class="chips"><button class="chip on">全部</button><button class="chip">旅行</button><button class="chip">家庭</button><button class="chip">日常</button></div><span class="spacer"></span><span class="pill">12 张照片 · 3 段视频</span></div>
+      ${Object.keys(groups).sort().reverse().map(date=>`<div class="date-label">${date}</div><div class="grid photo-grid">${groups[date].map((p,i)=>`<div class="photo" data-photo="${p.id}" style="--c1:${p.c1};--c2:${p.c2}"><span class="ph-kind">${p.kind==='video'?'视频 '+p.dur:'照片'}</span><span class="ph-label">${esc(p.title)}</span></div>`).join('')}</div>`).join('')}`;
+  }
+  function mixed(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>混合（自动识别）</h2><p>一个目录里同时放电影、剧集、音乐和照片，扫描时自动分类</p></div><span class="pill">MIXED</span></div>
+      <div class="notice"><b>自动识别规则：</b>剧集命名优先识别为剧集；视频目录识别为电影；只有音频的目录识别为专辑；图片识别为照片，并自动排除 poster / fanart 等封面图。</div>
+      <div class="grid wide-grid">${DATA.mixed.map(x=>`<div class="card" data-mixed="${x.target}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2}"><span class="badge">${x.kind}</span><div class="pt">${esc(x.title)}</div></div><div class="card-body"><b>${esc(x.title)}</b><span>${x.kind}</span></div></div>`).join('')}</div>`;
+  }
+  function detail(id){
+    const item = [...DATA.movies,...DATA.series,...DATA.albums].find(x=>x.id===id);
+    if(!item){ app.innerHTML = '<div class="empty">条目不存在</div>'; return; }
+    const isMovie = DATA.movies.includes(item), isSeries = DATA.series.includes(item), isAlbum = DATA.albums.includes(item);
+    app.innerHTML = `<a class="back-link" href="#/${isMovie?'movies':isSeries?'tv':'music'}">← 返回列表</a>
+      <div class="detail"><div class="detail-poster" style="--c1:${item.c1};--c2:${item.c2}"><b>${esc(item.title)}</b></div>
+      <div><h2>${esc(item.title)}</h2><p class="sub">${esc(item.en||'')} · ${item.year||''} ${item.artist?'· '+esc(item.artist):''}</p>
+      <div class="meta">${isMovie?`<span class="pill accent">${item.rating} 分</span><span class="pill">${item.runtime}</span><span class="pill">${item.quality}</span>`:isSeries?`<span class="pill accent">${item.rating} 分</span><span class="pill">${item.seasons} 季</span><span class="pill">${item.episodes} 集</span>`:`<span class="pill accent">${item.tracks.length} 首</span><span class="pill">本地歌词优先</span>`}${(item.genres||[]).map(g=>`<span class="pill">${g}</span>`).join('')}</div>
+      <p class="synopsis">${esc(item.synopsis||'这张专辑的歌词会优先读取内嵌歌词，其次读取同名 LRC，再尝试在线匹配；也可以手动重新刮削。')}</p>
+      <div class="detail-actions">${isAlbum?`<button class="btn primary" data-play-album="${item.id}">播放整张专辑</button><button class="btn" data-toast="已加入收藏（演示）">收藏</button>`:`<button class="btn primary" data-play="${esc(item.title)}">播放示例</button><button class="btn" data-toast="已加入收藏（演示）">收藏</button><button class="btn" data-toast="已标记为已看（演示）">标记已看</button>`}</div>
+      ${isSeries?`<div class="episodes"><h3 style="font-size:15px;margin:0 0 6px">分集</h3>${Array.from({length:item.episodes},(_,i)=>`<div class="ep"><span class="ep-no">S01E${String(i+1).padStart(2,'0')}</span><b>第 ${i+1} 集</b><span>演示条目</span><button class="btn small" data-play="${esc(item.title)} 第 ${i+1} 集">播放</button></div>`).join('')}</div>`:''}
+      ${isAlbum?`<div class="episodes"><h3 style="font-size:15px;margin:0 0 6px">曲目</h3><div class="tracklist">${item.tracks.map((t,i)=>`<div class="track" data-album-track="${item.id}:${i}"><span class="no">${i+1}</span><b>${esc(t.title)}</b><span>${t.dur}</span><span class="play">▶</span></div>`).join('')}</div></div>`:''}
+      </div></div>`;
+  }
+  function album(id){ detail(id); }
+  function openPlayer(title, sub, kind){
+    $('#player-title').textContent = title;
+    $('#player-sub').textContent = sub || '这是静态演示，不会加载真实媒体';
+    $('#player-kicker').textContent = kind === 'live' ? 'LIVE DEMO · 无真实信号' : kind === 'online' ? 'ONLINE DEMO · 无真实片源' : 'DEMO PLAYER';
+    $('#player-screen').style.setProperty('--c1', kind==='live'?'#3a2018':'#14353c');
+    $('#player-screen').style.setProperty('--c2', kind==='live'?'#120907':'#081014');
+    playerPct = 0; playerPlaying = true; playerRate = 1;
+    $('#player-toggle').textContent = '❚❚'; $('#player-speed').textContent = '1.0×';
+    $('#player-progress').style.width = '0%'; $('#player-time').textContent = '0:00 / 1:52';
+    $('#player-modal').classList.add('open');
+    clearInterval(playerTimer);
+    playerTimer = setInterval(()=>{ if(playerPlaying){ playerPct = Math.min(100, playerPct + 0.45*playerRate); $('#player-progress').style.width = playerPct+'%'; const sec = Math.round(playerPct/100*112); $('#player-time').textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / 1:52`; if(playerPct>=100){ playerPlaying=false; $('#player-toggle').textContent='▶'; } } }, 300);
+  }
+  function closePlayer(){ $('#player-modal').classList.remove('open'); clearInterval(playerTimer); }
+  function playTrack(t){
+    if(!t) return;
+    music = t; $('#musicbar').classList.remove('hidden');
+    $('#mb-cover').style.setProperty('--c1',t.c1||'#1c3b44'); $('#mb-cover').style.setProperty('--c2',t.c2||'#0b1418');
+    $('#mb-title').textContent = t.title; $('#mb-artist').textContent = t.artist + ' · ' + t.album;
+    let pct = 0; clearInterval(musicTimer);
+    $('#mb-progress').style.width = '0%'; $('#mb-time').textContent = '0:00 / '+t.dur; $('#mb-toggle').textContent = '❚❚';
+    musicTimer = setInterval(()=>{ pct = Math.min(100, pct + 0.8); $('#mb-progress').style.width = pct+'%'; const total = t.dur.split(':').reduce((a,b)=>a*60+Number(b),0); const sec = Math.round(pct/100*total); $('#mb-time').textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / ${t.dur}`; if(pct>=100) nextTrack(); }, 400);
+  }
+  function nextTrack(){ const list=allTracks(); const i=list.findIndex(x=>x.title===music.title&&x.artist===music.artist); playTrack(list[(i+1)%list.length]); }
+  function toggleMusic(){ if(!music) return; const playing = $('#mb-toggle').textContent==='❚❚'; $('#mb-toggle').textContent = playing?'▶':'❚❚'; if(playing) clearInterval(musicTimer); else { let pct=parseFloat($('#mb-progress').style.width)||0; clearInterval(musicTimer); musicTimer=setInterval(()=>{ pct=Math.min(100,pct+0.8); $('#mb-progress').style.width=pct+'%'; if(pct>=100) nextTrack(); },400); } }
+  function lyrics(){ if(!music) return; const box=$('#guide-modal .modal-box'); $('#guide-modal').classList.add('open'); box.innerHTML = `<button class="icon-btn modal-close" onclick="document.getElementById('guide-modal').classList.remove('open')">×</button><h3>${esc(music.title)}</h3><p>${esc(music.artist)} · ${esc(music.album)} · 演示歌词</p><div style="display:grid;gap:13px;padding:12px 0;font-size:17px;line-height:1.7">${(music.lyrics||['这是一段演示歌词。']).map((l,i)=>`<div style="color:${i===0?'var(--accent)':'#c9d6d9'}">${esc(l)}</div>`).join('')}</div><div class="pill">歌词优先级：内嵌 → 本地 LRC → 在线匹配 → 手动刮削</div>`; }
+  function photoView(id){
+    const list = DATA.photos.filter(p=>p.kind==='photo');
+    photoIndex = Math.max(0,list.findIndex(p=>p.id===id)); const p=list[photoIndex]; if(!p) return;
+    const show=()=>{ const it=list[photoIndex]; $('#pv-stage').style.setProperty('--c1',it.c1); $('#pv-stage').style.setProperty('--c2',it.c2); $('#pv-title').textContent=it.title; $('#pv-meta').textContent=`${it.date} · ${it.folder} · ${photoIndex+1} / ${list.length}`; };
+    show(); $('#photo-view').classList.add('open');
+    $('#pv-prev').onclick=()=>{ photoIndex=(photoIndex-1+list.length)%list.length; show(); };
+    $('#pv-next').onclick=()=>{ photoIndex=(photoIndex+1)%list.length; show(); };
+    $('#pv-play').onclick=()=>{ if(slideTimer){ clearInterval(slideTimer); slideTimer=null; $('#pv-play').textContent='▶'; } else { $('#pv-play').textContent='❚❚'; slideTimer=setInterval(()=>{ photoIndex=(photoIndex+1)%list.length; show(); },2500); } };
+    $('#pv-download').onclick=()=>toast('演示模式不会下载文件');
+  }
+  function online(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="hero-mini"><h2>在线影视</h2><p>聚合你添加的 Apple CMS 点播源，跨源搜索、比较线路、换源播放。这里只显示虚构源，不连接真实接口。</p></div>
+      <div class="notice"><b>版权提示：</b>正式版中请只添加你有合法访问权限的接口。演示页不会请求任何真实片源，也不会展示正式服的源地址或频道。</div>
+      <div class="toolbar"><div class="search" style="flex:1"><span>⌕</span><input type="search" id="online-q" placeholder="搜索示例影片，例如：夜航"></div><button class="btn primary" id="online-go">搜索</button></div>
+      <div class="chips" style="margin-bottom:16px"><span class="chip on">全部源</span>${DATA.onlineSources.map(s=>`<span class="chip">${s}</span>`).join('')}<span class="pill" style="margin-left:auto">3 个示例源</span></div>
+      <div id="online-results"></div>`;
+    const render=(q)=>{ const list=DATA.onlineResults.filter(x=>!q||x.title.includes(q)); $('#online-results').innerHTML = list.length?`<div class="section-head"><div><h2>${q?'搜索结果':'示例结果'}</h2><p>同名影片会合并成一张卡片，展开后可比较不同源</p></div><span class="pill">${list.length} 个结果</span></div><div class="grid media-grid">${list.map(x=>`<article class="card" data-online="${x.id}"><div class="poster" style="--c1:${x.c1};--c2:${x.c2}"><span class="badge">${x.quality}</span><div class="pt">${esc(x.title)}</div></div><div class="card-body"><b>${esc(x.title)}</b><span>${x.year} · ${x.type} · ${x.line}</span></div></article>`).join('')}</div>`:'<div class="empty">没有找到示例结果，换个关键词试试。</div>'; };
+    $('#online-go').onclick=()=>{ onlineQuery=$('#online-q').value.trim(); toast('已跨 3 个示例源搜索（演示）'); render(onlineQuery); };
+    $('#online-q').onkeydown=(e)=>{if(e.key==='Enter'){e.preventDefault();$('#online-go').click();}};
+    render('');
+  }
+  function live(){
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="hero-mini"><h2>直播电视</h2><p>解析 M3U / TXT 订阅，按分组浏览与搜索频道；HLS 与 HTTP-FLV 都经本站长连接代理播放。</p></div>
+      <div class="notice"><b>演示数据：</b>下面的频道全部是虚构的“演示新闻 / 演示影院”，不包含任何真实电视台、直播源或正式服频道。</div>
+      <div class="toolbar"><div class="chips">${DATA.liveGroups.map(g=>`<button class="chip ${g===liveGroup?'on':''}" data-lgroup="${g}">${g}</button>`).join('')}</div><span class="spacer"></span><span class="pill">8 个示例频道 · 3 个示例分组</span></div>
+      <div class="grid live-grid" id="live-grid"></div>`;
+    const render=()=>{ const list=DATA.liveChannels.filter(c=>liveGroup==='全部频道'||c.group===liveGroup); $('#live-grid').innerHTML=list.map(c=>`<div class="channel" data-live="${c.id}"><div class="ch-logo" style="--c1:${c.c1}">${esc(c.name.slice(0,2))}</div><div class="ch-meta"><b>${esc(c.name)}</b><span>${c.group} · ${c.quality} · ${c.proto}</span></div><button class="ch-fav ${favorites.has(c.id)?'on':''}" data-fav="${c.id}" aria-label="收藏">★</button></div>`).join(''); };
+    document.querySelectorAll('[data-lgroup]').forEach(b=>b.onclick=()=>{ liveGroup=b.dataset.lgroup; live(); });
+    render();
+  }
+  function settings(tab){
+    const ids = Object.keys(DATA.settings); tab = tab && DATA.settings[tab] ? tab : 'scrape';
+    const s = DATA.settings[tab];
+    app.innerHTML = `<a class="back-link" href="#/home">← 返回首页</a><div class="section-head"><div><h2>设置与扫描</h2><p>正式版有 11 个设置页签；这里是只读的假数据预览</p></div><span class="pill">READ-ONLY DEMO</span></div>
+      <div class="notice"><b>演示模式：</b>下面的开关和输入框不会保存，也不会触发扫描或网络请求。真实设置请在你自己的 MediaNest 服务里操作。</div>
+      <div class="settings-layout"><div class="settings-tabs">${ids.map(id=>`<button class="${id===tab?'on':''}" data-stab="${id}">${DATA.settings[id].title}</button>`).join('')}</div><div class="settings-panel"><h3>${s.title}</h3><p class="desc">${s.desc}</p>${s.rows.map(([a,b])=>{const on=a.includes('启用')||a.includes('自动')||a.includes('启动');return `<div class="setting-row"><div><b>${a}</b><span>${b}</span></div>${on?'<span class="fake-toggle"></span>':'<span class="fake-input">示例值</span>'}</div>`;}).join('')}<div class="kv"><dt>适用版本</dt><dd>MediaNest 1.0.x · Node.js 22.5+</dd><dt>配置位置</dt><dd>data/config.json 与 data 目录</dd><dt>权限</dt><dd>仅管理员可修改</dd></div></div></div>`;
+    document.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>settings(b.dataset.stab));
+  }
+  function route(){
+    const h = (location.hash||'#/home').replace(/^#\//,'');
+    const [page,arg] = h.split('/');
+    document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on', b.dataset.go===page));
+    if(page==='home') home();
+    else if(page==='movies') movies();
+    else if(page==='tv') tv();
+    else if(page==='music') musicPage();
+    else if(page==='family') family();
+    else if(page==='mixed') mixed();
+    else if(page==='detail') detail(arg);
+    else if(page==='album') album(arg);
+    else if(page==='online') online();
+    else if(page==='live') live();
+    else if(page==='settings') settings(arg);
+    else home();
+    window.scrollTo(0,0);
+  }
+  function openGuide(){ $('#guide-modal').classList.add('open'); }
+  function bind(){
+    document.addEventListener('click', (e)=>{
+      const t = e.target.closest('[data-go],[data-open],[data-play],[data-play-album],[data-album-track],[data-photo],[data-live],[data-fav],[data-online],[data-mixed],[data-track],[data-toast],[data-artist]');
+      if(!t) return;
+      if(t.dataset.go){ go(t.dataset.go); return; }
+      if(t.dataset.toast){ toast(t.dataset.toast); return; }
+      if(t.dataset.open){ const kind=t.dataset.kind; if(kind==='album') go('album/'+t.dataset.open); else go('detail/'+t.dataset.open); return; }
+      if(t.dataset.play){ openPlayer(t.dataset.play, '本地媒体库 · 演示条目', 'local'); return; }
+      if(t.dataset.playAlbum){ const a=DATA.albums.find(x=>x.id===t.dataset.playAlbum); if(a) playTrack({...a.tracks[0],artist:a.artist,album:a.title,c1:a.c1,c2:a.c2}); toast('开始播放整张专辑（演示）'); return; }
+      if(t.dataset.albumTrack){ const [aid,idx]=t.dataset.albumTrack.split(':'); const a=DATA.albums.find(x=>x.id===aid); if(a) playTrack({...a.tracks[Number(idx)],artist:a.artist,album:a.title,c1:a.c1,c2:a.c2}); return; }
+      if(t.dataset.photo){ const p=DATA.photos.find(x=>x.id===t.dataset.photo); if(!p) return; if(p.kind==='video') openPlayer(p.title, p.date+' · '+p.folder, 'local'); else photoView(p.id); return; }
+      if(t.dataset.live){ const c=DATA.liveChannels.find(x=>x.id===t.dataset.live); if(c) openPlayer(c.name, c.group+' · '+c.quality+' · '+c.proto, 'live'); return; }
+      if(t.dataset.fav){ e.stopPropagation(); const id=t.dataset.fav; if(favorites.has(id)) favorites.delete(id); else favorites.add(id); t.classList.toggle('on'); toast(favorites.has(id)?'已收藏频道（演示）':'已取消收藏（演示）'); return; }
+      if(t.dataset.online){ const o=DATA.onlineResults.find(x=>x.id===t.dataset.online); if(o) openPlayer(o.title, o.year+' · '+o.type+' · '+o.line, 'online'); return; }
+      if(t.dataset.mixed){ const x=DATA.mixed.find(i=>i.target===t.dataset.mixed); if(!x) return; if(DATA.movies.some(m=>m.id===x.target)) go('detail/'+x.target); else if(DATA.series.some(s=>s.id===x.target)) go('detail/'+x.target); else if(DATA.albums.some(a=>a.id===x.target)) go('album/'+x.target); else if(x.kind==='照片') photoView(x.target); else openPlayer(x.title,'家庭影像 · 演示条目','local'); return; }
+      if(t.dataset.track!==undefined){ const list=allTracks(); playTrack(list[Number(t.dataset.track)]); return; }
+      if(t.dataset.artist){ const ar=t.dataset.artist; const list=allTracks().filter(x=>x.artist===ar); if(list.length) playTrack(list[0]); toast('播放歌手全部歌曲（演示）'); return; }
+    });
+    window.addEventListener('hashchange', route);
+    $('#help-btn').onclick = openGuide; $('#open-guide') && ($('#open-guide').onclick = openGuide);
+    $('#guide-close').onclick = ()=>$('#guide-modal').classList.remove('open');
+    $('#guide-modal').onclick = (e)=>{ if(e.target.id==='guide-modal') $('#guide-modal').classList.remove('open'); };
+    $('#player-close').onclick = closePlayer;
+    $('#player-toggle').onclick = ()=>{ playerPlaying=!playerPlaying; $('#player-toggle').textContent=playerPlaying?'❚❚':'▶'; };
+    $('#player-speed').onclick = ()=>{ const rates=[1,1.25,1.5,2,0.75]; playerRate=rates[(rates.indexOf(playerRate)+1)%rates.length]; $('#player-speed').textContent=playerRate.toFixed(2).replace(/0$/,'')+'×'; };
+    $('#player-full').onclick = ()=>{ const el=$('#player-modal'); if(!document.fullscreenElement) el.requestFullscreen&&el.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen(); };
+    $('#pv-close').onclick = ()=>{ $('#photo-view').classList.remove('open'); clearInterval(slideTimer); slideTimer=null; $('#pv-play').textContent='▶'; };
+    $('#photo-view').onclick = (e)=>{ if(e.target.id==='photo-view') $('#pv-close').click(); };
+    $('#mb-toggle').onclick = toggleMusic; $('#mb-next').onclick = nextTrack; $('#mb-lyrics').onclick = lyrics;
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ closePlayer(); $('#photo-view').classList.remove('open'); $('#guide-modal').classList.remove('open'); } if(e.key==='ArrowLeft'&&$('#photo-view').classList.contains('open')) $('#pv-prev').click(); if(e.key==='ArrowRight'&&$('#photo-view').classList.contains('open')) $('#pv-next').click(); });
+  }
+  bind(); route();
+  if(!localStorage.getItem('mn-demo-guide-seen') && !location.search.includes('noguide')){ setTimeout(()=>{ openGuide(); localStorage.setItem('mn-demo-guide-seen','1'); },700); }
+}());
+</script>
+</body>
+</html>

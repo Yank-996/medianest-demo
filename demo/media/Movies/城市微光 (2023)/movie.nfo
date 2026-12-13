@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<movie>
+  <title>城市微光</title>
+  <originaltitle>City Lights</originaltitle>
+  <sorttitle>城市微光</sorttitle>
+  <year>2023</year>
+  <plot>凌晨两点的便利店、末班地铁和一间小小的录音室，串起三个普通人在城市里寻找出口的夜晚。</plot>
+  <outline>凌晨两点的便利店、末班地铁和一间小小的录音室，串起三个普通人在城市里寻找出口的夜晚。</outline>
+  <tagline>每个窗口，都有一盏灯。</tagline>
+  <runtime>104</runtime>
+  <rating>7.9</rating>
+  <genre>剧情</genre>
+  <genre>爱情</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <director>演示导演</director>
+  <actor><name>演示演员 D</name><role>夏禾</role><order>0</order></actor>
+  <actor><name>演示演员 E</name><role>陈默</role><order>1</order></actor>
+  <premiered>2023-06-14</premiered>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</movie>

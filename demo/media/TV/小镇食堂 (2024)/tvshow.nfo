@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tvshow>
+  <title>小镇食堂</title>
+  <originaltitle>Small Town Kitchen</originaltitle>
+  <year>2024</year>
+  <plot>一间只在傍晚开门的小食堂，用一碗热汤接住每个疲惫的人。</plot>
+  <tagline>今天也辛苦了。</tagline>
+  <rating>8.4</rating>
+  <genre>剧情</genre>
+  <genre>治愈</genre>
+  <country>中国</country>
+  <studio>MediaNest Demo Studio</studio>
+  <thumb>poster.jpg</thumb>
+  <fanart><thumb>fanart.jpg</thumb></fanart>
+</tvshow>

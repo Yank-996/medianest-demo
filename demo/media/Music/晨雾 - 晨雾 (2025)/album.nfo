@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<album>
+  <title>晨雾</title>
+  <artist>晨雾</artist>
+  <albumartist>晨雾</albumartist>
+  <year>2025</year>
+  <genre>民谣 / 器乐</genre>
+  <plot>清晨六点的雾，和一把没有歌词的吉他。</plot>
+  <thumb>cover.jpg</thumb>
+  <track><title>六点</title><track>1</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>窗台</title><track>2</track><disc>1</disc><runtime>30</runtime></track>
+  <track><title>雾散</title><track>3</track><disc>1</disc><runtime>30</runtime></track>
+</album>

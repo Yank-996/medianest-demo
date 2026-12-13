@@ -6,7 +6,7 @@
 
 **This project was entirely programmed with Doubao Workbench (豆包工作台) AI.** This is a sanitized public demo. You are welcome to use it, test it and report issues.
 
-[Project site and screenshot guide](https://yank8695.github.io/medianest-demo/) · [Screenshots](docs/screenshots)
+[Project site and full guide](https://yank8695.github.io/medianest-demo/) · [Fake-data demo](https://yank8695.github.io/medianest-demo/demo.html) · [Run the full app in Codespaces](https://codespaces.new/Yank8695/medianest-demo) · [Screenshots](docs/screenshots)
 
 ![MediaNest home screen](docs/screenshots/home.png)
 
@@ -25,12 +25,12 @@ The project is designed to be self-contained and easy to run:
 
 ## Features
 
-- **Multiple library types**: movies, TV shows, home videos, photos and music.
+- **Multiple library types**: `movies`, `tvshows`, `music`, `homevideos` (photos and family videos) and `mixed` (auto-detect).
 - **Local and cloud storage**: ordinary disks, CloudDrive2 and WebDAV mounts can be scanned by path.
-- **Metadata scraping**: Douban, TMDB, javbus, javdb and more; NFO read/write, posters, actors and safe fallbacks.
+- **Metadata scraping**: Douban, TMDB and other configurable providers; NFO read/write, posters, actors and safe fallbacks.
 - **Subtitles**: external subtitle detection, online Chinese subtitle search, local subtitle library, adjustable size/color/outline/position.
 - **Player**: direct play first, automatic transcoding for HEVC and other unsupported formats; audio tracks, subtitles, speed control and resume.
-- **Web gestures**: single tap in the center to play/pause, double tap for fullscreen, on desktop and mobile.
+- **Web gestures**: single tap in the center to play/pause, double tap for fullscreen, long-press the right side for temporary 1.5× playback — on desktop and mobile.
 - **Live TV and online video**: IPTV m3u sources, EPG, channel favorites; TVBox config import, source speed testing and switching.
 - **Music library**: album/artist grouping, embedded tags and artwork; embedded lyrics, local LRC, NetEase Cloud Music and LRCLIB lyrics, with optional Chinese translations for foreign songs.
 - **Music player**: NetEase-inspired layout with vinyl artwork, scrolling lyrics, queue, sequential/reverse/shuffle playback.
@@ -38,15 +38,15 @@ The project is designed to be self-contained and easy to run:
 
 ## Demo and Privacy
 
-This repository is a **sanitized demo export**. It does **not** contain:
+This repository is a **sanitized demo export** with **synthetic demo media** used only by the Codespaces tour. It does **not** contain:
 
 - Personal media files, music files or images.
 - Personal disk paths, LAN IP addresses, server usernames or passwords.
-- Watch history, favorites, playback progress or the scan database.
-- Scraped metadata, lyric caches, artwork caches, logs or live-source subscriptions.
+- Watch history, favorites, playback progress or a personal scan database.
+- Scraped metadata, lyric caches, artwork caches, logs or real live-source subscriptions.
 - API keys, cookies, access tokens or proxy credentials.
 
-Only source code, example configuration and third-party player kernels are included. On first run, create your own `data/config.json` and point it at your own media folders.
+Everything under `demo/media` is fictional: invented titles, abstract posters, synthetic family photos and silent sample clips. It is there so a Codespace can boot with five populated libraries. On first run for your own library, create your own `data/config.json` and point it at your own media folders.
 
 > Only index and play media you own or are authorized to access. Scraped descriptions, posters, ratings, live streams and online videos come from third-party sites; copyright belongs to their respective owners.
 
@@ -57,6 +57,13 @@ Only source code, example configuration and third-party player kernels are inclu
 - **Node.js 22.5 or newer** (for built-in `node:sqlite`).
 - Optional: **FFmpeg / FFprobe** for transcoding, media probing and thumbnails.
 - Optional: a modern browser (Chrome, Edge, Safari, Firefox).
+
+### Try without installing
+
+- **Static fake-data demo** — <https://yank8695.github.io/medianest-demo/demo.html>: click through the five library types, player, music and settings. No database, no real sources.
+- **Full app in Codespaces** — <https://codespaces.new/Yank8695/medianest-demo>: starts the real Node.js app with FFmpeg and the synthetic `demo/media` library on port 8099.
+
+If you open a Codespace manually, run `bash .devcontainer/setup.sh` once, then `npm start`.
 
 There are no npm dependencies, so `npm install` is not required.
 
@@ -155,13 +162,16 @@ See `server/src/config.js` for all defaults.
 medianest-demo/
 ├─ server/
 │  ├─ src/                 # Node.js server source
-│  └─ defaults/            # Default online-video and live-TV sources
+│  └─ defaults/            # Placeholder online-video and live-TV source examples
 ├─ web/
 │  ├─ js/                  # Vanilla JavaScript frontend
 │  ├─ css/                 # Themes and layout
 │  ├─ assets/              # Icons
 │  └─ vendor/              # hls.js / mpegts.js player kernels
 ├─ android/                # Optional Android WebView shell
+├─ docs/                   # GitHub Pages guide and fake-data demo.html
+├─ demo/media/             # Synthetic demo library for Codespaces
+├─ .devcontainer/          # Codespaces setup for the full app
 ├─ config.example.json     # Example config with no personal paths
 ├─ start.bat               # Windows launcher
 ├─ start.sh                # Linux/macOS launcher
