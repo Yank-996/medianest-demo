@@ -6,7 +6,7 @@
 
 **本项目全程由豆包工作台 AI 编程完成。** 这是一个可公开演示的净化版本，欢迎使用、测试和反馈问题。
 
-[项目展示站与图文教程](https://yank8695.github.io/medianest-demo/) · [假数据演示](https://yank8695.github.io/medianest-demo/demo.html) · [在 Codespaces 运行完整版](https://codespaces.new/Yank8695/medianest-demo) · [界面截图](docs/screenshots)
+[项目展示站与图文教程](https://yank-996.github.io/medianest-demo/) · [假数据演示](https://yank-996.github.io/medianest-demo/demo.html) · [在 Codespaces 运行完整版](https://codespaces.new/Yank-996/medianest-demo) · [界面截图](docs/screenshots)
 
 ![影栖 MediaNest 首页](docs/screenshots/home.png)
 
@@ -60,8 +60,8 @@
 
 ### 不安装也能看
 
-- **静态假数据演示**：<https://yank8695.github.io/medianest-demo/demo.html>，可点五种媒体库、播放器、音乐和设置，不连数据库、不接真实源。
-- **Codespaces 完整版**：<https://codespaces.new/Yank8695/medianest-demo>，启动真实 Node.js 应用、FFmpeg 和 `demo/media` 合成媒体库，端口 8099。
+- **静态假数据演示**：<https://yank-996.github.io/medianest-demo/demo.html>，可点五种媒体库、播放器、音乐和设置，不连数据库、不接真实源。
+- **Codespaces 完整版**：<https://codespaces.new/Yank-996/medianest-demo>，启动真实 Node.js 应用、FFmpeg 和 `demo/media` 合成媒体库，端口 8099。
 
 手动打开 Codespace 时，先运行 `bash .devcontainer/setup.sh`，再 `npm start`。
 
@@ -70,7 +70,7 @@
 ### 1. 获取代码
 
 ```bash
-git clone https://github.com/Yank8695/medianest-demo.git
+git clone https://github.com/Yank-996/medianest-demo.git
 cd medianest-demo
 ```
 

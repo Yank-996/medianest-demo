@@ -6,7 +6,7 @@
 
 **This project was entirely programmed with Doubao Workbench (豆包工作台) AI.** This is a sanitized public demo. You are welcome to use it, test it and report issues.
 
-[Project site and full guide](https://yank8695.github.io/medianest-demo/) · [Fake-data demo](https://yank8695.github.io/medianest-demo/demo.html) · [Run the full app in Codespaces](https://codespaces.new/Yank8695/medianest-demo) · [Screenshots](docs/screenshots)
+[Project site and full guide](https://yank-996.github.io/medianest-demo/) · [Fake-data demo](https://yank-996.github.io/medianest-demo/demo.html) · [Run the full app in Codespaces](https://codespaces.new/Yank-996/medianest-demo) · [Screenshots](docs/screenshots)
 
 ![MediaNest home screen](docs/screenshots/home.png)
 
@@ -60,8 +60,8 @@ Everything under `demo/media` is fictional: invented titles, abstract posters, s
 
 ### Try without installing
 
-- **Static fake-data demo** — <https://yank8695.github.io/medianest-demo/demo.html>: click through the five library types, player, music and settings. No database, no real sources.
-- **Full app in Codespaces** — <https://codespaces.new/Yank8695/medianest-demo>: starts the real Node.js app with FFmpeg and the synthetic `demo/media` library on port 8099.
+- **Static fake-data demo** — <https://yank-996.github.io/medianest-demo/demo.html>: click through the five library types, player, music and settings. No database, no real sources.
+- **Full app in Codespaces** — <https://codespaces.new/Yank-996/medianest-demo>: starts the real Node.js app with FFmpeg and the synthetic `demo/media` library on port 8099.
 
 If you open a Codespace manually, run `bash .devcontainer/setup.sh` once, then `npm start`.
 
@@ -70,7 +70,7 @@ There are no npm dependencies, so `npm install` is not required.
 ### 1. Clone
 
 ```bash
-git clone https://github.com/Yank8695/medianest-demo.git
+git clone https://github.com/Yank-996/medianest-demo.git
 cd medianest-demo
 ```
 
