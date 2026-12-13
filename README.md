@@ -103,7 +103,7 @@ Edit `data/config.json` and replace the library paths with your own folders. A m
 }
 ```
 
-Supported `type` values: `movies`, `tvshows`, `homevideos`, `photos`, `music`.
+Supported `type` values: `movies`, `tvshows`, `music`, `homevideos` (photos and family videos) and `mixed` (auto-detect). There is no separate `photos` type.
 
 ### 3. Start
 

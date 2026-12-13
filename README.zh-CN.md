@@ -105,7 +105,7 @@ copy config.example.json data\config.json
 }
 ```
 
-`type` 可选：`movies`、`tvshows`、`homevideos`、`photos`、`music`。
+`type` 可选：`movies`、`tvshows`、`music`、`homevideos`（照片和家庭视频共用）、`mixed`（自动识别）；没有单独的 `photos` 类型。
 
 ### 3. 启动
 
