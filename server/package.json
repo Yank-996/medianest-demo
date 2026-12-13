@@ -1,0 +1,20 @@
+{
+  "name": "media-nest-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "影栖 MediaNest - 本地/云盘媒体库服务端（零第三方依赖，仅用 Node 内置模块）",
+  "type": "commonjs",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/main.js",
+    "test": "node --no-warnings test/run-tests.js",
+    "test:all": "node --no-warnings test/run-tests.js --with-browser",
+    "test:browser": "node test/browser-check.js",
+    "fixtures": "node test/make-fixtures.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

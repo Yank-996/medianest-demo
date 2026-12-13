@@ -1,0 +1,23 @@
+{
+  "name": "medianest-demo",
+  "version": "1.0.0",
+  "description": "A self-hosted home media library for movies, TV, music, live TV and online video.",
+  "main": "server/src/main.js",
+  "scripts": {
+    "start": "node server/src/main.js",
+    "serve": "node server/src/main.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "media-server",
+    "home-theater",
+    "jellyfin",
+    "emby",
+    "iptv",
+    "music",
+    "self-hosted"
+  ],
+  "license": "MIT"
+}

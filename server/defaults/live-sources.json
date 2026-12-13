@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "live_vbskycn_ipv4",
+      "name": "VBSKY 高清直播（IPv4 镜像）",
+      "url": "https://live.zhoujie218.top/tv/iptv4.m3u",
+      "enabled": true,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "logo": "",
+      "ua": "",
+      "quality": "1080P",
+      "origin": "builtin",
+      "createdAt": 1765022400000
+    },
+    {
+      "id": "live_vbskycn_backup",
+      "name": "VBSKY 备用线路（zbds 镜像）",
+      "url": "https://live.zbds.top/tv/iptv4.m3u",
+      "enabled": true,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "logo": "",
+      "ua": "",
+      "quality": "1080P",
+      "origin": "builtin",
+      "createdAt": 1796565600000
+    },
+    {
+      "id": "live_guovin_daily",
+      "name": "Guovin 每日更新（多线路）",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "enabled": false,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "logo": "",
+      "ua": "",
+      "quality": "",
+      "origin": "builtin",
+      "createdAt": 1765022400000
+    },
+    {
+      "id": "live_yonsm_public",
+      "name": "Yonsm 公网频道",
+      "url": "https://yonsm.github.io/IPTV/iptv.m3u8",
+      "enabled": false,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "logo": "",
+      "ua": "",
+      "quality": "",
+      "origin": "builtin",
+      "createdAt": 1765022400000
+    },
+    {
+      "id": "live_peterh_cntv_v4",
+      "name": "PeterH IPv4 综合（央视/卫视/地方）",
+      "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
+      "enabled": true,
+      "epg": "http://epg.51zmt.top:8000/e.xml",
+      "logo": "",
+      "ua": "okHttp/Mursor-1.4.0.0",
+      "quality": "1080P",
+      "origin": "builtin",
+      "createdAt": 1796565600000
+    }
+  ]
+}

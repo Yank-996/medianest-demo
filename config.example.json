@@ -1,0 +1,88 @@
+{
+  "serverName": "MediaNest Demo",
+  "port": 8099,
+  "bind": "0.0.0.0",
+  "dataDir": "data",
+  "cacheDir": "cache",
+  "logLevel": "info",
+  "ffmpegPath": "auto",
+  "ffprobePath": "auto",
+  "libraries": [
+    {
+      "id": "movies",
+      "name": "Movies",
+      "type": "movies",
+      "path": "C:/Media/Movies",
+      "paths": ["C:/Media/Movies"],
+      "kind": "local",
+      "enabled": true,
+      "scanOnStart": false
+    },
+    {
+      "id": "tv",
+      "name": "TV Shows",
+      "type": "tvshows",
+      "path": "C:/Media/TV",
+      "paths": ["C:/Media/TV"],
+      "kind": "local",
+      "enabled": true,
+      "scanOnStart": false
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "type": "music",
+      "path": "C:/Media/Music",
+      "paths": ["C:/Media/Music"],
+      "kind": "local",
+      "enabled": true,
+      "scanOnStart": false
+    }
+  ],
+  "scan": {
+    "concurrency": 3,
+    "schedule": {
+      "onStart": false,
+      "mode": "off",
+      "intervalMinutes": 360,
+      "dailyTime": "03:00"
+    }
+  },
+  "playback": {
+    "preferDirectPlay": true,
+    "maxTranscodeHeight": 1080,
+    "videoBitrate": "6M",
+    "audioBitrate": "160k"
+  },
+  "network": {
+    "proxy": "",
+    "proxyEnabled": true,
+    "useSystemProxy": true,
+    "timeoutMs": 15000,
+    "retries": 1
+  },
+  "scrape": {
+    "enabled": true,
+    "provider": "auto",
+    "douban": true,
+    "tmdbApiKey": "",
+    "scanAuto": true
+  },
+  "auth": {
+    "enabled": false,
+    "token": "",
+    "usersEnabled": false
+  },
+  "subtitles": {
+    "enabled": true,
+    "autoSearch": true,
+    "language": "zh-CN",
+    "libraryDir": "",
+    "maxResults": 20
+  },
+  "ui": {
+    "language": "zh-CN",
+    "posterSize": "w342",
+    "backdropQuality": 70
+  }
+}

@@ -1,0 +1,33 @@
+# Runtime data
+/data/
+/cache/
+/logs/
+/runtime/
+/node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+*.local
+config.local.json
+data/config.json
+
+# Databases and generated metadata
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Test artifacts
+/server/test/.tmp/
+/server/test/.cache/
+/coverage/

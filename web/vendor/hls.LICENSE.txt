@@ -1,0 +1,1 @@
+hls.js v1.6.15 - Apache-2.0 License - https://github.com/video-dev/hls.js
