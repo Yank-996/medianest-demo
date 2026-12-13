@@ -59,7 +59,7 @@
 ### 1. 获取代码
 
 ```bash
-git clone https://github.com/<your-account>/medianest-demo.git
+git clone https://github.com/Yank8695/medianest-demo.git
 cd medianest-demo
 ```
 
